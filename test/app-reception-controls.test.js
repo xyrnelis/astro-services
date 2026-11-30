@@ -29,6 +29,55 @@ async function nextTask() {
   await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
+it('shows the house system note only for the solar system', () => {
+  const window = appDocument();
+  const form = window.document.querySelector('#birth-form');
+  const note = window.document.querySelector('#house-system-note');
+  assert.equal(note.hidden, true);
+  form.elements.houseSystem.value = 'whole-sign-sun';
+  form.elements.houseSystem.dispatchEvent(new window.Event('change'));
+  assert.equal(note.hidden, false);
+  form.elements.houseSystem.value = 'placidus';
+  form.elements.houseSystem.dispatchEvent(new window.Event('change'));
+  assert.equal(note.hidden, true);
+  form.elements.cosmogram.checked = true;
+  form.elements.cosmogram.dispatchEvent(new window.Event('change'));
+  assert.equal(note.hidden, false);
+  window.document.querySelector('#clear-form').click();
+  assert.equal(note.hidden, true);
+});
+
+it('calculates a cosmogram without time or city and resets timed mode to Placidus', async () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const dom = new JSDOM(html, { url: 'https://example.test/' });
+  let request;
+  initializeApp(dom.window.document, {
+    getBrowserEphemeris: async () => ({}),
+    calculateChart: async (input) => { request = input; return { positions: testPositions(), cusps: Array(12).fill(0) }; },
+    findBoundaryMemberships: () => [],
+    findReceptionLists: () => ({ receptions: [], boundaryReceptions: [] }),
+    calculateCombined: () => calculateWithReceptions(testPositions(), []),
+  });
+  const form = dom.window.document.querySelector('#birth-form');
+  form.elements.date.value = '1988-06-28';
+  form.elements.time.value = '11:00';
+  form.elements.cosmogram.checked = true;
+  form.elements.cosmogram.dispatchEvent(new dom.window.Event('change'));
+  assert.equal(form.elements.houseSystem.value, 'whole-sign-sun');
+  assert.equal(form.elements.houseSystem.disabled, true);
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await nextTask();
+  assert.equal(request.utc.toISOString(), '1988-06-28T00:00:00.000Z');
+  assert.equal(request.houseSystem, 'whole-sign-sun');
+  assert.equal(request.latitude, undefined);
+  assert.equal(new URL(dom.window.location.href).searchParams.has('t'), false);
+  assert.match(dom.window.document.querySelector('#positions-results').textContent, /00:00 UTC/);
+  form.elements.cosmogram.checked = false;
+  form.elements.cosmogram.dispatchEvent(new dom.window.Event('change'));
+  assert.equal(form.elements.houseSystem.value, 'placidus');
+  assert.equal(form.elements.time.required, true);
+});
+
 it('opens reception help without changing disabled controls and dismisses it accessibly', () => {
   const window = appDocument();
   const { document } = window;

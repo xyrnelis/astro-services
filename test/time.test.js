@@ -1,6 +1,11 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { BirthTimeError, resolveBirthInstant } from '../src/astronomy/time.js';
+import { BirthTimeError, resolveBirthInstant, resolveCosmogramInstant } from '../src/astronomy/time.js';
+
+it('resolves unknown birth time at midnight UTC and validates the date', () => {
+  assert.equal(resolveCosmogramInstant('1988-06-28').utc.toISOString(), '1988-06-28T00:00:00.000Z');
+  assert.throws(() => resolveCosmogramInstant('1988-02-30'), BirthTimeError);
+});
 
 describe('resolveBirthInstant', () => {
   it('uses an explicit UTC offset instead of the city time zone', () => {

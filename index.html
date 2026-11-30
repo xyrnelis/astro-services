@@ -20,14 +20,19 @@
           <div class="form-grid">
             <label>Дата<input name="date" type="date" required /></label>
             <label>Время<input name="time" type="text" autocomplete="off" inputmode="text" placeholder="HH:MM" pattern="(?:[01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5" required /></label>
+            <label class="checkbox-label cosmogram-control"><input name="cosmogram" type="checkbox" /><span>Космограмма (время неизвестно)</span></label>
+          </div>
+          <div class="form-grid form-row">
+            <label class="checkbox-label"><input id="use-offset" type="checkbox" /><span>Использовать<br />UTC-offset</span></label>
+            <label id="offset-field" hidden>UTC-offset<input name="utcOffset" type="text" inputmode="text" placeholder="+03:00" /></label>
             <label class="city-field">Город<input name="city" type="search" autocomplete="off" placeholder="Например, Минск" required /></label>
             <button class="secondary-button" id="city-search" type="button">Найти город</button>
           </div>
           <div id="city-results" class="city-results" aria-live="polite"></div>
-          <div class="offset-controls">
-            <label class="checkbox-label"><input id="use-offset" type="checkbox" /><span>Использовать<br />UTC-offset</span></label>
-            <label id="offset-field" hidden>UTC-offset<input name="utcOffset" type="text" inputmode="text" placeholder="+03:00" /></label>
-            <output id="location-output">Город не выбран</output>
+          <output id="location-output">Город не выбран</output>
+          <div class="form-grid form-row">
+            <label>Система домов<select name="houseSystem" aria-describedby="house-system-note"><option value="placidus">Плацидус</option><option value="whole-sign-sun">Полнознаковая от Солнца</option></select></label>
+            <p id="house-system-note" hidden>В системе целых знаков знак Солнца считается первым домом.</p>
           </div>
           <div class="form-actions"><button class="primary-button" type="submit">Рассчитать</button><button class="secondary-button" id="clear-form" type="button">Очистить</button></div>
         </form>

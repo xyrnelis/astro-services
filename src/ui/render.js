@@ -128,8 +128,13 @@ function renderChannelDetails(result, positions, pairs, includeReceptions, inclu
 function formatBirthDetails(birth) {
   if (!birth) return '';
   const [year, month, day] = birth.date.split('-');
+  const system = birth.houseSystem === 'whole-sign-sun' ? 'Полнознаковая от Солнца' : 'Плацидус';
+  const city = birth.cityLabel ? `, ${escapeHtml(birth.cityLabel)}, ${birth.latitude.toFixed(4)}, ${birth.longitude.toFixed(4)}` : '';
+  if (birth.chartMode === 'cosmogram') {
+    return `<p class="birth-summary">${day}.${month}.${year}, космограмма, ${system}${city}. Время рождения неизвестно; расчёт на 00:00 UTC. Положения приблизительны, знаки могут меняться в течение дня.</p>`;
+  }
   const time = birth.time.length === 5 ? `${birth.time}:00` : birth.time;
-  return `<p class="birth-summary">${day}.${month}.${year} ${escapeHtml(time)} (${escapeHtml(birth.timeZone)}), ${escapeHtml(birth.cityLabel)}, ${birth.latitude.toFixed(4)}, ${birth.longitude.toFixed(4)}</p>`;
+  return `<p class="birth-summary">${day}.${month}.${year} ${escapeHtml(time)} (${escapeHtml(birth.timeZone)})${city}, ${system}</p>`;
 }
 
 function renderReceptions(receptions, positions) {

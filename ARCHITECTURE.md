@@ -33,13 +33,14 @@ There is no application server, router or global client store in the reviewed so
 ### Astronomy
 
 - `src/astronomy/geo.js`: city lookup via Open-Meteo.
-- `src/astronomy/time.js`: birth-time conversion and timezone/UTC-offset handling.
-- `src/astronomy/chart-calculator.js`: Swiss Ephemeris, 12 object positions and Placidus houses.
+- `src/astronomy/time.js`: birth-time conversion, timezone/UTC-offset handling and the cosmogram reference instant.
+- `src/astronomy/chart-calculator.js`: Swiss Ephemeris, 12 object positions and house assignment for Placidus or Whole Sign from Sun sign. The UI selects the house system and supports a cosmogram using 00:00 UTC.
 - `chart.positions` contains one position for each of the 12 configured planet IDs.
 
 ### Domain
 
 - `src/domain/channels.js`: single channel catalog (`CHANNELS`), planet IDs/order and labels.
+- `src/domain/chart-options.js`: supported chart modes and house-system combinations.
 - `src/domain/channel-relations.js`: lookup maps and sign rulers derived from `CHANNELS`.
 - `src/domain/zodiac-signs.js`: zodiac signs in longitude order, shared with astronomy.
 - `src/domain/find-boundary-memberships.js`: additional sign and house memberships near boundaries.

@@ -1,5 +1,6 @@
 import { PLANETS } from '../domain/channels.js';
 import { SIGN_NAMES } from '../domain/zodiac-signs.js';
+import { resolveChartOptions } from '../domain/chart-options.js';
 
 const BODIES = {
   Sun: 'Sun', Moon: 'Moon', Mercury: 'Mercury', Venus: 'Venus', Mars: 'Mars',
@@ -55,15 +56,26 @@ function houseForLongitude(longitude, cusps) {
 }
 
 export async function calculateChart(input, ephemeris) {
-  const raw = await ephemeris.calculate(input);
-  if (raw.substituted) {
+  const { houseSystem } = resolveChartOptions(input);
+  const raw = await ephemeris.calculate({ ...input, houseSystem });
+  if (houseSystem === 'placidus' && raw.substituted) {
     throw new ChartCalculationError('placidus-unavailable', 'Плацидус не определён для этих координат: эфемериды предлагают другую систему домов.');
   }
-  const cusps = getCusps(raw.cusps);
+  let cusps;
+  if (houseSystem === 'placidus') {
+    cusps = getCusps(raw.cusps);
+  } else {
+    const sun = raw.positions?.Sun?.longitude;
+    if (!Number.isFinite(sun)) {
+      throw new ChartCalculationError('body-unavailable', 'Эфемериды не вернули положение: Sun.');
+    }
+    const start = Math.floor(normalizeDegrees(sun) / 30) * 30;
+    cusps = Array.from({ length: 12 }, (_, index) => (start + index * 30) % 360);
+  }
   const positions = {};
 
   for (const planet of PLANETS) {
-    const longitude = raw.positions[planet]?.longitude;
+    const longitude = raw.positions?.[planet]?.longitude;
     if (!Number.isFinite(longitude)) {
       throw new ChartCalculationError('body-unavailable', `Эфемериды не вернули положение: ${planet}.`);
     }
@@ -75,7 +87,21 @@ export async function calculateChart(input, ephemeris) {
       source: 'Swiss Ephemeris',
     };
   }
-  return { positions, cusps, source: 'Swiss Ephemeris' };
+  return { positions, cusps, houseSystem, source: 'Swiss Ephemeris' };
+}
+
+export function createEphemerisAdapter(swe, bodies) {
+  return {
+    async calculate({ utc, latitude, longitude, houseSystem = 'placidus' }) {
+      const julianDay = swe.julianDay(
+        utc.getUTCFullYear(), utc.getUTCMonth() + 1, utc.getUTCDate(),
+        utc.getUTCHours() + utc.getUTCMinutes() / 60 + utc.getUTCSeconds() / 3600,
+      );
+      const houses = houseSystem === 'placidus' ? swe.houses(julianDay, latitude, longitude, 'P') : null;
+      const positions = Object.fromEntries(PLANETS.map((planet) => [planet, swe.calc(julianDay, bodies[planet])]));
+      return { positions, cusps: houses?.cusps, substituted: houses?.substituted };
+    },
+  };
 }
 
 let browserEnginePromise;
@@ -107,21 +133,7 @@ export async function getBrowserEphemeris() {
         Chiron: module.Body.Chiron,
         Proserpina: module.FictitiousOffset + 17,
       };
-      return {
-        async calculate({ utc, latitude, longitude }) {
-          const julianDay = swe.julianDay(
-            utc.getUTCFullYear(),
-            utc.getUTCMonth() + 1,
-            utc.getUTCDate(),
-            utc.getUTCHours() + utc.getUTCMinutes() / 60 + utc.getUTCSeconds() / 3600,
-          );
-          const houses = swe.houses(julianDay, latitude, longitude, 'P');
-          const positions = Object.fromEntries(
-            PLANETS.map((planet) => [planet, swe.calc(julianDay, bodies[planet])]),
-          );
-          return { positions, cusps: houses?.cusps, substituted: houses?.substituted };
-        },
-      };
+      return createEphemerisAdapter(swe, bodies);
     })().catch((error) => {
       browserEnginePromise = undefined;
       throw error;

@@ -17,6 +17,16 @@ function sunMemberships(longitude, sign, house, cusps = ordinaryCusps) {
     .filter((membership) => membership.planetId === 'Sun');
 }
 
+it('applies both existing orbs at coincident solar house and sign boundaries', () => {
+  const cusps = Array.from({ length: 12 }, (_, index) => (120 + index * 30) % 360);
+  const entries = sunMemberships(120.5, 'Leo', 1, cusps);
+  assert.equal(entries.find((entry) => entry.kind === 'sign').addedSign, 'Cancer');
+  assert.equal(entries.find((entry) => entry.kind === 'house').addedHouse, 12);
+  const signOnly = sunMemberships(122, 'Leo', 1, cusps);
+  assert.equal(signOnly.filter((entry) => entry.kind === 'sign').length, 1);
+  assert.equal(signOnly.filter((entry) => entry.kind === 'house').length, 0);
+});
+
 it('detects inclusive sign thresholds without rounding and wraps Pisces and Aries', () => {
   for (const [longitude, sign, addedSign, boundaryLongitude, distanceDegrees] of [
     [3 + second, 'Aries', null], [3, 'Aries', 'Pisces', 0, 3],

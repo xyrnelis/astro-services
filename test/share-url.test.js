@@ -27,3 +27,17 @@ it('removes only calculation data from a shared URL', () => {
   const clearedUrl = clearSharedBirth('https://example.test/channels?d=1997-01-11&t=10:02&c=Минск&la=53.9&lo=27.5&z=Europe%2FMinsk&keep=yes');
   assert.equal(clearedUrl.search, '?keep=yes');
 });
+
+it('round-trips a cosmogram without time or birthplace and rejects incompatible systems', () => {
+  const url = writeSharedBirth('https://example.test/?t=11%3A00&c=old&la=1&lo=2&z=UTC&keep=1', {
+    date: '1988-06-28', time: null, city: null, chartMode: 'cosmogram', houseSystem: 'whole-sign-sun',
+  });
+  const restored = readSharedBirth(url.search);
+  assert.equal(restored.time, null);
+  assert.equal(restored.city, null);
+  assert.equal(restored.chartMode, 'cosmogram');
+  assert.equal(restored.houseSystem, 'whole-sign-sun');
+  assert.equal(url.searchParams.has('t'), false);
+  assert.equal(clearSharedBirth(url).search, '?keep=1');
+  assert.throws(() => readSharedBirth('?d=1988-06-28&m=cosmogram&hs=placidus'), ShareUrlError);
+});

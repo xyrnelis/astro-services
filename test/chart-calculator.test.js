@@ -1,6 +1,6 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { ChartCalculationError, calculateChart } from '../src/astronomy/chart-calculator.js';
+import { ChartCalculationError, calculateChart, createEphemerisAdapter } from '../src/astronomy/chart-calculator.js';
 import { PLANETS } from '../src/domain/channels.js';
 
 it('stops when Placidus house cusps are unavailable', async () => {
@@ -14,6 +14,37 @@ it('stops when Placidus house cusps are unavailable', async () => {
     () => calculateChart({ utc: new Date('1997-01-11T08:02:44Z'), latitude: 53.2167, longitude: 29.2 }, ephemeris),
     (error) => error instanceof ChartCalculationError && error.code === 'placidus-unavailable',
   );
+});
+
+it('assigns solar whole-sign houses and does not request Placidus houses', async () => {
+  const values = Object.fromEntries(PLANETS.map((planet) => [planet, 130]));
+  values.Moon = 150;
+  values.Mars = 119.999;
+  let houseCalls = 0;
+  const swe = {
+    julianDay: () => 1,
+    houses: () => { houseCalls += 1; throw new Error('Placidus unavailable'); },
+    calc: (_day, body) => ({ longitude: values[body] }),
+  };
+  const adapter = createEphemerisAdapter(swe, Object.fromEntries(PLANETS.map((planet) => [planet, planet])));
+  const chart = await calculateChart({ utc: new Date('1988-06-28T11:00:00Z'), houseSystem: 'whole-sign-sun' }, adapter);
+  assert.equal(houseCalls, 0);
+  assert.deepEqual(chart.cusps, [120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60, 90]);
+  assert.equal(chart.positions.Sun.house, 1);
+  assert.equal(chart.positions.Moon.house, 2);
+  assert.equal(chart.positions.Mars.house, 12);
+  assert.equal(chart.houseSystem, 'whole-sign-sun');
+});
+
+it('handles the Pisces to Aries boundary and rejects missing solar positions', async () => {
+  const positions = Object.fromEntries(PLANETS.map((planet) => [planet, { longitude: 359 }]));
+  positions.Moon = { longitude: 0 };
+  const chart = await calculateChart({ houseSystem: 'whole-sign-sun' }, { calculate: async () => ({ positions }) });
+  assert.equal(chart.positions.Sun.house, 1);
+  assert.equal(chart.positions.Moon.house, 2);
+  delete positions.Sun;
+  await assert.rejects(() => calculateChart({ houseSystem: 'whole-sign-sun' }, { calculate: async () => ({ positions }) }),
+    (error) => error.code === 'body-unavailable');
 });
 
 it('rejects a Porphyry substitution instead of presenting it as Placidus', async () => {

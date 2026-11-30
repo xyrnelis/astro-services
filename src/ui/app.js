@@ -3,7 +3,8 @@ import { findBoundaryMemberships } from '../domain/find-boundary-memberships.js'
 import { findReceptionLists } from '../domain/find-receptions.js';
 import { calculateChart, getBrowserEphemeris } from '../astronomy/chart-calculator.js';
 import { searchCity } from '../astronomy/geo.js';
-import { resolveBirthInstant } from '../astronomy/time.js';
+import { resolveBirthInstant, resolveCosmogramInstant } from '../astronomy/time.js';
+import { resolveChartOptions } from '../domain/chart-options.js';
 import { renderCityMatches, renderPositions, renderResults } from './render.js';
 import { clearSharedBirth, readSharedBirth, writeSharedBirth } from './share-url.js';
 
@@ -21,6 +22,9 @@ export function initializeApp(root = document, services = {}) {
   } = services;
   const form = root.querySelector('#birth-form');
   const timeInput = form.elements.time;
+  const cosmogramInput = form.elements.cosmogram;
+  const houseSystemInput = form.elements.houseSystem;
+  const houseSystemNote = root.querySelector('#house-system-note');
   const cityInput = form.elements.city;
   const citySearch = root.querySelector('#city-search');
   const cityResults = root.querySelector('#city-results');
@@ -151,17 +155,32 @@ export function initializeApp(root = document, services = {}) {
       event.key === 'Enter'
       && event.target !== cityInput
       && event.target.tagName !== 'BUTTON'
-      && selectedCity
+      && (selectedCity || cosmogramInput.checked)
       && form.elements.date.value
-      && form.elements.time.value
+      && (cosmogramInput.checked || form.elements.time.value)
     ) {
       event.preventDefault();
       form.requestSubmit();
     }
   });
+  const updateHouseSystemNote = () => { houseSystemNote.hidden = houseSystemInput.value !== 'whole-sign-sun'; };
+  const updateChartMode = () => {
+    const cosmogram = cosmogramInput.checked;
+    timeInput.required = !cosmogram;
+    timeInput.disabled = cosmogram;
+    cityInput.required = !cosmogram;
+    useOffset.disabled = cosmogram;
+    offsetField.hidden = cosmogram || !useOffset.checked;
+    houseSystemInput.value = cosmogram ? 'whole-sign-sun' : 'placidus';
+    houseSystemInput.disabled = cosmogram;
+    updateHouseSystemNote();
+  };
+  cosmogramInput.addEventListener('change', updateChartMode);
+  houseSystemInput.addEventListener('change', updateHouseSystemNote);
   useOffset.addEventListener('change', () => { offsetField.hidden = !useOffset.checked; });
   clearButton.addEventListener('click', () => {
     form.reset();
+    updateChartMode();
     selectedCity = null;
     matches = [];
     searchRequest += 1;
@@ -232,7 +251,7 @@ export function initializeApp(root = document, services = {}) {
   });
 
   const calculate = async ({ updateUrl = true } = {}) => {
-    if (!selectedCity) {
+    if (!selectedCity && !cosmogramInput.checked) {
       setStatus('Сначала выберите город из результатов поиска.', 'error');
       return false;
     }
@@ -248,25 +267,27 @@ export function initializeApp(root = document, services = {}) {
     updateBoundaryControls();
     resultSettings.hidden = true;
     try {
-      const birthTime = form.elements.time.value.replace(/^(\d{2}:\d{2}):00$/, '$1');
-      const birth = resolveBirth({
+      const options = resolveChartOptions({ chartMode: cosmogramInput.checked ? 'cosmogram' : 'timed', houseSystem: houseSystemInput.value });
+      const birthTime = options.chartMode === 'cosmogram' ? null : form.elements.time.value.replace(/^(\d{2}:\d{2}):00$/, '$1');
+      const birth = options.chartMode === 'cosmogram' ? resolveCosmogramInstant(form.elements.date.value) : resolveBirth({
         date: form.elements.date.value,
         time: birthTime,
         timeZone: selectedCity.timeZone,
         utcOffset: useOffset.checked ? form.elements.utcOffset.value : undefined,
       });
       const ephemeris = await loadEphemeris();
-      const chart = await buildChart({ ...birth, latitude: selectedCity.latitude, longitude: selectedCity.longitude }, ephemeris);
+      const chart = await buildChart({ ...birth, ...options, latitude: selectedCity?.latitude, longitude: selectedCity?.longitude }, ephemeris);
       const memberships = detectMemberships(chart.positions, chart.cusps);
       const { receptions, boundaryReceptions } = detectReceptionLists(chart.positions, memberships);
       const result = calculateScores(chart.positions, chart.cusps, memberships, receptions, boundaryReceptions);
       const birthDetails = {
         ...birth,
-        cityLabel: selectedCity.label,
+        ...options,
+        cityLabel: selectedCity?.label,
         date: form.elements.date.value,
         time: birthTime,
-        latitude: selectedCity.latitude,
-        longitude: selectedCity.longitude,
+        latitude: selectedCity?.latitude,
+        longitude: selectedCity?.longitude,
       };
       positions.innerHTML = renderChartPositions(chart, birthDetails, receptions, { memberships, boundaryReceptions });
       completedCalculation = { positions: chart.positions, cusps: chart.cusps, pairs: receptions, memberships, boundaryReceptions, result };
@@ -282,6 +303,7 @@ export function initializeApp(root = document, services = {}) {
           time: birthDetails.time,
           city: selectedCity,
           utcOffset: useOffset.checked ? form.elements.utcOffset.value : undefined,
+          ...options,
         });
         pageWindow.history.replaceState(null, '', `${sharedUrl.pathname}${sharedUrl.search}${sharedUrl.hash}`);
       }
@@ -303,13 +325,17 @@ export function initializeApp(root = document, services = {}) {
       const sharedBirth = readSharedBirth(pageWindow.location.search);
       if (!sharedBirth) return;
       form.elements.date.value = sharedBirth.date;
-      form.elements.time.value = sharedBirth.time;
-      cityInput.value = sharedBirth.city.label;
+      form.elements.time.value = sharedBirth.time ?? '';
+      cosmogramInput.checked = sharedBirth.chartMode === 'cosmogram';
+      updateChartMode();
+      houseSystemInput.value = sharedBirth.houseSystem ?? 'placidus';
+      updateHouseSystemNote();
+      cityInput.value = sharedBirth.city?.label ?? '';
       selectedCity = sharedBirth.city;
-      useOffset.checked = sharedBirth.utcOffset !== null;
-      offsetField.hidden = !useOffset.checked;
+      useOffset.checked = !cosmogramInput.checked && sharedBirth.utcOffset !== null;
+      offsetField.hidden = cosmogramInput.checked || !useOffset.checked;
       form.elements.utcOffset.value = sharedBirth.utcOffset ?? '';
-      locationOutput.textContent = `${selectedCity.timeZone} · ${selectedCity.latitude.toFixed(4)}, ${selectedCity.longitude.toFixed(4)}`;
+      locationOutput.textContent = selectedCity ? `${selectedCity.timeZone} · ${selectedCity.latitude.toFixed(4)}, ${selectedCity.longitude.toFixed(4)}` : 'Город не выбран';
       await calculate({ updateUrl: false });
     } catch (error) {
       setStatus(error.message || 'Не удалось прочитать данные из ссылки.', 'error');
