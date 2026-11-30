@@ -6,7 +6,7 @@ Astro Services is an open-source collection of browser-based tools for natal-cha
 
 ## Natal Chart Channels
 
-The calculator accepts a birth date, time, and city. It calculates planetary positions and Placidus houses, then computes six natal-chart channels and their interaction matrix. Users can specify a manual UTC offset or share a URL containing the selected birth details.
+The calculator accepts a birth date, time, and city for a timed chart, with Placidus selected by default or Whole Sign from Sun sign available. Cosmogram mode requires a date only, uses 00:00 UTC and solar whole-sign houses, and displays an approximate-position notice. It computes six natal-chart channels and their interaction matrix, including optional boundary and reception contributions. The positions panel also displays the Personality Core, with independent dual-rulership, boundary and reception settings. Users can specify a manual UTC offset for timed charts or share the applicable birth input, chart mode and house system.
 
 The browser loads `@kuntay/swisseph@0.2.2` from esm.sh and ephemeris files from jsDelivr. City search requests use Open-Meteo. An internet connection is required for these services. Shared URLs contain birth data and should be treated accordingly. Placidus houses can be unavailable for certain coordinates; no silent substitution is performed.
 
@@ -17,8 +17,15 @@ The browser loads `@kuntay/swisseph@0.2.2` from esm.sh and ephemeris files from 
 - `src/ui/`: interface, result rendering, shareable URLs.
 - `src/main.js`, `src/styles.css`: current entry point and styling.
 - `public/`: icons and third-party notices.
+- `docs/specs/`: feature specifications and acceptance requirements.
+- `docs/plans/`: implementation plans and proposed code changes.
+- `docs/models/`: shared domain definitions and contracts.
 - `scripts/build.mjs`: produces `dist/` for deployment.
 - `.github/workflows/deploy-pages.yml`: automatically publishes GitHub Pages from `main`.
+
+Feature-05 requirements are in the [Personality Core specification](docs/specs/05-personality-core-calculation.md); its implementation sequence and verification are in the [implementation plan](docs/plans/05-personality-core-calculation-implementation.md).
+
+The [historical Stage 1 specification](docs/specs/astro_channels_algorithm_v1.md) preserves the original reference evidence and links to current behavior owners.
 
 ## Run locally
 

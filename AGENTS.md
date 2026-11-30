@@ -30,6 +30,7 @@ Avoid repeated reading of unchanged files, repository-wide searches, and full te
 - Verified application structure, module ownership, and dependencies: [ARCHITECTURE.md](ARCHITECTURE.md).
 - Coding conventions, imports, extraction rules, and test-writing style: [CODE_STYLE.md](CODE_STYLE.md).
 - Individual feature requirements, use cases, and acceptance conditions: the owning file under [docs/specs/](docs/specs/).
+- Feature implementation plans and proposed code changes: the owning file under [docs/plans/](docs/plans/).
 - Shared domain definitions and data contracts: the owning file under [docs/models/](docs/models/).
 
 Follow links from an owning document when a subject has been split across files. Do not assume that documents or modules listed in older examples exist in this repository.
@@ -38,7 +39,7 @@ Follow links from an owning document when a subject has been split across files.
 
 - **One fact, one owning source.** Link to an existing rule, field definition, relationship, or contract instead of maintaining a second copy.
 - Keep this file limited to agent conduct, workflow, and documentation routing.
-- Keep product goals in `intent.md`, current architecture in `ARCHITECTURE.md`, coding conventions in `CODE_STYLE.md`, feature behavior in `docs/specs/`, and shared data contracts in `docs/models/`.
+- Keep product goals in `intent.md`, current architecture in `ARCHITECTURE.md`, coding conventions in `CODE_STYLE.md`, feature specifications only in `docs/specs/`, implementation plans only in `docs/plans/`, and shared data contracts in `docs/models/`.
 - Label proposed behavior or structures as planned until code and tests verify their implementation.
 - Before adding a document, inspect its nearest owner. Create a separate file only for a distinct concern or a necessary coherent split.
 - Write all project documentation in English. Preserve exact product text, external names, and code identifiers where required.

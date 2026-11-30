@@ -6,6 +6,7 @@ import {
   SIGN_LABELS,
   SIGN_NAMES_IN,
   HOUSE_LABELS,
+  CONJUNCTION_SYMBOL,
 } from '../domain/channels.js';
 import { channelIndexById } from '../domain/channel-relations.js';
 
@@ -173,13 +174,65 @@ function renderBoundaryReceptions(receptions) {
   return `<section class="receptions"><h3>Взаимные рецепции с пограничностью</h3><ul>${items}</ul></section>`;
 }
 
-export function renderPositions(chart, birth, receptions = [], boundaryData) {
+function renderCoreReason(event) {
+  const context = event.explanation;
+  const placed = (planet, sign) => `${PLANET_LABELS[planet]} ${SIGN_LABELS[sign]}`;
+  const recipient = placed(event.planetId, context.planetSign);
+  const dispositor = `(дисп. ${placed('Sun', context.sunSign)})`;
+  let reason = recipient;
+  if (event.anchor) {
+    reason += ` ${CONJUNCTION_SYMBOL} ${placed(event.anchor, context.anchorSign)}`;
+    if (event.rule === 'ruler-conjunction') reason += ` ${dispositor}`;
+  } else if (event.rule === 'sun-ruler') {
+    reason += ` ${dispositor}`;
+  } else if (event.rule === 'house-ruler') {
+    reason += ` (упр. ${HOUSE_LABELS[1]} ${SIGN_LABELS[context.firstHouseSign]})`;
+  } else if (event.rule === 'house-occupant') {
+    reason += ` — ${HOUSE_LABELS[context.planetHouse]}`;
+  }
+  const transitions = (changes) => changes.map(({ planetId, kind, from, to }) => {
+    const labels = kind === 'sign' ? SIGN_LABELS : HOUSE_LABELS;
+    return `${PLANET_LABELS[planetId]} ${labels[from]} → ${labels[to]}`;
+  }).join(', ');
+  const reception = context.reception;
+  if (reception) {
+    reason += `; рецепция: ${reception.planets.map((planet, index) => placed(planet, reception.signs[index])).join(' ↔ ')}`;
+  }
+  if (reception?.boundaries.length) reason += `; погр.: ${transitions(reception.boundaries)}`;
+  if (context.boundaryChanges.length) {
+    const label = reception?.boundaries.length ? 'после обмена' : 'погр.';
+    reason += `; ${label}: ${transitions(context.boundaryChanges)}`;
+  }
+  return reason;
+}
+
+export function renderPersonalityCoreSummary(variant) {
+  const list = (summary) => summary.map(({ planetId, count }) => `${PLANET_LABELS[planetId]} <span class="core-count">(x${count})</span>`).join(', ');
+  const additional = variant.supplementalSummary.length
+    ? `<br /><span class="core-supplement">{${list(variant.supplementalSummary)}}</span>` : '';
+  const phaseLabels = { boundary: 'Пограничность', reception: 'Рецепция', combined: 'Пограничность и рецепция' };
+  const reasons = DISPLAY_PLANETS.map((planet) => {
+    const events = variant.supplemental.filter((event) => event.planetId === planet);
+    if (!events.length) return '';
+    const rows = events.map((event) => `<li>${PLANET_LABELS[event.planetId]} — ${phaseLabels[event.phase]}: ${renderCoreReason(event)}</li>`).join('');
+    return `<div class="core-occurrence-group" data-core-planet="${planet}"><h4>${PLANET_LABELS[planet]} ${PLANET_NAMES[planet]}</h4><ul>${rows}</ul></div>`;
+  }).join('');
+  return `<p>${list(variant.summary)}${additional}</p>${reasons ? `<details><summary>Дополнительные вхождения</summary><div class="core-occurrences-scroll" tabindex="0" role="region" aria-label="Дополнительные вхождения по планетам">${reasons}</div></details>` : ''}`;
+}
+
+function renderPersonalityCore(core) {
+  return `<section class="personality-core"><h3>Ядро личности</h3><div class="core-settings">${[
+    ['dual', 'Двойное управление'], ['boundaries', 'Учитывать пограничности'], ['receptions', 'Учитывать рецепции'],
+  ].map(([key, label]) => `<label><input type="checkbox" data-core-option="${key}" />${label}</label>`).join('')}</div><div data-core-summary aria-live="polite">${renderPersonalityCoreSummary(core.variants['000'])}</div></section>`;
+}
+
+export function renderPositions(chart, birth, receptions = [], boundaryData, core) {
   const { memberships = [], boundaryReceptions = [] } = boundaryData ?? {};
   const rows = DISPLAY_PLANETS.map((planet) => {
     const position = chart.positions[planet];
     return `<tr><th scope="row">${PLANET_LABELS[planet]} ${SIGN_LABELS[position.sign]} ${escapeHtml(position.formattedLongitude ?? '—')}</th><td>${HOUSE_LABELS[position.house]}</td></tr>`;
   }).join('');
-  return `<section class="result-section positions-section"><h2>Положения объектов</h2>${formatBirthDetails(birth)}<div class="table-scroll"><table class="positions"><thead><tr><th>Планета</th><th>Дом</th></tr></thead><tbody>${rows}</tbody></table></div>${boundaryData ? renderBoundaryMemberships(memberships) : ''}${renderReceptions(receptions, chart.positions)}${boundaryData ? renderBoundaryReceptions(boundaryReceptions) : ''}</section>`;
+  return `<section class="result-section positions-section"><h2>Положения объектов</h2>${formatBirthDetails(birth)}<div class="table-scroll"><table class="positions"><thead><tr><th>Планета</th><th>Дом</th></tr></thead><tbody>${rows}</tbody></table></div>${core ? renderPersonalityCore(core) : ''}${boundaryData ? renderBoundaryMemberships(memberships) : ''}${renderReceptions(receptions, chart.positions)}${boundaryData ? renderBoundaryReceptions(boundaryReceptions) : ''}</section>`;
 }
 
 export function renderResults({ positions, pairs, boundaryReceptions = [], result }, includeReceptions = false, optionKey = '0111', { includeBoundaries = false, boundaryOptionKey = '0111' } = {}) {

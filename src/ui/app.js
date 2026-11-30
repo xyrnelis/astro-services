@@ -1,16 +1,18 @@
 import { calculateCombined } from '../domain/calculate-combined.js';
+import { calculatePersonalityCore } from '../domain/calculate-personality-core.js';
 import { findBoundaryMemberships } from '../domain/find-boundary-memberships.js';
 import { findReceptionLists } from '../domain/find-receptions.js';
 import { calculateChart, getBrowserEphemeris } from '../astronomy/chart-calculator.js';
 import { searchCity } from '../astronomy/geo.js';
 import { resolveBirthInstant, resolveCosmogramInstant } from '../astronomy/time.js';
 import { resolveChartOptions } from '../domain/chart-options.js';
-import { renderCityMatches, renderPositions, renderResults } from './render.js';
+import { renderCityMatches, renderPositions, renderResults, renderPersonalityCoreSummary } from './render.js';
 import { clearSharedBirth, readSharedBirth, writeSharedBirth } from './share-url.js';
 
 export function initializeApp(root = document, services = {}) {
   const {
     calculateCombined: calculateScores = calculateCombined,
+    calculatePersonalityCore: calculateCore = calculatePersonalityCore,
     findBoundaryMemberships: detectMemberships = findBoundaryMemberships,
     findReceptionLists: detectReceptionLists = findReceptionLists,
     renderPositions: renderChartPositions = renderPositions,
@@ -53,6 +55,14 @@ export function initializeApp(root = document, services = {}) {
   let searchRequest = 0;
   let completedCalculation = null;
   let activeReceptionHelp = null;
+
+  positions.addEventListener('change', (event) => {
+    if (!event.target.matches('[data-core-option]') || !completedCalculation?.core) return;
+    const key = ['dual', 'boundaries', 'receptions'].map((option) => (
+      positions.querySelector(`[data-core-option="${option}"]`).checked ? '1' : '0'
+    )).join('');
+    positions.querySelector('[data-core-summary]').innerHTML = renderPersonalityCoreSummary(completedCalculation.core.variants[key]);
+  });
 
   const closeReceptionHelp = () => {
     if (!activeReceptionHelp) return;
@@ -251,10 +261,6 @@ export function initializeApp(root = document, services = {}) {
   });
 
   const calculate = async ({ updateUrl = true } = {}) => {
-    if (!selectedCity && !cosmogramInput.checked) {
-      setStatus('Сначала выберите город из результатов поиска.', 'error');
-      return false;
-    }
     setStatus('Загружаем эфемериды и рассчитываем карту...');
     results.replaceChildren();
     positions.replaceChildren();
@@ -267,6 +273,9 @@ export function initializeApp(root = document, services = {}) {
     updateBoundaryControls();
     resultSettings.hidden = true;
     try {
+      if (!selectedCity && !cosmogramInput.checked) {
+        throw new Error('Сначала выберите город из результатов поиска.');
+      }
       const options = resolveChartOptions({ chartMode: cosmogramInput.checked ? 'cosmogram' : 'timed', houseSystem: houseSystemInput.value });
       const birthTime = options.chartMode === 'cosmogram' ? null : form.elements.time.value.replace(/^(\d{2}:\d{2}):00$/, '$1');
       const birth = options.chartMode === 'cosmogram' ? resolveCosmogramInstant(form.elements.date.value) : resolveBirth({
@@ -280,6 +289,7 @@ export function initializeApp(root = document, services = {}) {
       const memberships = detectMemberships(chart.positions, chart.cusps);
       const { receptions, boundaryReceptions } = detectReceptionLists(chart.positions, memberships);
       const result = calculateScores(chart.positions, chart.cusps, memberships, receptions, boundaryReceptions);
+      const core = calculateCore({ ...chart, houseSystem: options.houseSystem }, { memberships, receptions, boundaryReceptions });
       const birthDetails = {
         ...birth,
         ...options,
@@ -289,8 +299,8 @@ export function initializeApp(root = document, services = {}) {
         latitude: selectedCity?.latitude,
         longitude: selectedCity?.longitude,
       };
-      positions.innerHTML = renderChartPositions(chart, birthDetails, receptions, { memberships, boundaryReceptions });
-      completedCalculation = { positions: chart.positions, cusps: chart.cusps, pairs: receptions, memberships, boundaryReceptions, result };
+      positions.innerHTML = renderChartPositions(chart, birthDetails, receptions, { memberships, boundaryReceptions }, core);
+      completedCalculation = { positions: chart.positions, cusps: chart.cusps, houseSystem: options.houseSystem, core, pairs: receptions, memberships, boundaryReceptions, result };
       receptionToggle.disabled = false;
       updateReceptionControls();
       boundaryToggle.disabled = false;

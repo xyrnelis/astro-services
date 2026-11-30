@@ -6,6 +6,7 @@ import { initializeApp } from '../src/ui/app.js';
 import { renderResults } from '../src/ui/render.js';
 import { calculateWithReceptions } from '../src/domain/calculate-with-receptions.js';
 import { resolveBirthInstant } from '../src/astronomy/time.js';
+import { SIGN_NAMES } from '../src/domain/zodiac-signs.js';
 
 function appDocument() {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -15,7 +16,7 @@ function appDocument() {
 }
 
 function testPositions() {
-  return {
+  const positions = {
     Sun: { sign: 'Gemini', house: 3 }, Moon: { sign: 'Leo', house: 5 },
     Mercury: { sign: 'Virgo', house: 6 }, Proserpina: { sign: 'Sagittarius', house: 9 },
     Venus: { sign: 'Taurus', house: 2 }, Chiron: { sign: 'Scorpio', house: 7 },
@@ -23,6 +24,9 @@ function testPositions() {
     Jupiter: { sign: 'Capricorn', house: 10 }, Neptune: { sign: 'Aquarius', house: 11 },
     Saturn: { sign: 'Cancer', house: 4 }, Uranus: { sign: 'Aquarius', house: 7 },
   };
+  return Object.fromEntries(Object.entries(positions).map(([planet, position]) => [
+    planet, { ...position, longitude: SIGN_NAMES.indexOf(position.sign) * 30 + 15 },
+  ]));
 }
 
 async function nextTask() {
@@ -231,6 +235,7 @@ it('prepares chart data once, selects cached variants and replaces all data for 
   const calls = { memberships: [], lists: [], calculations: [], positions: [], results: [] };
   let chartIndex = 0;
   initializeApp(document, {
+    calculatePersonalityCore: () => ({ variants: {} }),
     searchCity: async () => [{ label: 'Минск', timeZone: 'Europe/Minsk', latitude: 53.9, longitude: 27.56 }],
     resolveBirthInstant: () => ({ timeZone: 'Europe/Minsk' }),
     getBrowserEphemeris: async () => ({}),

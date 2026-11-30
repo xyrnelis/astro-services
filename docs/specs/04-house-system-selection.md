@@ -14,7 +14,7 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 - **[R4]** [Planet relationships](../models/PLANET-RELATIONS.md): canonical signs, houses and channel ownership.
 - **[R5]** [Architecture](../../ARCHITECTURE.md): current responsibilities and dependency boundaries.
 - **[R6]** [Chart calculation](../../src/astronomy/chart-calculator.js), [form coordination](../../src/ui/app.js) and [shared URLs](../../src/ui/share-url.js): evidence of current behavior.
-- [Implementation plan](04-house-system-selection-implementation.md): planned code boundaries, contracts, dependencies and verification sequence.
+- [Implementation plan](../plans/04-house-system-selection-implementation.md): planned code boundaries, contracts, dependencies and verification sequence.
 
 ## Behavior before this feature
 

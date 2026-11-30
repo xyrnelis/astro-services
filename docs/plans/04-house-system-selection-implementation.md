@@ -2,7 +2,7 @@
 
 **Feature Branch**: `04_house-system-selection`
 **Status**: Implemented; automated tests and build passed. Manual browser checks remain.
-**Behavior owner**: [Feature-04 specification](04-house-system-selection.md).
+**Behavior owner**: [Feature-04 specification](../specs/04-house-system-selection.md).
 
 ## Scope and evidence
 
