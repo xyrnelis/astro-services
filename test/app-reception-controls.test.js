@@ -5,6 +5,7 @@ import { JSDOM } from 'jsdom';
 import { initializeApp } from '../src/ui/app.js';
 import { renderResults } from '../src/ui/render.js';
 import { calculateWithReceptions } from '../src/domain/calculate-with-receptions.js';
+import { resolveBirthInstant } from '../src/astronomy/time.js';
 
 function appDocument() {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
@@ -85,9 +86,9 @@ it('uses minute precision for the birth-time control and calculation', async () 
   let resolvedTime;
   initializeApp(document, {
     searchCity: async () => [{ label: 'Минск', timeZone: 'Europe/Minsk', latitude: 53.9, longitude: 27.56 }],
-    resolveBirthInstant: ({ time }) => {
-      resolvedTime = time;
-      return { timeZone: 'Europe/Minsk' };
+    resolveBirthInstant: (birth) => {
+      resolvedTime = birth.time;
+      return resolveBirthInstant(birth);
     },
     getBrowserEphemeris: async () => ({}),
     calculateChart: async () => ({ positions: testPositions(), cusps: Array(12).fill(0) }),
@@ -116,6 +117,14 @@ it('uses minute precision for the birth-time control and calculation', async () 
   await nextTask();
   await nextTask();
   assert.equal(resolvedTime, '10:02');
+
+  time.value = '11:00';
+  form.dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await nextTask();
+  await nextTask();
+  assert.equal(resolvedTime, '11:00');
+  assert.equal(document.querySelector('#status').textContent, 'Расчёт готов.');
+  assert.equal(new URL(dom.window.location.href).searchParams.get('t'), '11:00');
 });
 
 it('exposes independent boundary controls and accessible help', () => {

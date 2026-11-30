@@ -248,7 +248,7 @@ export function initializeApp(root = document, services = {}) {
     updateBoundaryControls();
     resultSettings.hidden = true;
     try {
-      const birthTime = form.elements.time.value.replace(/:00$/, '');
+      const birthTime = form.elements.time.value.replace(/^(\d{2}:\d{2}):00$/, '$1');
       const birth = resolveBirth({
         date: form.elements.date.value,
         time: birthTime,
