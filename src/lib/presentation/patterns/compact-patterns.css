@@ -117,8 +117,12 @@
 .bp-nav-digest:not([hidden]){animation:news-rollout 220ms ease-out both;transform-origin:top}
 @keyframes news-rollout{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}
 .bp-nav-update{display:flex;align-items:flex-start;gap:12px}
+.bp-nav-update-group + .bp-nav-update-group{margin-top:16px}
+.bp-nav-update-group time{display:block;color:var(--text-muted);font-size:12px;margin-bottom:8px}
+.bp-nav-update + .bp-nav-update{margin-top:12px}
 .bp-nav-update svg{width:20px;height:20px;flex:none;color:var(--accent-primary);fill:currentColor}
-.bp-nav-update p{margin:0}
+.bp-nav-update p{margin:0;color:var(--text-muted)}
+.bp-nav-update-label{display:inline-block;padding:1px 5px;border-radius:3px;background:var(--field);color:var(--text-muted);font-size:12px;font-weight:400}
 @media (width<=1200px){
 .bp-nav-news{position:relative;left:auto;top:auto;order:1}
 .bp-nav-digest{width:min(260px, calc(100vw - 28px));inset:calc(100% + var(--page-section-gap) + 6px) 0 auto auto}

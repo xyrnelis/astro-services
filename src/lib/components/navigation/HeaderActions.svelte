@@ -7,6 +7,16 @@
   let open = $state(false);
   let news: HTMLDivElement;
   let trigger: HTMLButtonElement;
+  const updates = [
+    { date: '12.12.26', iso: '2026-12-12', entries: [
+      { planet: 'neptune', title: 'ui\\ux', text: 'Теперь можно переключаться между фиолетовой и красной.' },
+      { planet: 'uranus', title: 'feature', text: 'Можно посмотреть последние обновления сервиса в «Что нового»' },
+    ] },
+    { date: '11.12.26', iso: '2026-12-11', entries: [
+      { planet: 'venus', title: 'ui\\ux', text: 'Новый дизайн. Обновление 1-го экрана и навигации' },
+      { planet: 'saturn', title: 'arch', text: 'Обновлена архитектура сервиса' },
+    ] },
+  ];
   function close(restore = false) {
     open = false;
     if (restore) trigger?.focus();
@@ -28,10 +38,17 @@
       Что нового
     </button>
     <section class="bp-nav-digest bp-compact-cut" id="header-news" aria-label="Что нового" hidden={!open}>
-      <div class="bp-nav-update">
-        <svg aria-hidden="true" viewBox="0 0 512 512"><use href={`${publicAsset('astro-icons/astro-icons.svg')}#planet-saturn`} /></svg>
-        <p>Скоро будет</p>
-      </div>
+      {#each updates as group (group.iso)}
+        <div class="bp-nav-update-group">
+          <time datetime={group.iso}>{group.date}</time>
+          {#each group.entries as entry (entry.planet)}
+            <div class="bp-nav-update">
+              <svg aria-hidden="true" viewBox="0 0 512 512"><use href={`${publicAsset('astro-icons/astro-icons.svg')}#planet-${entry.planet}`} /></svg>
+              <p><span class="bp-nav-update-label">{entry.title}</span> {entry.text}</p>
+            </div>
+          {/each}
+        </div>
+      {/each}
     </section>
   </div>
   <button class="bp-nav-cut bp-compact-cut bp-nav-theme" data-bp-variant="BTN_CNT_C02_ICO" type="button" aria-label={label} title={label} onclick={() => theme.setTheme(target)}>
