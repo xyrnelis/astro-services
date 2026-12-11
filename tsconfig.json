@@ -1,0 +1,21 @@
+{
+  "extends": "$app/tsconfig",
+  "include": [
+    "src",
+    "test",
+    "vite.config.ts"
+  ],
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "strict": true,
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "types": [
+      "$app/types",
+      "node"
+    ],
+    "allowImportingTsExtensions": true
+  }
+}

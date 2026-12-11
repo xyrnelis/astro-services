@@ -14,7 +14,7 @@ Identify the planets that most strongly reflect and influence personality under 
 - **[R4]** [Boundary scoring](../specs/03-boundary-planet-channel-scoring.md): additional sign/house memberships and their interaction with receptions.
 - **[R5]** [House systems and cosmograms](04-house-system-selection.md): selected house frame and unknown-time convention.
 - **[R6]** [Current architecture](../../ARCHITECTURE.md): astronomy, domain and UI responsibilities.
-- **[R7]** [Positions panel renderer](../../src/ui/render.js): existing placements, boundary and reception sections.
+- **[R7]** [Positions panel renderer](../../src/lib/presentation/render.js): existing placements, boundary and reception sections.
 
 - [Implementation plan](../plans/05-personality-core-calculation-implementation.md): proposed modules, contracts and verification sequence.
 

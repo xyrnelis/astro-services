@@ -1,7 +1,7 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { rulersBySign } from '../src/domain/channel-relations.js';
-import { findReceptionLists, findReceptions } from '../src/domain/find-receptions.js';
+import { rulersBySign } from '../src/lib/calculation/domain/channel-relations.js';
+import { findReceptionLists, findReceptions } from '../src/lib/calculation/domain/find-receptions.js';
 
 function positions(overrides = {}) {
   const defaults = {

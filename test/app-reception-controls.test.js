@@ -3,13 +3,13 @@ import { it } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { initializeApp } from '../src/ui/app.js';
-import { renderResults } from '../src/ui/render.js';
-import { calculateWithReceptions } from '../src/domain/calculate-with-receptions.js';
-import { resolveBirthInstant } from '../src/astronomy/time.js';
-import { SIGN_NAMES } from '../src/domain/zodiac-signs.js';
+import { renderResults } from '../src/lib/presentation/render.js';
+import { calculateWithReceptions } from '../src/lib/calculation/domain/calculate-with-receptions.js';
+import { resolveBirthInstant } from '../src/lib/calculation/astronomy/time.js';
+import { SIGN_NAMES } from '../src/lib/calculation/domain/zodiac-signs.js';
 
 function appDocument() {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('./fixtures/legacy-index.html', import.meta.url), 'utf8');
   const dom = new JSDOM(html, { url: 'https://example.test/' });
   initializeApp(dom.window.document);
   return dom.window;
@@ -52,7 +52,7 @@ it('shows the house system note only for the solar system', () => {
 });
 
 it('calculates a cosmogram without time or city and resets timed mode to Placidus', async () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('./fixtures/legacy-index.html', import.meta.url), 'utf8');
   const dom = new JSDOM(html, { url: 'https://example.test/' });
   let request;
   initializeApp(dom.window.document, {
@@ -133,7 +133,7 @@ it('resets and disables option 4 when option 3 is switched off', () => {
 });
 
 it('uses minute precision for the birth-time control and calculation', async () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('./fixtures/legacy-index.html', import.meta.url), 'utf8');
   const dom = new JSDOM(html, { url: 'https://example.test/' });
   const { document } = dom.window;
   let resolvedTime;
@@ -223,7 +223,7 @@ it('exposes independent boundary controls and accessible help', () => {
 });
 
 it('prepares chart data once, selects cached variants and replaces all data for a new chart', async () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('./fixtures/legacy-index.html', import.meta.url), 'utf8');
   const dom = new JSDOM(html, { url: 'https://example.test/' });
   const { document } = dom.window;
   const charts = [1, 2].map((id) => ({ positions: testPositions(), cusps: [id] }));

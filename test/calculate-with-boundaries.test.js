@@ -1,7 +1,7 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateChannels, buildRankingSnapshot, createStepReason } from '../src/domain/calculate-channels.js';
-import { calculateWithBoundaries } from '../src/domain/calculate-with-boundaries.js';
+import { calculateChannels, buildRankingSnapshot, createStepReason } from '../src/lib/calculation/domain/calculate-channels.js';
+import { calculateWithBoundaries } from '../src/lib/calculation/domain/calculate-with-boundaries.js';
 
 function positions(overrides = {}) {
   const base = {

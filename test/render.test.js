@@ -1,22 +1,22 @@
 import { readFile } from 'node:fs/promises';
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildRankingSnapshot } from '../src/domain/calculate-channels.js';
-import { calculateWithReceptions } from '../src/domain/calculate-with-receptions.js';
+import { buildRankingSnapshot } from '../src/lib/calculation/domain/calculate-channels.js';
+import { calculateWithReceptions } from '../src/lib/calculation/domain/calculate-with-receptions.js';
 import {
   CONJUNCTION_SYMBOL,
   HOUSE_LABELS,
   PLANET_LABELS,
   SIGN_LABELS,
-} from '../src/domain/channels.js';
-import { renderPositions, renderResults } from '../src/ui/render.js';
+} from '../src/lib/presentation/icons.js';
+import { renderPositions, renderResults } from '../src/lib/presentation/render.js';
 
 const fixtures = JSON.parse(
-  await readFile(new URL('../astro_channels_fixtures_v1.json', import.meta.url), 'utf8'),
+  await readFile(new URL('./fixtures/astro_channels_fixtures_v1.json', import.meta.url), 'utf8'),
 );
-const iconSprite = await readFile(new URL('../public/astro-icons/astro-icons.svg', import.meta.url), 'utf8');
+const iconSprite = await readFile(new URL('../static/astro-icons/astro-icons.svg', import.meta.url), 'utf8');
 const iconManifest = JSON.parse(
-  await readFile(new URL('../public/astro-icons/manifest.json', import.meta.url), 'utf8'),
+  await readFile(new URL('../static/astro-icons/manifest.json', import.meta.url), 'utf8'),
 );
 const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
@@ -43,13 +43,13 @@ it('maps every astrology label to an accessible symbol in the supplied sprite', 
   ];
 
   for (const id of ids) {
-    assert.match(Object.values(labels).join(''), new RegExp(`href="\\./astro-icons/astro-icons\\.svg#${id}"`));
+    assert.match(Object.values(labels).join(''), new RegExp(`href="/astro-icons/astro-icons\\.svg#${id}"`));
   }
   for (const label of Object.values(labels)) {
     const id = label.match(/#([^"]+)/)?.[1];
     assert.ok(id, 'icon label must reference a sprite symbol');
     assert.match(label, new RegExp(`viewBox="${spriteViewBox(id)}" preserveAspectRatio="xMidYMid meet"`));
-    assert.match(label, /<svg class="astro-symbol(?: astro-symbol-(?:house|planet|sign))?" role="img" aria-label="[^"]+" title="[^"]+" viewBox="[^"]+" preserveAspectRatio="xMidYMid meet"><use href="\.\/astro-icons\/astro-icons\.svg#[^"]+"><\/use><\/svg>/);
+    assert.match(label, /<svg class="astro-symbol(?: astro-symbol-(?:house|planet|sign))?" role="img" aria-label="[^"]+" title="[^"]+" viewBox="[^"]+" preserveAspectRatio="xMidYMid meet"><use href="\/astro-icons\/astro-icons\.svg#[^"]+"><\/use><\/svg>/);
   }
 });
 
@@ -80,7 +80,7 @@ it('keeps optical stroke corrections synchronized between planet sources and the
 
   for (const [id, strokeWidth] of adjustedPlanets) {
     const icon = iconManifest.icons.find((entry) => entry.id === id);
-    const source = await readFile(new URL(`../public/astro-icons/${icon.file}`, import.meta.url), 'utf8');
+    const source = await readFile(new URL(`../static/astro-icons/${icon.file}`, import.meta.url), 'utf8');
 
     assert.equal(icon.opticalStyle.strokeWidth, strokeWidth);
     assert.match(source, new RegExp(`<style>g \\{ stroke-width: ${strokeWidth}; \\}</style>`));
@@ -108,8 +108,8 @@ it('renders all channels, expandable steps, and the Proserpina notice', () => {
   assert.match(markup, /Шаг 1/);
   assert.match(markup, /astro-icons\.svg#planet-sun/);
   assert.match(markup, /astro-icons\.svg#sign-capricorn/);
-  assert.match(markup, /Планеты в соединении с <svg class="astro-symbol astro-symbol-planet" role="img" aria-label="Солнце" title="Солнце"[^>]+><use href="\.\/astro-icons\/astro-icons\.svg#planet-sun"><\/use><\/svg>/);
-  assert.match(markup, /astro-icons\.svg#planet-sun"><\/use><\/svg> <svg class="astro-symbol" role="img" aria-label="Соединение" title="Соединение"[^>]+><use href="\.\/astro-icons\/astro-icons\.svg#aspect-conjunction/);
+  assert.match(markup, /Планеты в соединении с <svg class="astro-symbol astro-symbol-planet" role="img" aria-label="Солнце" title="Солнце"[^>]+><use href="\/astro-icons\/astro-icons\.svg#planet-sun"><\/use><\/svg>/);
+  assert.match(markup, /astro-icons\.svg#planet-sun"><\/use><\/svg> <svg class="astro-symbol" role="img" aria-label="Соединение" title="Соединение"[^>]+><use href="\/astro-icons\/astro-icons\.svg#aspect-conjunction/);
   assert.doesNotMatch(markup, /zodiacfonts|<img class="astro-symbol"/);
   assert.doesNotMatch(markup, /72 начислений|53\.2000, 29\.2000/);
   assert.match(markup, /Верхние значения по каналам|Глобальный максимум|Ранжирование по сумме/);
@@ -179,7 +179,7 @@ it('renders prepared boundary memberships and reception configurations without c
   assert.doesNotMatch(baseline, /Пограничности|Взаимные рецепции с пограничностью/);
 
   const markup = renderPositions(chart, undefined, receptions, { memberships, boundaryReceptions });
-  const table = baseline.match(/<div class="table-scroll">.*?<\/div>/)[0];
+  const table = baseline.match(/<div class="table-scroll"[^>]*>.*?<\/div>/)[0];
   const originalList = baseline.match(/<section class="receptions">.*?<\/section>/)[0];
   assert.ok(markup.includes(table));
   assert.ok(markup.includes(originalList));
@@ -286,8 +286,8 @@ it('selects cached Feature-03 results and displays their score provenance', () =
   assert.match(combined, /class="boundary-count"/);
   assert.match(combined, /class="reception-count"/);
   assert.match(styles, /\.reception-count, \.boundary-count \{ font-size: inherit;/);
-  assert.match(styles, /\.reception-count \{ color: #21623f; \}/);
-  assert.match(styles, /\.boundary-count \{ color: #815000; \}/);
+  assert.match(styles, /\.reception-count \{ color: var\(--score-reception\); \}/);
+  assert.match(styles, /\.boundary-count \{ color: var\(--score-boundary\); \}/);
   assert.doesNotMatch(boundary, /Шаг 9/);
   assert.deepEqual(state, before);
 });
@@ -321,8 +321,12 @@ it('renders natal and post-exchange boundary events in their own steps and recep
   assert.match(step2, /baseline event/);
   assert.match(step2, /natal boundary \(погр\)/);
   assert.equal((channel.match(/baseline event/g) ?? []).length, 1);
-  assert.match(channel, /Шаг 5: stationary partner \(погр\)/);
-  assert.match(channel, /Шаг 8: second configuration \(погр\)/);
+  const channelText = channel
+    .replace(/<svg [^>]*aria-label="([^"]*)"[^>]*>.*?<\/svg>/g, '$1')
+    .replace(/<[^>]+>/g, '');
+  assert.ok(channelText.includes('Шаг 3 (Луна в знаке): Светила +1 ordinary exchange'));
+  assert.ok(channelText.includes('Шаг 5 (Планеты в соединении с Солнце (полнознак)): Светила +1 stationary partner (погр)'));
+  assert.ok(channelText.includes('Шаг 8 (Планеты в знаках канала): Светила +1 second configuration (погр)'));
   assert.equal((channel.match(/class="reception-group"/g) ?? []).length, 2);
   assert.match(channel, /Водолее.*Льве/);
   const receptionOnly = renderResults(state, true);

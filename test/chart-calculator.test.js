@@ -1,7 +1,8 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { ChartCalculationError, calculateChart, createEphemerisAdapter } from '../src/astronomy/chart-calculator.js';
-import { PLANETS } from '../src/domain/channels.js';
+import { ChartCalculationError, calculateChart } from '../src/lib/calculation/astronomy/chart-calculator.js';
+import { createEphemerisAdapter } from '../src/lib/adapters/ephemeris/swiss-browser.js';
+import { PLANETS } from '../src/lib/calculation/domain/channels.js';
 
 it('stops when Placidus house cusps are unavailable', async () => {
   const ephemeris = {
@@ -13,6 +14,19 @@ it('stops when Placidus house cusps are unavailable', async () => {
   await assert.rejects(
     () => calculateChart({ utc: new Date('1997-01-11T08:02:44Z'), latitude: 53.2167, longitude: 29.2 }, ephemeris),
     (error) => error instanceof ChartCalculationError && error.code === 'placidus-unavailable',
+  );
+});
+
+it('preserves the cause of an engine failure during Placidus calculation', async () => {
+  const cause = new Error('Native house calculation failed');
+  const adapter = createEphemerisAdapter({
+    julianDay: () => 1,
+    houses: () => { throw cause; },
+  }, {});
+
+  await assert.rejects(
+    () => calculateChart({ utc: new Date('1997-01-11T08:02:44Z'), latitude: 53.2167, longitude: 29.2 }, adapter),
+    { code: 'ephemeris-calculation-failed', cause },
   );
 });
 

@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises';
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateChannels } from '../src/domain/calculate-channels.js';
+import { calculateChannels } from '../src/lib/calculation/domain/calculate-channels.js';
 
 const fixtures = JSON.parse(
-  await readFile(new URL('../astro_channels_fixtures_v1.json', import.meta.url), 'utf8'),
+  await readFile(new URL('./fixtures/astro_channels_fixtures_v1.json', import.meta.url), 'utf8'),
 );
 
 describe('calculateChannels', () => {

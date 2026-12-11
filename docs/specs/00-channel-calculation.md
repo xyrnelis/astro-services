@@ -7,15 +7,15 @@ Status: implemented behavior, documented from the supplied source archive (Novem
 Calculate the six-channel matrix from the twelve natal object positions, retain each `+1` award, and present the existing matrix, summaries, and detailed steps.
 
 - [Planet and channel relationships](../models/PLANET-RELATIONS.md): canonical channel membership, signs, houses, and lookup ownership.
-- [`calculate-channels.js`](../../src/domain/calculate-channels.js): verified implementation of the baseline scoring algorithm and output.
-- [`render.js`](../../src/ui/render.js): verified matrix, summary, and detailed-step presentation.
+- [`calculate-channels.js`](../../src/lib/calculation/domain/calculate-channels.js): verified implementation of the baseline scoring algorithm and output.
+- [`render.js`](../../src/lib/presentation/render.js): verified matrix, summary, and detailed-step presentation.
 - [Architecture](../../ARCHITECTURE.md): current entry points and dependency boundaries.
 
 ## Inputs and validation
 
 - `calculateChannels(positions)` receives `chart.positions` keyed by the twelve IDs in `PLANETS`.
 - Every configured object must have a position with a recognized `sign` and `house`; otherwise the function throws `Некорректное положение объекта: <planet>`.
-- Extra position fields are not used by the scoring rules. Position calculation and house assignment belong to `src/astronomy/chart-calculator.js`.
+- Extra position fields are not used by the scoring rules. Position calculation and house assignment belong to `src/lib/calculation/astronomy/chart-calculator.js`.
 - Source-channel order and planet roles come from `CHANNELS`: `planets[0]` is primary and `planets[1]` is secondary.
 
 ## Award rules (steps 1–8)
@@ -56,7 +56,7 @@ The function returns one object:
 - `events` retains one entry per awarded point in source/step/candidate iteration order.
 - Each event has `sourceChannel`, `targetChannel`, `sourceIndex`, `targetIndex`, `step`, `points` and `reason`.
 - Steps 1–4 and 7–8 additionally record `sourcePlanet` and `matchedSign` or `matchedHouse` as applicable. Steps 5–6 additionally record `matchedPlanet` and `matchedSign`.
-- Event `reason` is an HTML-formatted Russian label built from the existing planet, sign, house and conjunction symbols.
+- Event `reason` is a plain Russian text explanation; the presentation renderer reconstructs SVG symbols from structured event fields. Numeric scoring and event identity are unchanged.
 - `rowTotals[i]` is the sum of `matrix[i]`.
 - `rowLeaders[i]` contains all target channel IDs tied for the largest value in row `i`.
 - `globalTopByTotal` contains all source channel IDs tied for the largest `rowTotals` value.

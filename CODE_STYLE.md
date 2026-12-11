@@ -7,7 +7,7 @@ Read this file before changing source code. Task approval and verification workf
 - Inspect the affected code and any configured formatter, linter, test runner, or type checker before making style decisions.
 - Follow established conventions in the edited area. Apply the defaults below only when no local convention exists.
 - Keep formatting changes inside the approved scope. Preserve public exports, serialized fields, user-visible behavior, and existing interfaces unless a change is approved.
-- Use the project's existing browser JavaScript ES modules, HTML, CSS, and Node build scripts. Introduce another framework, language, build system, or dependency only when a demonstrated need is approved.
+- Use SvelteKit 3, Svelte 5, TypeScript for application interfaces, and the existing JavaScript calculation modules. Preserve the portable core when changing the UI or build system.
 
 ## JavaScript and naming
 
@@ -16,7 +16,7 @@ Read this file before changing source code. Task approval and verification workf
 - Use lowercase kebab-case for new JavaScript module filenames, following existing files such as `calculate-channels.js`.
 - Name values for their domain meaning. Include units in names where numerical units or time representations could be confused.
 - Prefer `const`; use `let` for reassignment. Avoid unnecessary mutation of shared data and broad mutable module state.
-- Use JSDoc to clarify public data shapes or complex inputs where it materially improves understanding. Do not introduce TypeScript solely for annotations.
+- Use JSDoc to clarify public data shapes or complex inputs where it materially improves understanding. Introduce TypeScript where public application contracts or frontend components benefit; avoid mass-converting verified domain algorithms.
 
 ## File organization and reuse
 
@@ -29,17 +29,18 @@ Read this file before changing source code. Task approval and verification workf
 
 ## Imports and dependencies
 
-- Use explicit relative ES-module imports with `.js` extensions, consistent with the current source tree.
+- Use explicit relative ES-module imports with `.js` extensions inside the headless core.
+- In SvelteKit components, use `./` for sibling modules and `#lib/` for library modules in other folders. Include file extensions.
 - Import public exports instead of reaching into another module's private details. Avoid circular dependencies, wildcard imports, and unnecessary import-time side effects.
 - Keep browser-only APIs at their established boundary. Core domain calculations should remain callable without a DOM.
 - Add third-party packages or remote services only when approved. Avoid dependencies that impose required paid accounts or a server runtime on the published website.
 
 ## Static-site compatibility
 
-- Keep deployable functionality compatible with static hosting on GitHub Pages. Avoid runtime assumptions about Node, a private server, writable server files, or backend routes.
-- Use asset and navigation paths that work when the website is served from a repository subpath. Check generated paths in the built site.
+- Keep the publicly prerendered routes capable of static deployment where possible. Initial hosting may be Vercel. Avoid introducing required backend routes without approval.
+- Use root paths for root deployments; configure base paths explicitly when deploying under a repository subpath. Verify generated paths in the target build.
 - Keep secrets, local configuration, internal documentation, and non-runtime files out of the published distribution. Assume all shipped browser JavaScript and network requests are publicly observable.
-- Preserve the existing build and publishing workflow unless an approved task requires changing it.
+- The approved SvelteKit migration replaces the old copy-based build; keep future build and publishing changes within an approved task.
 
 ## Data and calculation boundaries
 

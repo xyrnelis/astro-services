@@ -12,8 +12,8 @@ them below the existing planet positions table.
 - [Current architecture](../../ARCHITECTURE.md): current call flow and responsibilities.
 - [Planet relationships](../models/PLANET-RELATIONS.md): canonical catalog, rulers and shared projections.
 - [Reception contract](../models/RECEPTION-CONTRACT.md): input, output, ID and ordering.
-- Existing source: `src/domain/channels.js`, `src/astronomy/chart-calculator.js`,
-  `src/domain/calculate-channels.js`, `src/ui/app.js`, `src/ui/render.js`.
+- Existing source: `src/lib/calculation/domain/channels.js`, `src/lib/calculation/astronomy/chart-calculator.js`,
+  `src/lib/calculation/domain/calculate-channels.js`, `src/ui/app.js`, `src/lib/presentation/render.js`.
 - Stage 2 is specified separately in `docs/specs/02-reception-channel-impact.md`.
 
 ## Business rules
@@ -50,20 +50,20 @@ AND A in rulersBySign[sign(B)]
 
 **Add**
 
-- `src/domain/channel-relations.js`: move existing shared lookup maps from `channels.js`
+- `src/lib/calculation/domain/channel-relations.js`: move existing shared lookup maps from `channels.js`
   and add `rulersBySign`, all generated from `CHANNELS`. Existing calculation and render
   modules must import these extracted maps. See [relationship ownership](../models/PLANET-RELATIONS.md).
-- `src/domain/find-receptions.js`: pure `findReceptions(positions)` consumed by existing
+- `src/lib/calculation/domain/find-receptions.js`: pure `findReceptions(positions)` consumed by existing
   `app.js`. Keep its pair builder, predicate and JSDoc contract local unless reused elsewhere.
 
 **Change**
 
-- `src/domain/channels.js`: remove definitions of four extracted lookup maps; preserve
+- `src/lib/calculation/domain/channels.js`: remove definitions of four extracted lookup maps; preserve
   `CHANNELS`, `PLANETS`, `DISPLAY_PLANETS` and existing display constants. Add the
   plain-text Russian labels needed by the renderer in the existing presentation catalog.
-- `src/domain/calculate-channels.js`: replace mapping imports; preserve all eight steps
+- `src/lib/calculation/domain/calculate-channels.js`: replace mapping imports; preserve all eight steps
   and the public result shape.
-- `src/ui/render.js`: change `channelIndexById` import; extend `renderPositions()` to accept
+- `src/lib/presentation/render.js`: change `channelIndexById` import; extend `renderPositions()` to accept
   detected pairs and show the new subsection after the positions table.
 - `src/ui/app.js`: call the detector after chart calculation; pass pairs into
   `renderPositions()` in both manual and shared-link flows.

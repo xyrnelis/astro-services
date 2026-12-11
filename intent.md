@@ -1,7 +1,15 @@
 # Product Intent: Astro Services
 
-Astro Services is a website that brings together independent astrology tools for calculations and exploring astrological data. Each tool serves a specific purpose and presents its results clearly.
+Astro Services brings together independent astrology tools for calculating
+and exploring astrological data. Each tool has a specific purpose. The platform
+should support additional tools with consistent, accessible Russian UI.
 
-The platform should support the addition of new astrology services while maintaining a consistent, accessible user experience.
+Initial deployment may use a free SvelteKit-compatible host such as Vercel.
+The application should remain capable of static generation where possible,
+including optional deployment on GitHub Pages after configuring its base path.
 
-The website must be compatible with **free static hosting on GitHub Pages**.
+Calculation Core must remain independent of UI frameworks, browser APIs,
+Swiss-specific code and hosting. The same calculation contracts should permit
+later local, worker and server execution with an interchangeable ephemeris
+provider. Backend hosting, an external API and animated chart rendering are
+possible future directions; none is currently required for operation.

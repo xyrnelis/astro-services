@@ -4,7 +4,7 @@ Status: domain reference for Stage 1 and later channel extensions.
 
 ## Canonical data
 
-`src/domain/channels.js` owns `CHANNELS`, `PLANETS` and `DISPLAY_PLANETS`.
+`src/lib/calculation/domain/channels.js` owns `CHANNELS`, `PLANETS` and `DISPLAY_PLANETS`.
 There are six channels. Each defines two planet IDs, two sign IDs and two house numbers.
 Planet, sign and house ownership is unique across channels.
 `CHANNELS[n].planets[0]` is primary; `[1]` is minor for the existing scoring steps.
@@ -24,7 +24,7 @@ Chart positions must never be copied into permanent channel relationships.
 ## Shared projections
 
 Stage 1 extracts the four generated maps from `channels.js` into
-`src/domain/channel-relations.js` and adds one generated map there:
+`src/lib/calculation/domain/channel-relations.js` and adds one generated map there:
 
 - `channelIndexById[channelId]`: row/column index.
 - `channelByPlanet[planetId]`: owning channel ID.
@@ -37,9 +37,9 @@ Do not re-export or copy `PLANETS` or `DISPLAY_PLANETS`; import them from `chann
 
 ## Required consumers
 
-- Existing `src/domain/calculate-channels.js` imports the four moved maps.
-- Existing `src/ui/render.js` imports `channelIndexById` from the shared module.
-- `src/domain/find-receptions.js` imports `rulersBySign`.
+- Existing `src/lib/calculation/domain/calculate-channels.js` imports the four moved maps.
+- Existing `src/lib/presentation/render.js` imports `channelIndexById` from the shared module.
+- `src/lib/calculation/domain/find-receptions.js` imports `rulersBySign`.
 - `channels.js` no longer declares the four moved maps.
 - `channel-relations.js` imports `CHANNELS` from `channels.js`; no reverse import is allowed.
 

@@ -1,13 +1,14 @@
-import { calculateCombined } from '../domain/calculate-combined.js';
-import { calculatePersonalityCore } from '../domain/calculate-personality-core.js';
-import { findBoundaryMemberships } from '../domain/find-boundary-memberships.js';
-import { findReceptionLists } from '../domain/find-receptions.js';
-import { calculateChart, getBrowserEphemeris } from '../astronomy/chart-calculator.js';
-import { searchCity } from '../astronomy/geo.js';
-import { resolveBirthInstant, resolveCosmogramInstant } from '../astronomy/time.js';
-import { resolveChartOptions } from '../domain/chart-options.js';
-import { renderCityMatches, renderPositions, renderResults, renderPersonalityCoreSummary } from './render.js';
-import { clearSharedBirth, readSharedBirth, writeSharedBirth } from './share-url.js';
+import { calculateCombined } from '../lib/calculation/domain/calculate-combined.js';
+import { calculatePersonalityCore } from '../lib/calculation/domain/calculate-personality-core.js';
+import { findBoundaryMemberships } from '../lib/calculation/domain/find-boundary-memberships.js';
+import { findReceptionLists } from '../lib/calculation/domain/find-receptions.js';
+import { calculateChart } from '../lib/calculation/astronomy/chart-calculator.js';
+import { getBrowserEphemeris } from '../lib/adapters/ephemeris/swiss-browser.js';
+import { searchCity } from '../lib/adapters/city/geo.js';
+import { resolveBirthInstant, resolveCosmogramInstant } from '../lib/calculation/astronomy/time.js';
+import { resolveChartOptions } from '../lib/calculation/domain/chart-options.js';
+import { renderCityMatches, renderPositions, renderResults, renderPersonalityCoreSummary } from '../lib/presentation/render.js';
+import { clearSharedBirth, readSharedBirth, writeSharedBirth } from '../lib/presentation/share-url.js';
 
 export function initializeApp(root = document, services = {}) {
   const {

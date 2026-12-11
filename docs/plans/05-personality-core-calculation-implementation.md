@@ -19,10 +19,10 @@ No new dependency, framework, server, birth input, share-URL field or channel-sc
 
 - [App coordinator](../../src/ui/app.js) builds the chart, detects boundary memberships and reception lists, calculates channel variants and renders the positions panel in the shared manual/URL calculation path.
 - The completed-result cache now retains `houseSystem` and the core variants alongside the existing positions, cusps, reception lists and channel results. Core evaluation receives the selected house system explicitly.
-- [Positions renderer](../../src/ui/render.js) produces the placements table and existing lists through `renderPositions()`. The core section belongs directly after the planet placements table, before boundary and reception lists.
-- [Boundary detector](../../src/domain/find-boundary-memberships.js) already returns additional sign/house facts with trigger identities and distances. Reuse it for natal and post-exchange membership detection.
-- [Reception detector](../../src/domain/find-receptions.js) returns original pairs and distinct boundary-derived reception configurations. Reuse these results; major-only core mode must not change reception eligibility.
-- [Combined scoring](../../src/domain/calculate-combined.js) already keeps each exchange independent and reuses the supplied cusp frame. Its channel contribution events are not Personality Core events.
+- [Positions renderer](../../src/lib/presentation/render.js) produces the placements table and existing lists through `renderPositions()`. The core section belongs directly after the planet placements table, before boundary and reception lists.
+- [Boundary detector](../../src/lib/calculation/domain/find-boundary-memberships.js) already returns additional sign/house facts with trigger identities and distances. Reuse it for natal and post-exchange membership detection.
+- [Reception detector](../../src/lib/calculation/domain/find-receptions.js) returns original pairs and distinct boundary-derived reception configurations. Reuse these results; major-only core mode must not change reception eligibility.
+- [Combined scoring](../../src/lib/calculation/domain/calculate-combined.js) already keeps each exchange independent and reuses the supplied cusp frame. Its channel contribution events are not Personality Core events.
 
 ## Implemented flow
 
@@ -44,7 +44,7 @@ Keep the original chart and channel caches unchanged. Switching a core setting p
 
 ### Module and input
 
-- Add `src/domain/calculate-personality-core.js` as a pure domain module imported by the app.
+- Add `src/lib/calculation/domain/calculate-personality-core.js` as a pure domain module imported by the app.
 - Proposed entry point: `calculatePersonalityCore(chart, { memberships, receptions, boundaryReceptions })`.
 - The required chart context contains all original object positions, 12 ordered cusps and the selected `houseSystem`.
 - Validate the data needed by core evaluation: complete known planets, recognized signs/houses, valid longitudes, supported system and finite cusps. Do not infer a house system from coincidental cusp spacing.
@@ -87,7 +87,7 @@ Implemented keys use the bit order dual rulership, boundaries, receptions (`000`
 
 - Extend `renderPositions()` with an optional core-data argument after its existing arguments, preserving current callers and output when that argument is absent.
 - Render the heading, one row of the three checkboxes and a separately replaceable summary container. Use the exact labels and initial unchecked states from the specification.
-- Add a focused `renderPersonalityCoreSummary()` export in `src/ui/render.js`, used by initial rendering and checkbox updates; formatting must consume prepared counts rather than calculate eligibility.
+- Add a focused `renderPersonalityCoreSummary()` export in `src/lib/presentation/render.js`, used by initial rendering and checkbox updates; formatting must consume prepared counts rather than calculate eligibility.
 - Render original entries with `(xN)`, followed on the next line by supplemental entries inside literal braces only when the selected variant has additions. Expose supplemental provenance without changing original counts or sort order.
 - In `src/ui/app.js`, add the injectable core calculator alongside existing domain services. Compute/cache its variants using the completed chart and already-detected memberships/receptions.
 - Delegate core checkbox events from the stable positions container because the section is generated after each chart. Read only core-specific controls and replace only the summary so focus is preserved.

@@ -172,7 +172,7 @@ Extend channel scoring with optional additional sign/house memberships for plane
 
 ### Architecture Delta and Scope
 
-- `src/astronomy/chart-calculator.js`: prerequisite exact-cusp house assignment and focused regression tests; retain full-precision coordinates.
-- `src/domain/calculate-channels.js`, `src/domain/calculate-with-receptions.js`, `src/domain/find-receptions.js`: boundary placement evaluation, reception interaction and event provenance, preserving existing exports when boundary mode is off.
-- `src/ui/app.js`, `src/ui/render.js`, `src/styles.css`, `index.html`: precomputed mode selection, new lists, settings, score suffixes, and event grouping.
+- `src/lib/calculation/astronomy/chart-calculator.js`: prerequisite exact-cusp house assignment and focused regression tests; retain full-precision coordinates.
+- `src/lib/calculation/domain/calculate-channels.js`, `src/lib/calculation/domain/calculate-with-receptions.js`, `src/lib/calculation/domain/find-receptions.js`: boundary placement evaluation, reception interaction and event provenance, preserving existing exports when boundary mode is off.
+- `src/lib/components/channels/`, `src/lib/presentation/render.js`, `src/styles.css`: precomputed mode selection, new lists, settings, score suffixes, and event grouping (migration paths).
 - Implement and test unresolved calculation semantics only after clarification; no new server or astronomy system.

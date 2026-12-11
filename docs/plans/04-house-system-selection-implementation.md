@@ -14,12 +14,12 @@ This plan maps Feature-04 requirements to the inspected source. Business rules a
 
 ## Constraints identified during planning
 
-- [Chart calculator](../../src/astronomy/chart-calculator.js): selects between Placidus and solar whole-sign cusps; the browser adapter requests Placidus houses only for that system.
-- [Time resolver](../../src/astronomy/time.js): `resolveBirthInstant()` requires a date and time and resolves timezone or manual-offset input. It must not silently acquire an assumed-time default.
+- [Chart calculator](../../src/lib/calculation/astronomy/chart-calculator.js): selects between Placidus and solar whole-sign cusps; the browser adapter requests Placidus houses only for that system.
+- [Time resolver](../../src/lib/calculation/astronomy/time.js): `resolveBirthInstant()` requires a date and time and resolves timezone or manual-offset input. It must not silently acquire an assumed-time default.
 - [App coordinator](../../src/ui/app.js): submission requires a selected city, Enter-key submission requires a time, and manual/URL calculations share the same pipeline and completed-result cache.
-- [Renderer](../../src/ui/render.js): `formatBirthDetails()` accesses `birth.time.length` and formats coordinates unconditionally; unknown time or absent location would currently fail.
-- [Shared URLs](../../src/ui/share-url.js): required parameters are global rather than mode-specific; detection and clearing also depend on that parameter list.
-- [Boundary detector](../../src/domain/find-boundary-memberships.js) accepts positions and numbered cusps. [Combined scoring](../../src/domain/calculate-combined.js) calls it again on each virtual reception exchange using the supplied cusp array.
+- [Renderer](../../src/lib/presentation/render.js): `formatBirthDetails()` accesses `birth.time.length` and formats coordinates unconditionally; unknown time or absent location would currently fail.
+- [Shared URLs](../../src/lib/presentation/share-url.js): required parameters are global rather than mode-specific; detection and clearing also depend on that parameter list.
+- [Boundary detector](../../src/lib/calculation/domain/find-boundary-memberships.js) accepts positions and numbered cusps. [Combined scoring](../../src/lib/calculation/domain/calculate-combined.js) calls it again on each virtual reception exchange using the supplied cusp array.
 
 ## Planned data flow
 
@@ -40,7 +40,7 @@ The UI coordinates these steps. Astronomy owns astronomical positions and house 
 ### Chart options and entered birth data
 
 - Proposed stable identifiers: `chartMode` is `timed` or `cosmogram`; `houseSystem` is `placidus` or `whole-sign-sun`.
-- Add `src/domain/chart-options.js` as the shared owner of supported identifiers, default resolution and valid combinations. Its real consumers are form coordination, shared-input parsing and chart calculation.
+- Add `src/lib/calculation/domain/chart-options.js` as the shared owner of supported identifiers, default resolution and valid combinations. Its real consumers are form coordination, shared-input parsing and chart calculation.
 - Resolve omitted legacy options to timed Placidus. For explicit cosmogram mode with no system supplied, resolve its only permitted system. Reject unsupported identifiers and explicitly incompatible combinations.
 - Keep display labels in presentation code, separate from serialized identifiers. Retain the existing application language.
 - Preserve entered date and applicable city/offset data. Represent unknown birth time as `time: null` in normalized input; ignore stale time-field contents in cosmogram mode.
@@ -67,19 +67,19 @@ The UI coordinates these steps. Astronomy owns astronomical positions and house 
 
 ### Astronomy
 
-- `src/astronomy/chart-calculator.js`: accept validated options, default omitted options for existing callers, and branch house assignment by the effective system.
+- `src/lib/calculation/astronomy/chart-calculator.js`: accept validated options, default omitted options for existing callers, and branch house assignment by the effective system.
 - Keep the adapter's existing `calculate(input)` entry point and extend its request with `houseSystem`. Compute planetary positions in both branches; request Swiss Placidus cusps only for Placidus.
 - Apply cusp availability and substitution checks only to the Placidus branch. Solar calculation must succeed without returned Placidus cusps, while still validating all required object longitudes.
 - Keep the small solar-cusp helper local to the chart calculator; reuse the canonical zodiac order and existing normalization/house-assignment helpers where applicable.
 - Keep browser engine loading in its current module. Isolate adapter construction in a small factory used by the loader and deterministic engine-fake tests, so tests can assert that solar requests never call `swe.houses()`.
-- `src/astronomy/time.js`: add the approved cosmogram resolution path without changing timed conversion semantics; share existing date validation locally as needed.
+- `src/lib/calculation/astronomy/time.js`: add the approved cosmogram resolution path without changing timed conversion semantics; share existing date validation locally as needed.
 
 ### Domain calculations
 
-- `src/domain/chart-options.js`: add the shared option validation described above; avoid duplicating identifiers/defaults in UI and URL code.
-- `src/domain/calculate-channels.js` and `src/domain/calculate-with-receptions.js`: no algorithm changes expected. Verify that existing rules consume solar houses correctly, including an exchange involving the Sun.
-- `src/domain/find-boundary-memberships.js`: use the existing sign and house boundary rules for both systems.
-- `src/domain/calculate-combined.js`: retain the original selected cusp array for post-exchange membership detection; never derive a new frame from a virtually exchanged Sun.
+- `src/lib/calculation/domain/chart-options.js`: add the shared option validation described above; avoid duplicating identifiers/defaults in UI and URL code.
+- `src/lib/calculation/domain/calculate-channels.js` and `src/lib/calculation/domain/calculate-with-receptions.js`: no algorithm changes expected. Verify that existing rules consume solar houses correctly, including an exchange involving the Sun.
+- `src/lib/calculation/domain/find-boundary-memberships.js`: use the existing sign and house boundary rules for both systems.
+- `src/lib/calculation/domain/calculate-combined.js`: retain the original selected cusp array for post-exchange membership detection; never derive a new frame from a virtually exchanged Sun.
 - If OD-03 chooses different policies by system, extend membership detection and combined scoring with an optional trailing context containing `houseSystem`, defaulting to Placidus for existing callers. Forward it to both natal and post-exchange detection.
 - If the same membership policy is approved for both systems, retain current scoring signatures and pass the selected cusps through the existing flow. Do not introduce unused policy objects.
 - Preserve event provenance, reception identity, ranking rules and the existing score-cache key grammar. Test coincident sign/house boundaries against OD-03 before exposing the new system.
@@ -92,12 +92,12 @@ The UI coordinates these steps. Astronomy owns astronomical positions and house 
 - Update Enter-key submission and selected-city checks according to the active mode and confirmed location requirements; changing only HTML `required` is insufficient because the form uses `novalidate`.
 - Retain the completed chart's mode/system and resolved convention with its result context. Render from that context rather than current editable controls, so a displayed result retains its actual calculation identity.
 - On recalculation, replace memberships, reception lists and all score variants together, preserving existing result-setting reset behavior.
-- `src/ui/render.js`: make birth-summary formatting mode-aware, display the selected system, and handle unknown time and any approved absent-location case explicitly. Never call string/numeric formatters on absent fields.
+- `src/lib/presentation/render.js`: make birth-summary formatting mode-aware, display the selected system, and handle unknown time and any approved absent-location case explicitly. Never call string/numeric formatters on absent fields.
 - `src/styles.css`: change only if the new controls or help text need layout support; reuse existing responsive and accessibility patterns.
 
 ### Shared input
 
-- `src/ui/share-url.js`: add mode/system serialization and mode-dependent required-field validation. Keep the public reader/writer/clear functions as the entry points.
+- `src/lib/presentation/share-url.js`: add mode/system serialization and mode-dependent required-field validation. Keep the public reader/writer/clear functions as the entry points.
 - Proposed new keys: `m` for `chartMode`, `hs` for `houseSystem`. New writers emit both explicitly; absence of both preserves legacy timed Placidus interpretation.
 - Parse mode/system before determining whether time and city fields are required. Validate actual dates and applicable times through the shared resolution path before calculation.
 - A cosmogram writer omits `t`; a reader returns unknown time without using a supplied stale `t` to calculate. Location fields follow OD-02.

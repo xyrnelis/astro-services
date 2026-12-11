@@ -1,7 +1,7 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateChannels } from '../src/domain/calculate-channels.js';
-import { calculateWithReceptions } from '../src/domain/calculate-with-receptions.js';
+import { calculateChannels } from '../src/lib/calculation/domain/calculate-channels.js';
+import { calculateWithReceptions } from '../src/lib/calculation/domain/calculate-with-receptions.js';
 
 function positions(overrides = {}) {
   const base = {

@@ -1,10 +1,10 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
-import { calculatePersonalityCore } from '../src/domain/calculate-personality-core.js';
-import { renderPersonalityCoreSummary } from '../src/ui/render.js';
+import { calculatePersonalityCore } from '../src/lib/calculation/domain/calculate-personality-core.js';
+import { renderPersonalityCoreSummary } from '../src/lib/presentation/render.js';
 import { solarChart } from './fixtures/personality-core.js';
-import { DISPLAY_PLANETS } from '../src/domain/channels.js';
+import { DISPLAY_PLANETS } from '../src/lib/calculation/domain/channels.js';
 
 it('explains Moon first, effective conjunction, qualifying reception signs and both boundary stages', () => {
   // Representative positions isolate the two configurations of each physical pair.

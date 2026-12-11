@@ -1,7 +1,7 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { DISPLAY_PLANETS } from '../src/domain/channels.js';
-import { findBoundaryMemberships } from '../src/domain/find-boundary-memberships.js';
+import { DISPLAY_PLANETS } from '../src/lib/calculation/domain/channels.js';
+import { findBoundaryMemberships } from '../src/lib/calculation/domain/find-boundary-memberships.js';
 
 const second = 1 / 3600;
 const ordinaryCusps = Array.from({ length: 12 }, (_, index) => 10 + index * 30);

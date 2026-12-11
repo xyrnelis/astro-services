@@ -5,7 +5,7 @@ Status: Stage 1 domain contract. Referenced by the [Stage 1 specification](../sp
 ## Input
 
 `findReceptions(positions)` consumes the original `chart.positions` map produced by
-`src/astronomy/chart-calculator.js`, indexed by the 12 IDs from `PLANETS`.
+`src/lib/calculation/astronomy/chart-calculator.js`, indexed by the 12 IDs from `PLANETS`.
 
 Each position provides `longitude`, `formattedLongitude`, `sign`, `house` and `source`.
 The detector reads original signs and does not update the input map. It validates only
@@ -58,7 +58,7 @@ of each planet's natal sign followed by its distinct added signs in membership o
 The same reception rules and input position validation apply, and inputs are not mutated.
 
 The `ReceptionPair` JSDoc typedef, canonical pair creation and mutual-rulership predicate
-belong inside `src/domain/find-receptions.js` while they have no second consumer.
+belong inside `src/lib/calculation/domain/find-receptions.js` while they have no second consumer.
 Do not create separate JavaScript files solely for the typedef or one local helper.
 
 The renderer resolves original signs from `positions` and obtains text labels from UI

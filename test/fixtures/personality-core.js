@@ -1,4 +1,4 @@
-import { SIGN_NAMES } from '../../src/domain/zodiac-signs.js';
+import { SIGN_NAMES } from '../../src/lib/calculation/domain/zodiac-signs.js';
 
 export function solarChart(overrides = {}) {
   const longitudes = {

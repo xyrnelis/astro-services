@@ -1,7 +1,7 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculatePersonalityCore } from '../src/domain/calculate-personality-core.js';
-import { findBoundaryMemberships } from '../src/domain/find-boundary-memberships.js';
+import { calculatePersonalityCore } from '../src/lib/calculation/domain/calculate-personality-core.js';
+import { findBoundaryMemberships } from '../src/lib/calculation/domain/find-boundary-memberships.js';
 import { solarChart } from './fixtures/personality-core.js';
 
 const noSupplements = { memberships: [], receptions: [], boundaryReceptions: [] };

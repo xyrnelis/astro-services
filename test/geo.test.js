@@ -1,6 +1,6 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeCityMatches } from '../src/astronomy/geo.js';
+import { normalizeCityMatches } from '../src/lib/adapters/city/geo.js';
 
 it('keeps coordinates and IANA time zone from the geocoding response', () => {
   assert.deepEqual(normalizeCityMatches({ results: [{

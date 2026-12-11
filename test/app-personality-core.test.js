@@ -3,10 +3,10 @@ import { it } from 'node:test';
 import assert from 'node:assert/strict';
 import { JSDOM } from 'jsdom';
 import { initializeApp } from '../src/ui/app.js';
-import { calculatePersonalityCore } from '../src/domain/calculate-personality-core.js';
+import { calculatePersonalityCore } from '../src/lib/calculation/domain/calculate-personality-core.js';
 import { solarChart } from './fixtures/personality-core.js';
 
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('./fixtures/legacy-index.html', import.meta.url), 'utf8');
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 function harness(url = 'https://example.test/') {

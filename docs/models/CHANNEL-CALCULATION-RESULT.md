@@ -4,7 +4,7 @@ Status: Feature-02, natal boundary-only, and combined Feature-03 domain scoring 
 
 ## Existing inputs and compatibility
 
-- `chart.positions` is the original 12-object position map produced by `src/astronomy/chart-calculator.js`; [reception detection](RECEPTION-CONTRACT.md) defines the fields relevant to pair detection.
+- `chart.positions` is the original 12-object position map produced by `src/lib/calculation/astronomy/chart-calculator.js`; [reception detection](RECEPTION-CONTRACT.md) defines the fields relevant to pair detection.
 - `ReceptionPair[]` is the unchanged output of `findReceptions(positions)`; its IDs, ordering, and pair shape belong to [RECEPTION-CONTRACT.md](RECEPTION-CONTRACT.md).
 - `calculateChannels(positions)` retains its existing export and numeric result shape defined in [baseline calculation](../specs/00-channel-calculation.md#existing-output-contract). The extension returns a separate `ExtendedResult`.
 

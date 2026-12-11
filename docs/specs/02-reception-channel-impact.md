@@ -148,8 +148,8 @@ Add reception-specific channel scores for independently exchanged detected pairs
 
 ### Architecture Delta and Scope
 
-- `src/domain/calculate-with-receptions.js`: replace obsolete full-row reruns and original-owner-only source selection with targeted events, independent swaps, option gates, and cached variants.
-- `src/domain/calculate-channels.js`: preserve baseline behavior and reuse ranking construction across variants.
+- `src/lib/calculation/domain/calculate-with-receptions.js`: replace obsolete full-row reruns and original-owner-only source selection with targeted events, independent swaps, option gates, and cached variants.
+- `src/lib/calculation/domain/calculate-channels.js`: preserve baseline behavior and reuse ranking construction across variants.
 - `src/ui/app.js`: coordinate controls and stored-result selection.
-- `src/ui/render.js`, `src/styles.css`: render option controls and help, selected score views, and Step 9.
+- `src/lib/presentation/render.js`, `src/styles.css`: render option controls and help, selected score views, and Step 9.
 - Preserve reception detection and positions display [R2], original steps and rankings [R1], and astronomy. Exclude aspects, orbs, and chained multi-pair exchanges.

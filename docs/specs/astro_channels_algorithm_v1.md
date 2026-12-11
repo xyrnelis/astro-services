@@ -62,7 +62,7 @@ A separate dominance threshold such as top two, at least three points or a minim
 
 ## Regression fixtures
 
-The machine-readable inputs and expected matrices are preserved in [astro_channels_fixtures_v1.json](../../astro_channels_fixtures_v1.json). Use supplied signs and houses to test scoring independently of geocoding, timezone conversion and ephemerides.
+The machine-readable inputs and expected matrices are preserved in [astro_channels_fixtures_v1.json](../../test/fixtures/astro_channels_fixtures_v1.json). Use supplied signs and houses to test scoring independently of geocoding, timezone conversion and ephemerides.
 
 Channel order is Luminaries, Mercury, Venus, Mars, Jupiter, Saturn.
 

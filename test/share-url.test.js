@@ -1,6 +1,6 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { ShareUrlError, clearSharedBirth, readSharedBirth, writeSharedBirth } from '../src/ui/share-url.js';
+import { ShareUrlError, clearSharedBirth, readSharedBirth, writeSharedBirth } from '../src/lib/presentation/share-url.js';
 
 it('serializes and reads only birth data needed for a shared calculation', () => {
   const url = writeSharedBirth('https://example.test/channels', {

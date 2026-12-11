@@ -1,66 +1,74 @@
 # Astro Services
 
-Astro Services is an open-source collection of browser-based tools for natal-chart calculation and analysis. The repository can host multiple independent features over time.
+Astro Services is an open-source set of astrology calculation tools. The
+interface is Russian. The current tool calculates natal-chart channels,
+mutual receptions, boundary contributions and Personality Core. It supports
+Placidus, Whole Sign from Sun, and a date-only cosmogram.
 
-**Currently available:** Natal Chart Channels, the first implemented feature. The user interface is in Russian.
+## Architecture
 
-## Natal Chart Channels
+This version uses SvelteKit 3, Svelte 5, TypeScript for application interfaces,
+and the original tested JavaScript calculation modules. Core calculations have
+no browser or UI framework dependency and accept a replaceable ephemeris port.
 
-The calculator accepts a birth date, time, and city for a timed chart, with Placidus selected by default or Whole Sign from Sun sign available. Cosmogram mode requires a date only, uses 00:00 UTC and solar whole-sign houses, and displays an approximate-position notice. It computes six natal-chart channels and their interaction matrix, including optional boundary and reception contributions. The positions panel also displays the Personality Core, with independent dual-rulership, boundary and reception settings. Users can specify a manual UTC offset for timed charts or share the applicable birth input, chart mode and house system.
+- [Current architecture](ARCHITECTURE.md)
+- [Ephemeris provider contract](docs/models/EPHEMERIS-PROVIDER.md)
+- [Calculation gateway contract](docs/models/CALCULATION-GATEWAY.md)
+- [Migration record and limitations](docs/plans/06-calculation-architecture-migration.md)
+- [Specifications and acceptance tests](docs/specs/)
 
-The browser loads `@kuntay/swisseph@0.2.2` from esm.sh and ephemeris files from jsDelivr. City search requests use Open-Meteo. An internet connection is required for these services. Shared URLs contain birth data and should be treated accordingly. Placidus houses can be unavailable for certain coordinates; no silent substitution is performed.
+The implemented local gateway loads `@kuntay/swisseph@0.2.2` from esm.sh and
+Swiss data from jsDelivr on demand. Searching cities uses Open-Meteo. The
+server currently performs no astrology calculations.
 
-## Structure
+## Requirements and running locally
 
-- `src/astronomy/`: birth-time interpretation, location, and chart calculation.
-- `src/domain/`: channels and calculation rules.
-- `src/ui/`: interface, result rendering, shareable URLs.
-- `src/main.js`, `src/styles.css`: current entry point and styling.
-- `public/`: icons and third-party notices.
-- `docs/specs/`: feature specifications and acceptance requirements.
-- `docs/plans/`: implementation plans and proposed code changes.
-- `docs/models/`: shared domain definitions and contracts.
-- `scripts/build.mjs`: produces `dist/` for deployment.
-- `.github/workflows/deploy-pages.yml`: automatically publishes GitHub Pages from `main`.
-
-Feature-05 requirements are in the [Personality Core specification](docs/specs/05-personality-core-calculation.md); its implementation sequence and verification are in the [implementation plan](docs/plans/05-personality-core-calculation-implementation.md).
-
-The [historical Stage 1 specification](docs/specs/astro_channels_algorithm_v1.md) preserves the original reference evidence and links to current behavior owners.
-
-## Run locally
-
-Requires Node.js 22 or later. The current static build does not require installing npm dependencies:
+Requires Node.js 22.17 or newer, npm, and internet access to install build
+dependencies. The first calculation also requires access to the Swiss resources.
 
 ```sh
-npm run build
-npm run start
+npm install
+npm run dev
 ```
 
-Open `http://127.0.0.1:4173`.
+The development site is normally available at `http://localhost:5173/`.
 
-## GitHub Pages
+```sh
+npm run check       # Svelte and TypeScript checks
+npm test            # Node.js domain and retired-controller regression tests
+npm run build       # auto-adapter; Vercel and recognized hosts
+npm run preview     # locally preview the application build
+npm run build:static # static/SSG deployment to build/
+```
 
-The public repository is [xyrnelis/astro-services](https://github.com/xyrnelis/astro-services). GitHub Actions builds `dist/` and publishes it when changes reach `main`, or when the workflow is run manually. Work on other branches does not trigger this deployment workflow.
+An npm lockfile is deliberately absent in the supplied archive: npm registry
+access was unavailable during migration. Run `npm install` in a network-enabled
+environment and commit its newly generated `package-lock.json`; subsequent CI
+builds should use `npm ci`.
 
-To enable deployment, in repository **Settings → Pages → Build and deployment**, choose **Source: GitHub Actions**. The resulting site is:
+## Hosting
 
-https://xyrnelis.github.io/astro-services/
+Vercel is the initial target: import the repository, select SvelteKit if
+prompted, and use `npm run build`. The adapter is detected automatically.
+The static `build/` variant can also be hosted without an application server.
+A future server may implement the same CalculationGateway through HTTP.
 
-The former `astro-services-site` repository and its `PAGES_TOKEN` are unnecessary for this configuration.
+The current `static/` assets use root-relative links (`/astro-icons` and
+`/NOTICE.html`). If deploying from a non-root subpath, configure the SvelteKit
+base path and adjust these presentation-only asset paths before publishing.
+The application’s shared birth URLs use the unchanged parameters `d`, `t`,
+`c`, `la`, `lo`, `z`, `o`, `m` and `hs`. These URLs contain birth details.
 
-## License and source code
+## Verification status
 
-The Astro Services application code is made available under the **GNU Affero General Public License, version 3 or later (AGPL-3.0-or-later)**. See the full [LICENSE](LICENSE) file. This statement applies to code for which this project's contributors hold the necessary licensing rights.
+The archived domain tests and the added provider-independence tests pass in
+Node.js. The SvelteKit UI production build and live browser operation remain
+unverified because npm packages could not be downloaded in this environment.
+Review the migration record before deployment.
 
-The running application includes a visible link to this source repository and license information. Build and deployment scripts are supplied here as part of the corresponding source.
+## License
 
-**Third-party components retain their own copyright and licensing notices:**
-
-- **Swiss Ephemeris**, by Dieter Koch and Alois Treindl / Astrodienst AG, used through [`@kuntay/swisseph@0.2.2`](https://github.com/kuntayerkus/swisseph-wasm): AGPL-3.0-or-later. [Swiss Ephemeris licensing](https://www.astro.com/swisseph/swephinfo_e.htm).
-- **Astro icon SVG sprite**: symbols from Zodiac Fonts, Noto Sans Symbols, and Noto Sans Symbols 2 under the SIL Open Font License 1.1. See [`public/astro-icons/LICENSES/`](public/astro-icons/LICENSES/).
-
-See [`public/NOTICE.html`](public/NOTICE.html) for the notice also shipped with the hosted application.
-
-## Contributions
-
-Before submitting code, ensure you are allowed to release it under AGPL-3.0-or-later and preserve notices for third-party assets. No license is granted to trademarks or third-party materials beyond their own terms.
+The project's own code is published under AGPL-3.0-or-later; see [LICENSE](LICENSE).
+Swiss Ephemeris and icon licenses require their own notices, retained in
+[static/NOTICE.html](static/NOTICE.html) and `static/astro-icons/LICENSES/`.
+The interface links to [the public source](https://github.com/xyrnelis/astro-services).

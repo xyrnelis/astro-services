@@ -1,98 +1,108 @@
-# Architecture
+# Current Architecture: Astro Services
 
-Status: current codebase, including boundary/reception scoring, selectable houses and cosmograms. Personality Core is calculated in the positions panel with independent settings.
-Evidence: the repository's `index.html`, `src/`, `scripts/` and existing tests.
-Stage 1 requirements are recorded in [Stage 1](docs/specs/01-reception-detection.md).
+Status: migrated source tree and redesigned presentation, 2026-12-11. The
+`npm test` passes; both production build modes pass, including
+static subpath output checks. Svelte checking reports zero errors and warnings.
+Detailed visual checks remain manual.
 
-## Application shape
+## Product runtime
 
-```text
-index.html -> src/main.js -> src/ui/app.js
-                               |-> astronomy/* -> chart.positions
-                               |-> domain/calculate-combined.js
-                               |-> domain/find-boundary-memberships.js
-                               |-> domain/find-receptions.js
-                               `-> ui/render.js -> DOM
-```
+- SvelteKit 3 and Svelte 5 organize the client UI and prerendered pages.
+- `src/routes/+layout.svelte` creates one `ChartSession` per SSR request / client
+  layout instance; tools can reuse its chart results across route navigation.
+- `src/routes/+page.svelte` preserves the primary calculator route (`/`).
+- `src/lib/components/channels/` owns the interactive form, score settings,
+  positions panel, personality core and score results.
+- `src/lib/presentation/render.js` owns the remaining existing complex matrix,
+  score and positions HTML templates. These are Svelte view-only adapters during
+  migration. Score selection reads cached variants; it does not recalculate.
+- `src/lib/presentation/icons.js` owns SVG strings and references to static
+  assets, separated from domain and astronomy data.
+- `src/lib/presentation/share-url.js` preserves the existing URL parameters.
+- `src/styles.css` and `static/` own theme tokens, local fonts, CSS, symbols and third-party notices.
+- Shared presentation components own sticky navigation, brand geometry and background graphics. `presentation/parallax.js` owns the local pointer effect and cleanup; no animation package is required.
+- `presentation/asset-path.js` and `vite.config.ts` share the configured `BASE_PATH` for public assets and static subpath deployment.
+- `src/ui/app.js` is a retired, unreferenced UI implementation kept solely for
+  historical DOM regression tests. No current route imports it.
 
-The app uses native browser ES modules, direct DOM updates and no frontend framework.
-There is no application server, router or global client store in the reviewed source.
+## Calculation Core
 
-## Responsibilities
+The headless calculation tree is `src/lib/calculation/`:
 
-### Entry and UI
+- `domain/` owns existing catalogues, scoring functions, reception/boundary
+  detection, options, matrix/ranking computation and Personality Core.
+- `astronomy/chart-calculator.js` normalizes provider results into stable chart
+  positions and houses; `astronomy/time.js` resolves birth instants.
+- `use-cases/calculate-natal.js` coordinates the full calculation. It receives
+  its ephemeris provider explicitly and imports no browser, Svelte, network or
+  SVG dependencies. It returns data serializable through JSON.
+- See [the provider contract](docs/models/EPHEMERIS-PROVIDER.md) for units,
+  source attribution, error semantics and replacement rules.
+- Existing approved calculations remain specified by [specifications](docs/specs/)
+  and the [domain result model](docs/models/CHANNEL-CALCULATION-RESULT.md).
 
-- `index.html`: birth form and output containers.
-- `src/main.js`: initializes the application.
-- `src/ui/app.js`: event handling, city selection, calculation coordination, cached channel/core state, independent core controls, error and clear flows.
-- `src/ui/render.js`: HTML for planet positions, mutual receptions, Personality Core summaries, selected score views, rankings and detailed scoring steps.
-- `src/ui/share-url.js`: birth input serialization to and from URL parameters.
-- `src/styles.css`: layout, table and responsive styles.
-- State is local to `initializeApp()`; the app writes results into `#positions-results` and `#results`.
+The core is not a microservice and has no separate deployment yet. It can be
+imported by another Node application and tested with mocked providers. A future
+server needs to implement the same provider port and transport DTOs.
 
-### Astronomy
-
-- `src/astronomy/geo.js`: city lookup via Open-Meteo.
-- `src/astronomy/time.js`: birth-time conversion, timezone/UTC-offset handling and the cosmogram reference instant.
-- `src/astronomy/chart-calculator.js`: Swiss Ephemeris, 12 object positions and house assignment for Placidus or Whole Sign from Sun sign. The UI selects the house system and supports a cosmogram using 00:00 UTC.
-- `chart.positions` contains one position for each of the 12 configured planet IDs.
-
-### Domain
-
-- `src/domain/channels.js`: single channel catalog (`CHANNELS`), planet IDs/order and labels.
-- `src/domain/calculate-personality-core.js`: pure original and supplemental core occurrence ledgers, sign-specific major rulers and eight cached variants; reuses boundary/reception detection.
-- `src/domain/chart-options.js`: supported chart modes and house-system combinations.
-- `src/domain/channel-relations.js`: lookup maps and sign rulers derived from `CHANNELS`.
-- `src/domain/zodiac-signs.js`: zodiac signs in longitude order, shared with astronomy.
-- `src/domain/find-boundary-memberships.js`: additional sign and house memberships near boundaries.
-- `src/domain/calculate-channels.js`: input validation, eight award steps, 6 x 6 numeric
-  matrix, per-award events, totals, leaders and symmetry check.
-- `src/domain/calculate-with-boundaries.js`: natal boundary contributions and composite score variants.
-- `src/domain/calculate-combined.js`: original baseline and cached boundary, reception and combined score variants; post-exchange membership evaluation.
-- `src/domain/score-options.js`: shared valid option keys and their decoding.
-- `src/domain/calculate-with-receptions.js`: baseline and virtual-exchange score aggregation,
-  reception events, score variants and precomputed ranking snapshots.
-- `src/domain/find-receptions.js`: mutual domicile-by-sign reception detection from original
-  chart positions and separate boundary sign configurations; see the [reception contract](docs/models/RECEPTION-CONTRACT.md).
-- Each reception pair is exchanged independently in virtual positions; its events add reception points to the baseline scores.
-
-## Current calculation flow
+## Application boundary
 
 ```text
-Form submit or shared URL
-  -> resolve timed birth instant or cosmogram reference instant
-  -> calculateChart(input, ephemeris)
-  -> findBoundaryMemberships(chart.positions, chart.cusps)
-  -> findReceptionLists(chart.positions, memberships)
-  -> calculateCombined(positions, cusps, memberships, receptions, boundaryReceptions)
-  -> calculatePersonalityCore(chart, detectedInputs)
-  -> renderPositions(chart, birth, receptions, boundaryData, core)
-  -> renderResults(completedCalculation, selectedOptions...)
+SvelteKit route and components
+    -> ChartSession (per app layout)
+    -> application/calculation-client.ts (lazy import)
+    -> adapters/calculation/local-calculation-gateway.js
+    -> calculation/use-cases/calculate-natal.js
+       -> astronomy/chart-calculator.js -> ephemeris port
+       -> domain/*
+    -> adapters/ephemeris/swiss-browser.js (current provider)
 ```
 
-The three core controls select keys in `completedCalculation.core.variants`; key bits are dual rulership, boundaries, receptions. Only the core summary is replaced, preserving control focus. Original and supplemental counts remain separate.
+`application/contracts.ts` declares `CalculationRequest`,
+`CalculationResponse` and the `CalculationGateway` interface. It is the contract
+used by the UI. The calculation core does not import it. An HTTP gateway may be
+added later without changing the route-level contract; neither the network
+endpoint nor server compute is implemented in this version. All user data is
+currently calculated locally, except city lookup and Swiss resources.
 
-## Dependency boundaries
+## Provider and execution isolation
 
-- Astronomy produces chart data and does not depend on DOM rendering.
-- Domain consumes chart positions and the channel catalog; it must not depend on UI or browser APIs.
-- UI coordinates and renders results; it must not implement domain eligibility rules.
-- `CHANNELS` remains the only editable source of channel membership and dual-ruler relationships. Personality Core owns its separately approved sign-specific major-ruler map.
-- Derived lookup structures are generated from `CHANNELS`, never independently maintained.
-- Extract shared code only when existing or new callers actually import it; remove its old
-  definition from the original file instead of keeping parallel implementations.
-- Keep single-use predicates, normalization helpers and JSDoc types with their caller.
+- `adapters/ephemeris/swiss-browser.js` holds Swiss-specific body IDs, the WASM
+  initialization, CDN URLs and a retryable load promise.
+- `adapters/city/geo.js` handles Open-Meteo and is outside the core.
+- Providers return raw numerical ecliptic longitudes and, for Placidus, cusps.
+  The core checks and normalizes results. It rejects a hidden house substitution.
+- The current `local-calculation-gateway.js` uses a provider loader. Tests may
+  inject an alternative provider without importing or loading Swiss WASM.
+- No Web Worker or HTTP calculation provider has been implemented. Both require
+  separate performance, cancellation and serialisation decisions.
 
-## Build and external services
+## Build and deployment
 
-- `scripts/build.mjs` copies `index.html`, `src/` and `public/` into `dist/`.
-- `scripts/serve.mjs` runs a minimal Node HTTP server for `dist/`.
-- Open-Meteo provides geocoding; Swiss Ephemeris browser resources are external.
-- `./astro-icons/astro-icons.svg` contains the referenced astrology icon sprite; its source and license notices are retained under `public/astro-icons/`.
+- `vite.config.ts` uses the SvelteKit 3 Vite integration.
+- `npm run build` uses adapter-auto, supporting Vercel and other recognized
+  platforms. Public route `/` is prerendered by `src/routes/+layout.ts`.
+- `npm run build:static` selects adapter-static for standalone hosting.
+- SvelteKit 3 requires Node.js >=22.17 and TypeScript 6. Dependencies are
+  installed and locked in `package-lock.json`; adapter-auto 10 supports this Kit version.
+- `static/NOTICE.html`, `static/LICENSE`, `static/astro-icons/` and `LICENSE` preserve project and
+  third-party licensing information.
 
-## Related documentation
+## Testing
 
-- [Planet and channel relationships](docs/models/PLANET-RELATIONS.md)
-- [Reception result contract](docs/models/RECEPTION-CONTRACT.md)
-- [Stage 1 specification and architectural delta](docs/specs/01-reception-detection.md)
-- [Feature specifications](docs/specs/) and [implementation plans](docs/plans/)
+- Headless Node tests remain under `test/`; domain algorithms were moved without
+  changing their scoring rules, variant keys or ranking formulae.
+- `test/calculation-boundaries.test.js` checks a swapped provider, JSON output
+  and the core's runtime independence.
+- Existing `test/app-*.test.js` test the old DOM controller and should later be
+  replaced with Svelte component/browser integration tests before removing
+  the retired controller.
+- `npm run build` and `npm run build:static` pass. Local adapter-auto output
+  does not verify a hosting platform. `npm run check` passes with
+  zero errors and warnings; browser smoke tests and deployment checks remain pending.
+
+## Presentation theme support (source added; runtime unverified)
+
+`src/lib/presentation/theme.svelte.ts` owns a layout-scoped `ThemeController`, separate from `ChartSession`. The root layout provides it through context and synchronizes its selected ID to the document root. `src/app.html` supplies the initial dark selection. `src/styles.css` owns the shared initial palette and local font faces.
+
+The [design specification](docs/specs/04-design-system.md#functional-requirements) owns required behavior; the [theme architecture](docs/plans/07-design-system-implementation.md#theme-architecture) owns implementation details and verification limits. Both framework build modes pass. The compiled Svelte/JSDOM integration test verifies hydration, isolated theme selection and preservation of DOM/session state. Visual browser checks remain pending; see the plan for limits.

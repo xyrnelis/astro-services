@@ -1,12 +1,12 @@
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { calculateCombined, calculateCombinedFromBaseline } from '../src/domain/calculate-combined.js';
-import { calculateChannels } from '../src/domain/calculate-channels.js';
-import { calculateWithReceptions } from '../src/domain/calculate-with-receptions.js';
-import { calculateWithBoundaries } from '../src/domain/calculate-with-boundaries.js';
-import { findBoundaryMemberships } from '../src/domain/find-boundary-memberships.js';
-import { findReceptionLists } from '../src/domain/find-receptions.js';
-import { SIGN_NAMES } from '../src/domain/zodiac-signs.js';
+import { calculateCombined, calculateCombinedFromBaseline } from '../src/lib/calculation/domain/calculate-combined.js';
+import { calculateChannels } from '../src/lib/calculation/domain/calculate-channels.js';
+import { calculateWithReceptions } from '../src/lib/calculation/domain/calculate-with-receptions.js';
+import { calculateWithBoundaries } from '../src/lib/calculation/domain/calculate-with-boundaries.js';
+import { findBoundaryMemberships } from '../src/lib/calculation/domain/find-boundary-memberships.js';
+import { findReceptionLists } from '../src/lib/calculation/domain/find-receptions.js';
+import { SIGN_NAMES } from '../src/lib/calculation/domain/zodiac-signs.js';
 
 const cusps = Array.from({ length: 12 }, (_, i) => (i * 30 + 15) % 360);
 function chart(overrides) {
