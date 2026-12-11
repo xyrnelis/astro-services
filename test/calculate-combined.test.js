@@ -64,6 +64,26 @@ it('prepares all caches and preserves existing variants and score provenance', (
   assert.ok(group.boundaryEvents.some((e) => e.sourcePlanet === 'Mars' && e.matchedSign === 'Taurus' && e.phase === 'post-exchange-boundary' && e.receptionId === group.pairId && e.triggerId === 'Mars:sign:Taurus'));
 });
 
+it('keeps prepared contribution events independent between combined variants', () => {
+  const { result } = calculate(chart({ Venus: { sign: 'Aries', longitude: 29 }, Mars: { sign: 'Taurus', longitude: 35 } }));
+  const groups = (key) => result.combinedVariants[key].receptions;
+  const reference = groups('1111:1111');
+  for (const [otherKey, field] of [['1111:0111', 'events'], ['0111:1111', 'boundaryEvents']]) {
+    let compared = 0;
+    reference.forEach((group, index) => {
+      const other = groups(otherKey)[index];
+      assert.equal(group.pairId, other.pairId);
+      assert.deepEqual(group[field], other[field]);
+      assert.notStrictEqual(group[field], other[field]);
+      group[field].forEach((event, eventIndex) => {
+        assert.notStrictEqual(event, other[field][eventIndex]);
+        compared += 1;
+      });
+    });
+    assert.ok(compared > 0, field);
+  }
+});
+
 it('counts distinct configurations independently and preserves shared-pair exchanges', () => {
   const positions = chart({ Sun: { sign: 'Capricorn', longitude: 299 }, Saturn: { sign: 'Leo', longitude: 130 } });
   const { result } = calculate(positions);

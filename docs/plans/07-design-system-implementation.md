@@ -93,7 +93,7 @@ All eight source steps are complete. A navigation theme switch provides the temp
 
 - Before each task, inspect overlapping changes and record the affected current UI content and interactions as the regression baseline. Feature-document disagreements remain separate decisions.
 - For HTML renderer changes, use focused `test/render.test.js` and `test/core-explanations.test.js` coverage as applicable. Preserve displayed values, ordering, labels, repeated reasons and highlights.
-- `test/app-personality-core.test.js` and `test/app-reception-controls.test.js` exercise the retired controller. They cannot establish correctness of the active Svelte controls. Verify the affected active components through appropriate component/browser checks.
+- `test/app-svelte.test.js` replaces retired controller tests with compiled active-screen checks. Real-browser visual and timing checks remain separate.
 - Use `test/share-url.test.js` if URL integration is touched. Run calculation tests only if a touched boundary warrants them; a visual task must not need new domain behavior.
 - Run `npm run check` for affected Svelte/TypeScript integration and the applicable build. Use `npm run build:static` for standalone static acceptance; test configured subpath output separately from root output. Run focused tests for each task; broaden only if needed by the integration scope or failures.
 - Browser checks: 1920, 1440, 850 and 390 CSS-pixel widths; 200% zoom; keyboard/touch help; long Russian labels; local scrolling; no page-level horizontal overflow; native date/time inputs.

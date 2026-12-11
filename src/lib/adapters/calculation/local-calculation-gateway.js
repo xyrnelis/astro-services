@@ -14,7 +14,14 @@ export class LocalCalculationGateway {
 
   /** @param {import('../../application/contracts.ts').CalculationRequest} request */
   async calculate(request) {
-    const provider = await this.loadEphemeris();
-    return calculateNatal(request, provider);
+    /** @type {import('../../calculation/astronomy/chart-calculator.js').EphemerisProvider} */
+    const deferredProvider = {
+      calculate: async (input) => {
+        const provider = await this.loadEphemeris();
+        const result = await provider.calculate(input);
+        return { ...result, source: result.source ?? provider.source };
+      },
+    };
+    return calculateNatal(request, deferredProvider);
   }
 }

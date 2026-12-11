@@ -41,10 +41,8 @@ npm run preview     # locally preview the application build
 npm run build:static # static/SSG deployment to build/
 ```
 
-An npm lockfile is deliberately absent in the supplied archive: npm registry
-access was unavailable during migration. Run `npm install` in a network-enabled
-environment and commit its newly generated `package-lock.json`; subsequent CI
-builds should use `npm ci`.
+Dependencies are recorded in `package-lock.json`; use `npm ci` for a clean
+installation.
 
 ## Hosting
 
@@ -53,9 +51,10 @@ prompted, and use `npm run build`. The adapter is detected automatically.
 The static `build/` variant can also be hosted without an application server.
 A future server may implement the same CalculationGateway through HTTP.
 
-The current `static/` assets use root-relative links (`/astro-icons` and
-`/NOTICE.html`). If deploying from a non-root subpath, configure the SvelteKit
-base path and adjust these presentation-only asset paths before publishing.
+GitHub Pages uses the static build and derives `BASE_PATH` from Pages
+configuration. For a local subpath build, run
+`BASE_PATH=/astro-services npm run build:static`, then
+`BASE_PATH=/astro-services node scripts/verify-static-build.mjs`.
 The application’s shared birth URLs use the unchanged parameters `d`, `t`,
 `c`, `la`, `lo`, `z`, `o`, `m` and `hs`. These URLs contain birth details.
 

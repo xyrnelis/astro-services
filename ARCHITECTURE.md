@@ -13,17 +13,18 @@ Detailed visual checks remain manual.
 - `src/routes/+page.svelte` preserves the primary calculator route (`/`).
 - `src/lib/components/channels/` owns the interactive form, score settings,
   positions panel, personality core and score results.
-- `src/lib/presentation/render.js` owns the remaining existing complex matrix,
-  score and positions HTML templates. These are Svelte view-only adapters during
-  migration. Score selection reads cached variants; it does not recalculate.
+- `BirthForm` owns city-search feedback and request invalidation separately
+  from the calculation status held by `ChartSession`.
+- `src/lib/presentation/render.js` owns view-only matrix, award and position
+  markup helpers. `ChannelResults` preserves the matrix scroll region and
+  keyed `ChannelDetail` controls; channel award bodies render only while open.
+  Score selection reads cached variants; it does not recalculate.
 - `src/lib/presentation/icons.js` owns SVG strings and references to static
   assets, separated from domain and astronomy data.
 - `src/lib/presentation/share-url.js` preserves the existing URL parameters.
 - `src/styles.css` and `static/` own theme tokens, local fonts, CSS, symbols and third-party notices.
 - Shared presentation components own sticky navigation, brand geometry and background graphics. `presentation/parallax.js` owns the local pointer effect and cleanup; no animation package is required.
 - `presentation/asset-path.js` and `vite.config.ts` share the configured `BASE_PATH` for public assets and static subpath deployment.
-- `src/ui/app.js` is a retired, unreferenced UI implementation kept solely for
-  historical DOM regression tests. No current route imports it.
 
 ## Calculation Core
 
@@ -94,9 +95,9 @@ currently calculated locally, except city lookup and Swiss resources.
   changing their scoring rules, variant keys or ranking formulae.
 - `test/calculation-boundaries.test.js` checks a swapped provider, JSON output
   and the core's runtime independence.
-- Existing `test/app-*.test.js` test the old DOM controller and should later be
-  replaced with Svelte component/browser integration tests before removing
-  the retired controller.
+- `test/app-svelte.test.js` compiles the active screen and verifies hydration,
+  themes, cached settings, form/status lifecycle and shared-link restoration
+  with synthetic providers. Retired controller tests and fixtures were removed.
 - `npm run build` and `npm run build:static` pass. Local adapter-auto output
   does not verify a hosting platform. `npm run check` passes with
   zero errors and warnings; browser smoke tests and deployment checks remain pending.

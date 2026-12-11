@@ -16,6 +16,8 @@
   let selectedCity = $state<BirthCity | null>(null);
   let cityMatches = $state<BirthCity[]>([]);
   let citySearched = $state(false);
+  let cityStatus = $state('');
+  let cityStatusKind = $state('');
   let useOffset = $state(false);
   let utcOffset = $state('');
   let searchRequest = 0;
@@ -35,11 +37,17 @@
   }
 
   function selectCity(city: BirthCity) {
+    searchRequest += 1;
     selectedCity = city;
     cityLabel = city.label;
     cityMatches = [];
     citySearched = false;
-    session.setStatus('');
+    setCityStatus('');
+  }
+
+  function setCityStatus(message: string, kind = '') {
+    cityStatus = message;
+    cityStatusKind = kind;
   }
 
   function resetCitySelection() {
@@ -47,20 +55,21 @@
     selectedCity = null;
     cityMatches = [];
     citySearched = false;
+    setCityStatus('');
   }
 
   async function search() {
     const request = ++searchRequest;
-    session.setStatus('Ищем город...');
+    setCityStatus('Ищем город...');
     try {
       const matches = await searchCity(cityLabel);
       if (request !== searchRequest) return;
       cityMatches = matches;
       citySearched = true;
-      session.setStatus('');
+      setCityStatus('');
     } catch (error) {
       if (request !== searchRequest) return;
-      session.setStatus(error instanceof Error ? error.message : 'Не удалось найти город.', 'error');
+      setCityStatus(error instanceof Error ? error.message : 'Не удалось найти город.', 'error');
     }
   }
 
@@ -85,8 +94,12 @@
       if (epoch !== calculationEpoch) return;
       session.complete(response);
       if (updateUrl) {
-        const sharedUrl = writeSharedBirth(window.location.href, request);
-        history.replaceState(null, '', `${sharedUrl.pathname}${sharedUrl.search}${sharedUrl.hash}`);
+        try {
+          const sharedUrl = writeSharedBirth(window.location.href, request);
+          history.replaceState(null, '', `${sharedUrl.pathname}${sharedUrl.search}${sharedUrl.hash}`);
+        } catch {
+          session.setStatus('Расчёт готов. Не удалось обновить ссылку для сохранения данных.', 'error');
+        }
       }
     } catch (error) {
       if (epoch !== calculationEpoch) return;
@@ -105,6 +118,7 @@
     selectedCity = null;
     cityMatches = [];
     citySearched = false;
+    setCityStatus('');
     useOffset = false;
     utcOffset = '';
     session.clear();
@@ -153,6 +167,9 @@
       <button class="secondary-button" id="city-search" type="button" onclick={() => void search()}>Найти город</button>
     </div>
     <div id="city-results" class="city-results" aria-live="polite">
+      {#if cityStatus}
+        <p class={`status ${cityStatusKind}`}>{cityStatus}</p>
+      {/if}
       {#if cityMatches.length}
         {#each cityMatches as match, index (index)}
           <button type="button" class="city-option" onclick={() => selectCity(match)}>{match.label}</button>

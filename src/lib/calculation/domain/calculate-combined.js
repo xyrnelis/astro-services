@@ -29,13 +29,12 @@ function score(base = 0, boundary = 0, reception = 0) {
   return { base, boundary, reception, total: base + boundary + reception };
 }
 
-function combinedVariant(boundaryVariant, positions, cusps, instances, receptionOptions, boundaryOptions) {
-  const receptions = instances.map((pair) => {
-    const ordinary = createPairContribution(positions, pair, receptionOptions);
+function combinedVariant(boundaryVariant, ordinaryContributions, postExchangeContributions) {
+  const receptions = ordinaryContributions.map((ordinary, index) => {
     const events = ordinary.events.map((event) => ({ ...event, phase: 'reception' }));
-    const boundaryEvents = postExchangeEvents(positions, cusps, pair, boundaryOptions);
+    const boundaryEvents = postExchangeContributions[index].map((event) => ({ ...event }));
     const affected = new Set([...ordinary.affectedSourceChannels, ...boundaryEvents.map((event) => event.sourceChannel)]);
-    return { pairId: pair.id, affectedSourceChannels: CHANNELS.filter((channel) => affected.has(channel.id)).map((channel) => channel.id), events, boundaryEvents };
+    return { pairId: ordinary.pairId, affectedSourceChannels: CHANNELS.filter((channel) => affected.has(channel.id)).map((channel) => channel.id), events, boundaryEvents };
   });
   const matrix = boundaryVariant.matrix.map((row) => row.map((cell) => score(cell.base, cell.boundary)));
   for (const group of receptions) {
@@ -55,9 +54,15 @@ export function calculateCombinedFromBaseline(calculation, positions, cusps, mem
   const variants = Object.fromEntries(OPTION_KEYS.map((key) => [key, createReceptionVariant(calculation, positions, receptions, optionsFromKey(key))]));
   const boundaryVariants = Object.fromEntries(OPTION_KEYS.map((key) => [key, createBoundaryVariant(calculation, positions, memberships, optionsFromKey(key))]));
   const instances = [...receptions, ...boundaryReceptions];
+  const ordinaryContributions = Object.fromEntries(OPTION_KEYS.map((key) => [key,
+    instances.map((pair) => createPairContribution(positions, pair, optionsFromKey(key))),
+  ]));
+  const postExchangeContributions = Object.fromEntries(OPTION_KEYS.map((key) => [key,
+    instances.map((pair) => postExchangeEvents(positions, cusps, pair, optionsFromKey(key))),
+  ]));
   const combinedVariants = {};
   for (const receptionKey of OPTION_KEYS) for (const boundaryKey of OPTION_KEYS) {
-    combinedVariants[`${receptionKey}:${boundaryKey}`] = combinedVariant(boundaryVariants[boundaryKey], positions, cusps, instances, optionsFromKey(receptionKey), optionsFromKey(boundaryKey));
+    combinedVariants[`${receptionKey}:${boundaryKey}`] = combinedVariant(boundaryVariants[boundaryKey], ordinaryContributions[receptionKey], postExchangeContributions[boundaryKey]);
   }
   return { base, variants, boundaryVariants, combinedVariants };
 }

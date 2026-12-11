@@ -159,3 +159,4 @@ Example IDs and values illustrate the shape only; they do not describe a verifie
 - Rank by baseline or selected variant totals; reception-only scores are never a ranking basis.
 - The result holds one `base.ranking` snapshot and one ranking snapshot per entry in each variant cache. The option-selection and lifecycle behavior is defined by [Feature-02](../specs/02-reception-channel-impact.md) and [Feature-03](../specs/03-boundary-planet-channel-scoring.md).
 - One `ExtendedResult` is the sole stored channel-score result for a natal calculation. Its baseline and all variant caches derive from the same original positions and pair lists; the result does not duplicate their position or display records.
+- Combined variants reuse prepared reception and post-exchange boundary contributions per pair and relevant option key. Each combined variant retains its own event arrays and records; input order, identities and score provenance are preserved.

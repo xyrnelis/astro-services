@@ -9,7 +9,7 @@ import {
   PLANET_LABELS,
   SIGN_LABELS,
 } from '../src/lib/presentation/icons.js';
-import { renderPositions, renderResults } from '../src/lib/presentation/render.js';
+import { renderPositionParts, renderResults } from '../src/lib/presentation/render.js';
 
 const fixtures = JSON.parse(
   await readFile(new URL('./fixtures/astro_channels_fixtures_v1.json', import.meta.url), 'utf8'),
@@ -24,6 +24,11 @@ function spriteViewBox(id) {
   const match = iconSprite.match(new RegExp(`<symbol id="${id}" viewBox="([^"]+)"`));
   assert.ok(match, `missing sprite symbol: ${id}`);
   return match[1];
+}
+
+function renderPositionMarkup(...args) {
+  const { header, rest } = renderPositionParts(...args);
+  return header + rest;
 }
 
 it('maps every astrology label to an accessible symbol in the supplied sprite', () => {
@@ -117,7 +122,7 @@ it('renders all channels, expandable steps, and the Proserpina notice', () => {
   assert.match(markup, /matrix-runner-up/);
   assert.match(markup, /<strong>Светила<\/strong><span>Сатурн 4, Юпитер 3<\/span>/);
   assert.doesNotMatch(markup, /Лидеры строки|баллов/);
-  const positionsMarkup = renderPositions({ positions: Object.fromEntries(Object.entries(positions).map(([planet, value]) => [planet, {
+  const positionsMarkup = renderPositionMarkup({ positions: Object.fromEntries(Object.entries(positions).map(([planet, value]) => [planet, {
     ...value,
     formattedLongitude: '00°00′00″',
     source: 'Swiss Ephemeris',
@@ -145,7 +150,7 @@ it('renders all channels, expandable steps, and the Proserpina notice', () => {
 });
 
 it('renders the reception empty state', () => {
-  const markup = renderPositions({ positions: {
+  const markup = renderPositionMarkup({ positions: {
     Sun: { sign: 'Aries', house: 1 }, Moon: { sign: 'Aries', house: 1 },
     Mercury: { sign: 'Aries', house: 1 }, Venus: { sign: 'Aries', house: 1 },
     Mars: { sign: 'Aries', house: 1 }, Jupiter: { sign: 'Aries', house: 1 },
@@ -172,13 +177,13 @@ it('renders prepared boundary memberships and reception configurations without c
     { id: 'Sun:Saturn:Capricorn:Cancer', pairId: 'Sun:Saturn', planets: ['Sun', 'Saturn'], signs: ['Capricorn', 'Cancer'], triggerIds: ['Saturn:sign:Cancer'] },
   ];
   const before = structuredClone({ chart, receptions, memberships, boundaryReceptions });
-  const baseline = renderPositions(chart, undefined, receptions);
-  const empty = renderPositions(chart, undefined, receptions, { memberships: [], boundaryReceptions: [] });
+  const baseline = renderPositionMarkup(chart, undefined, receptions);
+  const empty = renderPositionMarkup(chart, undefined, receptions, { memberships: [], boundaryReceptions: [] });
   assert.match(empty, /Пограничные положения не обнаружены/);
   assert.match(empty, /Взаимные рецепции с пограничностью не обнаружены/);
   assert.doesNotMatch(baseline, /Пограничности|Взаимные рецепции с пограничностью/);
 
-  const markup = renderPositions(chart, undefined, receptions, { memberships, boundaryReceptions });
+  const markup = renderPositionMarkup(chart, undefined, receptions, { memberships, boundaryReceptions });
   const table = baseline.match(/<div class="table-scroll"[^>]*>.*?<\/div>/)[0];
   const originalList = baseline.match(/<section class="receptions">.*?<\/section>/)[0];
   assert.ok(markup.includes(table));

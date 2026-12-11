@@ -32,12 +32,19 @@ and `calculation` (existing baseline, boundary/reception variants and Personalit
 Core ledgers). All calculation variants are precomputed in the current workflow;
 UI selection reads cached snapshots without running astronomy or ranking again.
 
+The local gateway defers provider loading until the workflow requests chart
+data. Existing mode and birth-time validation runs before downloads or engine
+initialization; the gateway does not maintain a second validation policy.
+
 ## Calculation errors in the UI
 
 The form displays actionable messages for invalid birth input, unavailable
 Placidus houses and ephemeris loading failures. Other calculation failures use
 a generic message. Provider errors retain their causes before the form handles
 them. The UI does not persist or send diagnostic data.
+
+A sharing-URL update failure is reported separately after a successful
+calculation; it does not clear the response or turn it into a calculation error.
 
 ## Future HTTP adapter
 

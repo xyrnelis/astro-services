@@ -31,6 +31,33 @@ it('executes via the local gateway without importing a Swiss engine', async () =
   assert.equal(output.chart.source, 'Test ephemeris');
 });
 
+it('validates birth input before loading the ephemeris provider', async () => {
+  let loads = 0;
+  const gateway = new LocalCalculationGateway(async () => { loads += 1; return provider; });
+  for (const request of [
+    { ...input, date: 'invalid' },
+    { ...input, chartMode: 'timed', houseSystem: 'placidus', time: '12:00' },
+    { ...input, houseSystem: 'placidus' },
+    { ...input, chartMode: 'timed', houseSystem: 'placidus', city: { label: 'Test', latitude: 0, longitude: 0, timeZone: 'UTC' }, time: '25:00' },
+  ]) {
+    await assert.rejects(() => gateway.calculate(request));
+    assert.equal(loads, 0);
+  }
+});
+
+it('keeps the loaded provider source when its result omits source metadata', async () => {
+  let loads = 0;
+  let calculations = 0;
+  const gateway = new LocalCalculationGateway(async () => {
+    loads += 1;
+    return { source: 'Provider fallback', async calculate() { calculations += 1; return { positions: raw.positions }; } };
+  });
+  const output = await gateway.calculate(input);
+  assert.equal(loads, 1);
+  assert.equal(calculations, 1);
+  assert.equal(output.chart.source, 'Provider fallback');
+});
+
 it('keeps UI, CDN and runtime imports outside the calculation source tree', async () => {
   const base = new URL('../src/lib/calculation/', import.meta.url);
   async function check(url) {

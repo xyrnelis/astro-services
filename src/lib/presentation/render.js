@@ -40,7 +40,7 @@ export function renderAwardReason(event) {
   return escapeHtml(event.reason ?? '');
 }
 
-function renderMatrix(result, includeReceptions) {
+export function renderMatrixParts(result, includeReceptions) {
   const selectedRankings = result.ranking;
   const headings = CHANNELS.map((channel) => `<th scope="col">${channel.label}</th>`).join('');
   const highlightedByChannel = [];
@@ -69,7 +69,7 @@ function renderMatrix(result, includeReceptions) {
       return `<li>${CHANNELS[index].label}: ${formatScore(result.rowTotals[index], includeReceptions)}</li>`;
     })
     .join('');
-  return `<section id="matrix" class="result-section"><h2>Матрица каналов</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Матрица каналов"><table class="matrix"><thead><tr><th scope="col">Исходный канал</th>${headings}<th scope="col">Сумма</th></tr></thead><tbody>${rows}</tbody></table></div><div class="matrix-summary"><section class="summary-block"><h3>Верхние значения по каналам</h3><ul class="matrix-highlights">${highlightedByChannel.join('')}</ul></section><section class="summary-block"><h3>Глобальный максимум</h3><p>${leaders}</p></section><section class="summary-block"><h3>Ранжирование по сумме</h3><ol class="ranking">${ranking}</ol></section></div></section>`;
+  return { table: `<table class="matrix"><thead><tr><th scope="col">Исходный канал</th>${headings}<th scope="col">Сумма</th></tr></thead><tbody>${rows}</tbody></table>`, summary: `<div class="matrix-summary"><section class="summary-block"><h3>Верхние значения по каналам</h3><ul class="matrix-highlights">${highlightedByChannel.join('')}</ul></section><section class="summary-block"><h3>Глобальный максимум</h3><p>${leaders}</p></section><section class="summary-block"><h3>Ранжирование по сумме</h3><ol class="ranking">${ranking}</ol></section></div>` };
 }
 
 function stepLabels(channel) {
@@ -134,14 +134,18 @@ function renderReceptionStep(channel, labels, result, positions, pairs, includeB
   return `<section class="step reception-step"><h4>Шаг 9: Взаимные рецепции</h4>${content}</section>`;
 }
 
+export function renderChannelBody(channel, result, positions, pairs, includeReceptions, includeBoundaries) {
+  const labels = stepLabels(channel);
+  const events = result.baseEvents.filter((event) => event.sourceChannel === channel.id);
+  const boundaryEvents = includeBoundaries ? (result.boundaries ?? []).flatMap((group) => group.events.filter((event) => event.sourceChannel === channel.id)) : [];
+  const receptionStep = includeReceptions ? renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries) : '';
+  return `${renderSteps(labels, events, boundaryEvents)}${receptionStep}`;
+}
+
 function renderChannelDetails(result, positions, pairs, includeReceptions, includeBoundaries) {
-  return `<section id="calculation" class="result-section"><h2>Подробный расчёт</h2><div class="channel-list">${CHANNELS.map((channel) => {
-    const labels = stepLabels(channel);
-    const events = result.baseEvents.filter((event) => event.sourceChannel === channel.id);
-    const boundaryEvents = includeBoundaries ? (result.boundaries ?? []).flatMap((group) => group.events.filter((event) => event.sourceChannel === channel.id)) : [];
-    const receptionStep = includeReceptions ? renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries) : '';
-    return `<details class="channel-row" data-channel="${channel.id}"><summary>${channel.label}</summary><div class="channel-body">${renderSteps(labels, events, boundaryEvents)}${receptionStep}</div></details>`;
-  }).join('')}</div></section>`;
+  return `<section id="calculation" class="result-section"><h2>Подробный расчёт</h2><div class="channel-list">${CHANNELS.map((channel) =>
+    `<details class="channel-row" data-channel="${channel.id}"><summary>${channel.label}</summary><div class="channel-body">${renderChannelBody(channel, result, positions, pairs, includeReceptions, includeBoundaries)}</div></details>`
+  ).join('')}</div></section>`;
 }
 
 function formatBirthDetails(birth) {
@@ -238,12 +242,6 @@ export function renderPersonalityCoreSummary(variant) {
   return `<p>${list(variant.summary)}${additional}</p>${reasons ? `<details><summary>Дополнительные вхождения</summary><div class="core-occurrences-scroll" tabindex="0" role="region" aria-label="Дополнительные вхождения по планетам">${reasons}</div></details>` : ''}`;
 }
 
-function renderPersonalityCore(core) {
-  return `<section class="personality-core"><h3>Ядро личности</h3><div class="core-settings">${[
-    ['dual', 'Двойное управление'], ['boundaries', 'Учитывать пограничности'], ['receptions', 'Учитывать рецепции'],
-  ].map(([key, label]) => `<label><input type="checkbox" data-core-option="${key}" />${label}</label>`).join('')}</div><div data-core-summary aria-live="polite">${renderPersonalityCoreSummary(core.variants['000'])}</div></section>`;
-}
-
 // Partition view-only markup at the approved Personality Core insertion point.
 // This enables reactive Svelte controls without changing placement/list order.
 export function renderPositionParts(chart, birth, receptions = [], boundaryData) {
@@ -257,12 +255,7 @@ export function renderPositionParts(chart, birth, receptions = [], boundaryData)
   return { header, rest };
 }
 
-export function renderPositions(chart, birth, receptions = [], boundaryData, core) {
-  const { header, rest } = renderPositionParts(chart, birth, receptions, boundaryData);
-  return `<section class="result-section positions-section">${header}${core ? renderPersonalityCore(core) : ''}${rest}</section>`;
-}
-
-export function renderResults({ positions, pairs, boundaryReceptions = [], result }, includeReceptions = false, optionKey = '0111', { includeBoundaries = false, boundaryOptionKey = '0111' } = {}) {
+export function selectResultView({ positions, pairs, boundaryReceptions = [], result }, includeReceptions = false, optionKey = '0111', { includeBoundaries = false, boundaryOptionKey = '0111' } = {}) {
   const calculation = result.base.calculation;
   const selected = includeReceptions && includeBoundaries
     ? result.combinedVariants[`${optionKey}:${boundaryOptionKey}`]
@@ -274,13 +267,11 @@ export function renderResults({ positions, pairs, boundaryReceptions = [], resul
       ranking: result.base.ranking,
       receptions: [],
     };
-  return `${renderMatrix(selected, Boolean(result.boundaryVariants))}${renderChannelDetails({
-    ...selected,
-    baseEvents: calculation.events,
-  }, positions, [...pairs, ...boundaryReceptions], includeReceptions, includeBoundaries)}`;
+  return { selected: { ...selected, baseEvents: calculation.events }, positions, pairs: [...pairs, ...boundaryReceptions], composite: Boolean(result.boundaryVariants) };
 }
 
-export function renderCityMatches(matches) {
-  if (!matches.length) return '<p class="hint">Города не найдены.</p>';
-  return matches.map((match, index) => `<button type="button" class="city-option" data-city-index="${index}">${escapeHtml(match.label)}</button>`).join('');
+export function renderResults(calculation, includeReceptions = false, optionKey = '0111', { includeBoundaries = false, boundaryOptionKey = '0111' } = {}) {
+  const view = selectResultView(calculation, includeReceptions, optionKey, { includeBoundaries, boundaryOptionKey });
+  const matrix = renderMatrixParts(view.selected, view.composite);
+  return `<section id="matrix" class="result-section"><h2>Матрица каналов</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Матрица каналов">${matrix.table}</div>${matrix.summary}</section>${renderChannelDetails(view.selected, view.positions, view.pairs, includeReceptions, includeBoundaries)}`;
 }

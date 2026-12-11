@@ -17,9 +17,9 @@ No new dependency, framework, server, birth input, share-URL field or channel-sc
 
 ## Integration points inspected before implementation
 
-- [App coordinator](../../src/ui/app.js) builds the chart, detects boundary memberships and reception lists, calculates channel variants and renders the positions panel in the shared manual/URL calculation path.
+- [Calculation workflow](../../src/lib/calculation/use-cases/calculate-natal.js) builds the chart, detects memberships and receptions, and prepares channel/core variants for the active Svelte presentation.
 - The completed-result cache now retains `houseSystem` and the core variants alongside the existing positions, cusps, reception lists and channel results. Core evaluation receives the selected house system explicitly.
-- [Positions renderer](../../src/lib/presentation/render.js) produces the placements table and existing lists through `renderPositions()`. The core section belongs directly after the planet placements table, before boundary and reception lists.
+- [Positions renderer](../../src/lib/presentation/render.js) produces the placements table and existing lists through `renderPositionParts()`. The core section belongs directly after the planet placements table, before boundary and reception lists.
 - [Boundary detector](../../src/lib/calculation/domain/find-boundary-memberships.js) already returns additional sign/house facts with trigger identities and distances. Reuse it for natal and post-exchange membership detection.
 - [Reception detector](../../src/lib/calculation/domain/find-receptions.js) returns original pairs and distinct boundary-derived reception configurations. Reuse these results; major-only core mode must not change reception eligibility.
 - [Combined scoring](../../src/lib/calculation/domain/calculate-combined.js) already keeps each exchange independent and reuses the supplied cusp frame. Its channel contribution events are not Personality Core events.

@@ -25,8 +25,9 @@ Status: source migration produced 2026-12-11. Both production build modes pass; 
   retain their previous semantics.
 - Preserved complicated matrix/detail HTML renderer as a presentation adapter;
   future component extraction is optional and should be covered by UI tests.
-- Retained old `src/ui/app.js` solely for legacy DOM regression tests with
-  `test/fixtures/legacy-index.html`. The shipped Svelte route does not reference it.
+- Initially retained the old DOM controller and HTML fixture for regression
+  tests. These were later removed after compiled active-Svelte coverage replaced
+  the retired-controller tests.
 
 ## Verification completed
 
