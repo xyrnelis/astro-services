@@ -1,0 +1,57 @@
+.zodiac-sky {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.zodiac-sky__plane,
+.zodiac-sky__drift { position: absolute; inset: 0; }
+/* Small scale changes on the four planes create depth without per-sign motion. */
+.zodiac-sky[data-motion="true"] .zodiac-sky__drift {
+  animation: zodiac-drift var(--z-duration) ease-in-out var(--z-phase) infinite alternate;
+}
+@keyframes zodiac-drift {
+  from { transform: translate3d(-2px, -1.5px, 0) scale(1); }
+  to { transform: translate3d(4px, 3px, 0) scale(var(--z-scale)); }
+}
+.zodiac-sky__glyph {
+  display: block; position: absolute; height: auto; aspect-ratio: 1;
+  fill: none; stroke: currentColor; stroke-width: 1.65;
+  stroke-linecap: round; stroke-linejoin: round;
+  transform: translate(-50%, -50%);
+}
+.zodiac-sky__glyph--sprite { fill: currentColor; stroke: none; }
+.zodiac-sky__star {
+  display: block; position: absolute; height: auto; aspect-ratio: 1;
+  background: #e8e8ec; border-radius: 50%;
+  opacity: var(--z-brightness, .45);
+  transform: translate(-50%, -50%);
+}
+/* Only the brightest stars have a painted halo. Twinkle uses opacity and scale. */
+.zodiac-sky__star--glow { background: #fff; }
+.zodiac-sky__star--glow::after {
+  content: '';
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 12px; height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / .54), rgb(215 221 239 / .24) 30%, rgb(215 221 239 / 0) 72%);
+}
+.zodiac-sky[data-motion="true"] .zodiac-sky__star--twinkle {
+  animation: zodiac-twinkle var(--z-twinkle-time) ease-in-out var(--z-twinkle-delay) infinite;
+}
+@keyframes zodiac-twinkle {
+  0%, 100% { opacity: calc(var(--z-brightness) * .63); transform: translate(-50%, -50%) scale(.82); }
+  46% { opacity: min(1, calc(var(--z-brightness) * 1.3)); transform: translate(-50%, -50%) scale(var(--z-twinkle-scale)); }
+  75% { opacity: var(--z-brightness); transform: translate(-50%, -50%) scale(1); }
+}
+@media (max-width: 600px) {
+  .zodiac-sky__star:nth-child(3n), .zodiac-sky__glyph:nth-child(3n) { display: none; }
+  .zodiac-sky__glyph { max-width: 21px; }
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .zodiac-sky__plane { transform: none !important; }
+  .zodiac-sky[data-motion] .zodiac-sky__drift,
+  .zodiac-sky[data-motion] .zodiac-sky__star--twinkle { animation: none; }
+}

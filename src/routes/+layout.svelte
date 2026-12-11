@@ -2,6 +2,8 @@
   import { setContext } from 'svelte';
   import { THEME_CONTEXT_KEY, ThemeController } from '#lib/presentation/theme.svelte.ts';
   import '../styles.css';
+  import '#lib/presentation/patterns/compact-patterns.css';
+  import SiteStarfield from '#lib/components/SiteStarfield.svelte';
   import { CHART_SESSION_KEY, ChartSession } from '#lib/application/chart-session.svelte.ts';
 
   let { children } = $props();
@@ -15,4 +17,11 @@
   });
 </script>
 
-{@render children()}
+<div class="app-frame">
+  <SiteStarfield />
+  {@render children()}
+</div>
+
+<style>
+  .app-frame { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; }
+</style>

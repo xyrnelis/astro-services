@@ -1,0 +1,47 @@
+<script lang="ts">
+  import { getThemeController } from '#lib/presentation/theme.svelte.ts';
+  import { publicAsset } from '#lib/presentation/asset-path.js';
+  const theme = getThemeController();
+  const target = $derived(theme.selected === 'dark' ? 'light' : 'dark');
+  const label = $derived(`Переключить на тему «${target === 'light' ? 'Редди' : 'Фиола'}»`);
+  let open = $state(false);
+  let news: HTMLDivElement;
+  let trigger: HTMLButtonElement;
+  function close(restore = false) {
+    open = false;
+    if (restore) trigger?.focus();
+  }
+  function outside(event: MouseEvent) {
+    if (open && event.target instanceof Node && !news?.contains(event.target)) close();
+  }
+</script>
+
+<svelte:window onclick={outside} onkeydown={(event) => {
+  if (open && event.key === 'Escape') { event.preventDefault(); close(true); }
+}} />
+
+<div class="bp-nav-actions">
+  <div class="bp-nav-news" bind:this={news}>
+    <button class="bp-nav-cut bp-compact-cut bp-nav-news-button" data-bp-variant="BTN_SFT_C02_TXIC" type="button" bind:this={trigger}
+      aria-expanded={open} aria-controls="header-news" onclick={() => { open = !open; }}>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" /></svg>
+      Что нового
+    </button>
+    <section class="bp-nav-digest bp-compact-cut" id="header-news" aria-label="Что нового" hidden={!open}>
+      <div class="bp-nav-update">
+        <svg aria-hidden="true" viewBox="0 0 512 512"><use href={`${publicAsset('astro-icons/astro-icons.svg')}#planet-saturn`} /></svg>
+        <p>Скоро будет</p>
+      </div>
+    </section>
+  </div>
+  <button class="bp-nav-cut bp-compact-cut bp-nav-theme" data-bp-variant="BTN_CNT_C02_ICO" type="button" aria-label={label} title={label} onclick={() => theme.setTheme(target)}>
+    <svg class="bp-nav-theme-outline" viewBox="0 0 36 36" aria-hidden="true"><path d="M10.5 .5H35.5V25.5L25.5 35.5H.5V10.5Z" /></svg>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      {#if target === 'light'}
+        <path d="M12 2.5c1.2 4.7 3.8 7.3 8.5 8.5-4.7 1.2-7.3 3.8-8.5 8.5C10.8 14.8 8.2 12.2 3.5 11 8.2 9.8 10.8 7.2 12 2.5Z"/><circle cx="19" cy="19" r="1.5"/>
+      {:else}
+        <path d="M12 2 20 8v8l-8 6-8-6V8Z M12 2 9 8l3 14 3-14-3-6 M4 8h16"/>
+      {/if}
+    </svg>
+  </button>
+</div>

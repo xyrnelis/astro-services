@@ -62,7 +62,7 @@ The design-rule category replaces Business Rules for this presentation-only feat
 - **FR-05:** The navigation MUST use the Zodiac Mechanics identity (part 3 FR-16) and Miratrix section links from R1: `Каналы`, `Положения`, `Настройки`, `Матрица`, `Расчёт`. Links navigate to sections of the same document. Keep navigation keyboard-accessible and indicate the active destination. The header is sticky. Mark the last selected destination active; links to result sections are unavailable until results exist. Reset the active destination to `Каналы` when results are cleared. Anchor positioning accounts for the wrapped header height.
 - **FR-06:** The layout MUST reflow to one column when panels cannot fit. Navigation links wrap, labels wrap, and wide data tables scroll locally. Do not shrink body/control typography to fit. Use DT-04 mobile reference values and part 2 data rules. Use 1050 px for single-column panels/settings/summaries and 720 px for compact navigation, mobile insets and density. Validate wrapping and zoom during user visual review.
 
-- **FR-25:** The presentation layer MUST support changing between `dark` and `light` without reloading the page or changing displayed product data, form selections, expanded content or focus. Start in `dark`. Provide an accessible top-navigation switch with a distinct icon and current theme name: `Фиола` when off selects `dark`; `Редди` when on selects `light`. The initial selection is `dark`. The `light` theme overrides the primary accent as specified in DT-01; other base roles remain shared and derived roles update accordingly. Theme changes apply consistently to controls, native fields, tables, feedback, icons and decorative graphics. Typography, layout and motion preferences remain common to both themes. Future palettes must use the same semantic roles and pass the same accessibility checks.
+- **FR-25:** The presentation layer MUST support changing between `dark` and `light` without reloading the page or changing displayed product data, form selections, expanded content or focus. Start in `dark`. Provide an accessible top-navigation switch with a distinct icon and current theme name: `Фиола` when off selects `dark`; `Редди` when on selects `light`. The initial selection is `dark`. The `light` theme overrides the primary and tertiary accents as specified in DT-01; other base roles remain shared and derived roles update accordingly. Theme changes apply consistently to controls, native fields, tables, feedback, icons and decorative graphics. Typography, layout and motion preferences remain common to both themes. Future palettes must use the same semantic roles and pass the same accessibility checks.
 
 ### Design Tokens
 
@@ -70,22 +70,24 @@ These named groups own the shared visual values. Names are semantic documentatio
 
 #### DT-01: Semantic palette
 
-- `accent-primary`: `#A06CD5`
-- `accent-secondary`: `#6247AA`
-- `accent-tertiary`: `#D62839`
+- `accent-primary`: `#6247AA`
+- `accent-secondary`: `#A06CD5`
+- `accent-tertiary`: `#FF7185`
 - `background`: `#10101A`
 - `surface`: `#1B1928`
 - `field`: `#242134`
 - `text`: `#F5F1FC`
 - `text-muted`: `#BDB5D0`
 - `border`: `#827895`
+- `border-subtle`: 32% `border` mixed with transparency; used for the outer entry card.
+- `border-prominent`: 76% `border` mixed with `surface`; used for the compact navigation button border.
 - `status-error`: `#FF8390`
 - `status-success`: `#83DFB4`
 - `status-info`: `#A0C8FF`
 - `score-reception`: `#83DFB4`
 - `score-boundary`: `#D4B5FF`
 
-This palette is the shared base definition. For `light`, override `accent-primary` with `#FF7185` as a temporary red comparison accent; derived primary roles follow it. Both themes retain dark native-control appearance. Separate semantic roles may resolve to the same color. Preserve role identity to allow independent future changes. The original 17-color exploratory palette remains in R1; it is not an additional active production palette.
+This palette is the shared base definition. For `light`, set `accent-primary` to `#FF7185` and `accent-tertiary` to `#6247AA`; derived roles follow them. Both themes retain dark native-control appearance. Separate semantic roles may resolve to the same color. Preserve role identity to allow independent future changes. The original 17-color exploratory palette remains in R1; it is not an additional active production palette.
 
 #### DT-02: Derived color roles
 
