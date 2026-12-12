@@ -34,15 +34,20 @@ it('assigns solar whole-sign houses and does not request Placidus houses', async
   const values = Object.fromEntries(PLANETS.map((planet) => [planet, 130]));
   values.Moon = 150;
   values.Mars = 119.999;
-  let houseCalls = 0;
+  const houseCalls = [];
   const swe = {
     julianDay: () => 1,
-    houses: () => { houseCalls += 1; throw new Error('Placidus unavailable'); },
+    houses: (_day, _latitude, _longitude, system) => {
+      houseCalls.push(system);
+      assert.equal(system, 'A');
+      return { ascendant: 155, descendant: 335, midheaven: 65, imumCoeli: 245 };
+    },
     calc: (_day, body) => ({ longitude: values[body] }),
   };
   const adapter = createEphemerisAdapter(swe, Object.fromEntries(PLANETS.map((planet) => [planet, planet])));
-  const chart = await calculateChart({ utc: new Date('1988-06-28T11:00:00Z'), houseSystem: 'whole-sign-sun' }, adapter);
-  assert.equal(houseCalls, 0);
+  const chart = await calculateChart({ utc: new Date('1988-06-28T11:00:00Z'), latitude: 53.9, longitude: 27.56, houseSystem: 'whole-sign-sun' }, adapter);
+  assert.deepEqual(houseCalls, ['A']);
+  assert.deepEqual(chart.angles, { asc: 155, dsc: 335, mc: 65, ic: 245 });
   assert.deepEqual(chart.cusps, [120, 150, 180, 210, 240, 270, 300, 330, 0, 30, 60, 90]);
   assert.equal(chart.positions.Sun.house, 1);
   assert.equal(chart.positions.Moon.house, 2);
@@ -53,11 +58,12 @@ it('assigns solar whole-sign houses and does not request Placidus houses', async
 it('handles the Pisces to Aries boundary and rejects missing solar positions', async () => {
   const positions = Object.fromEntries(PLANETS.map((planet) => [planet, { longitude: 359 }]));
   positions.Moon = { longitude: 0 };
-  const chart = await calculateChart({ houseSystem: 'whole-sign-sun' }, { calculate: async () => ({ positions }) });
+  const input = { utc: new Date('2000-01-01T10:00:00Z'), chartMode: 'cosmogram', houseSystem: 'whole-sign-sun' };
+  const chart = await calculateChart(input, { calculate: async () => ({ positions, angles: null }) });
   assert.equal(chart.positions.Sun.house, 1);
   assert.equal(chart.positions.Moon.house, 2);
   delete positions.Sun;
-  await assert.rejects(() => calculateChart({ houseSystem: 'whole-sign-sun' }, { calculate: async () => ({ positions }) }),
+  await assert.rejects(() => calculateChart(input, { calculate: async () => ({ positions, angles: null }) }),
     (error) => error.code === 'body-unavailable');
 });
 
@@ -94,6 +100,7 @@ it('assigns each cusp and its neighboring longitudes to the correct houses', asy
         async calculate() {
           return {
             cusps,
+            angles: { asc: 0, dsc: 180, mc: 270, ic: 90 },
             positions: Object.fromEntries(PLANETS.map((planet) => [planet, { longitude }])),
           };
         },

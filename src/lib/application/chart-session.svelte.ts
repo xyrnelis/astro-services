@@ -1,5 +1,6 @@
 import { getContext } from 'svelte';
 import type { CalculationResponse } from './contracts';
+import { DISPLAY_PLANETS } from '../calculation/domain/channels.js';
 
 export const CHART_SESSION_KEY = Symbol('chart-session');
 
@@ -9,7 +10,8 @@ const optionKey = (values: ReturnType<typeof initialOptions>) =>
 
 /** Per-layout instance prevents shared mutable state leaking between SSR requests. */
 export class ChartSession {
-  response = $state.raw<CalculationResponse | null>(null);
+  #response = $state.raw<CalculationResponse | null>(null);
+  #selectedObjectId = $state<string | null>(null);
   status = $state('');
   statusKind = $state('');
   loading = $state(false);
@@ -18,6 +20,18 @@ export class ChartSession {
   receptionOptions = $state(initialOptions());
   boundaryOptions = $state(initialOptions());
   coreOptions = $state({ dual: false, boundaries: false, receptions: false });
+
+  get response() { return this.#response; }
+  set response(response: CalculationResponse | null) {
+    if (response !== this.#response) this.#selectedObjectId = null;
+    this.#response = response;
+  }
+
+  get selectedObjectId() { return this.#selectedObjectId; }
+
+  selectObject(id: string) {
+    if (this.#response && DISPLAY_PLANETS.includes(id)) this.#selectedObjectId = id;
+  }
 
   get receptionKey() { return optionKey(this.receptionOptions); }
   get boundaryKey() { return optionKey(this.boundaryOptions); }

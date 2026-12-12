@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount, tick } from 'svelte';
+  import { onDestroy, onMount, tick } from 'svelte';
   import FieldFeedback from '../FieldFeedback.svelte';
   import SelectField from '../SelectField.svelte';
   import type { BirthCity, CalculationRequest } from '#lib/application/contracts.ts';
@@ -7,7 +7,7 @@
   import { getChartSession } from '#lib/application/chart-session.svelte.ts';
   import { searchCity } from '#lib/adapters/city/geo.js';
   import { clearSharedBirth, readSharedBirth, writeSharedBirth } from '#lib/presentation/share-url.js';
-  import { calculationErrorMessage } from '#lib/presentation/calculation-error.js';
+  import { handleCalculationFailure } from '#lib/application/calculation-failure.js';
 
   const session = getChartSession();
   let date = $state('');
@@ -32,7 +32,15 @@
     queueMicrotask(() => (open ? settingsHeading : settingsButton)?.focus());
   }
   let searchRequest = 0;
+  let searchController: AbortController | null = null;
   let calculationEpoch = 0;
+  let calculationController: AbortController | null = null;
+
+  onDestroy(() => {
+    cancelSearch();
+    calculationEpoch += 1;
+    calculationController?.abort();
+  });
 
   const locationText = $derived(selectedCity
     ? `${selectedCity.timeZone} · ${selectedCity.latitude.toFixed(4)}, ${selectedCity.longitude.toFixed(4)}`
@@ -73,7 +81,7 @@
   }
 
   function selectCity(city: BirthCity) {
-    searchRequest += 1;
+    cancelSearch();
     selectedCity = city;
     cityLabel = city.label;
     cityMatches = [];
@@ -86,27 +94,38 @@
   }
 
   function resetCitySelection() {
-    searchRequest += 1;
+    cancelSearch();
     selectedCity = null;
     cityMatches = [];
     setCityStatus('');
   }
 
+  function cancelSearch() {
+    searchRequest += 1;
+    searchController?.abort();
+    searchController = null;
+  }
+
   async function search() {
-    const request = ++searchRequest;
+    cancelSearch();
+    const request = searchRequest;
+    const controller = new AbortController();
+    searchController = controller;
     errors.city = '';
     cityMatches = [];
     setCityStatus('Ищем город...');
     try {
-      const matches = await searchCity(cityLabel);
-      if (request !== searchRequest) return;
+      const matches = await searchCity(cityLabel, { signal: controller.signal });
+      if (request !== searchRequest || controller.signal.aborted) return;
       cityMatches = matches;
       setCityStatus('');
       if (!matches.length) errors.city = 'Города не найдены.';
     } catch {
-      if (request !== searchRequest) return;
+      if (request !== searchRequest || controller.signal.aborted) return;
       setCityStatus('');
       errors.city = 'Не удалось найти город.';
+    } finally {
+      if (searchController === controller) searchController = null;
     }
   }
 
@@ -121,6 +140,9 @@
       return;
     }
     const epoch = ++calculationEpoch;
+    calculationController?.abort();
+    const controller = new AbortController();
+    calculationController = controller;
     session.begin();
     try {
       const request: CalculationRequest = {
@@ -131,7 +153,7 @@
         chartMode: isCosmogram ? 'cosmogram' : 'timed',
         houseSystem: isCosmogram ? 'whole-sign-sun' : houseSystem
       };
-      const response = await calculateLocally(request);
+      const response = await calculateLocally(request, { signal: controller.signal });
       if (epoch !== calculationEpoch) return;
       session.complete(response);
       if (updateUrl) {
@@ -143,28 +165,22 @@
         }
       }
     } catch (error) {
-      if (epoch !== calculationEpoch) return;
-      const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : '';
-      const field: Field | undefined = code === 'invalid-offset' ? 'utcOffset'
-        : code === 'invalid-local-time' || code === 'ambiguous-local-time' ? 'time'
-        : code === 'invalid-time-zone' || code === 'missing-time-zone' ? 'city' : undefined;
-      if (field) {
-        errors[field] = code === 'invalid-local-time' ? 'Это местное время не существует.'
-          : code === 'ambiguous-local-time' ? 'Это местное время повторяется.'
-          : code === 'invalid-offset' ? 'Укажите UTC-offset в формате +03:00.'
-          : 'Выберите город с часовым поясом.';
-        session.loading = false;
-        session.setStatus('');
-        await focusField(field);
-        return;
+      if (epoch !== calculationEpoch || controller.signal.aborted) return;
+      const outcome = handleCalculationFailure(error, session);
+      if (outcome.kind === 'field') {
+        errors[outcome.field] = outcome.message;
+        await focusField(outcome.field);
       }
-      session.fail(calculationErrorMessage(error));
+    } finally {
+      if (calculationController === controller) calculationController = null;
     }
   }
 
   function reset() {
     calculationEpoch += 1;
-    searchRequest += 1;
+    calculationController?.abort();
+    calculationController = null;
+    cancelSearch();
     settingsOpen = false;
     errors = { date: '', time: '', city: '', utcOffset: '' };
     date = '';

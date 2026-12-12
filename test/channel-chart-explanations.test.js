@@ -11,7 +11,8 @@ const ephemeris = {
   source: 'test fixture',
   async calculate() {
     return { positions: Object.fromEntries(Object.entries(longitudes).map(([id, longitude]) => [id, { longitude }])),
-      cusps: [146, 171, 198, 229, 266, 299, 326, 351, 18, 49, 86, 119] };
+      cusps: [146, 171, 198, 229, 266, 299, 326, 351, 18, 49, 86, 119],
+      angles: { asc: 146, dsc: 326, mc: 49, ic: 229 } };
   },
 };
 

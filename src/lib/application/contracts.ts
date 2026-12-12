@@ -23,9 +23,17 @@ export interface ChartPosition {
   source: string;
 }
 
+export interface ChartAngles {
+  asc: number;
+  dsc: number;
+  mc: number;
+  ic: number;
+}
+
 export interface NatalChart {
   positions: Record<string, ChartPosition>;
   cusps: number[];
+  angles: ChartAngles | null;
   houseSystem: CalculationRequest['houseSystem'];
   source: string;
 }
@@ -57,6 +65,10 @@ export interface CalculationResponse {
   };
 }
 
+export interface CalculationExecutionOptions {
+  signal?: AbortSignal;
+}
+
 export interface CalculationGateway {
-  calculate(input: CalculationRequest): Promise<CalculationResponse>;
+  calculate(input: CalculationRequest, options?: CalculationExecutionOptions): Promise<CalculationResponse>;
 }

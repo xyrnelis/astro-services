@@ -9,6 +9,10 @@ visual checks remain manual.
 - SvelteKit 3 and Svelte 5 organize the client UI and prerendered pages.
 - `src/routes/+layout.svelte` creates one `ChartSession` per SSR request / client
   layout instance; tools can reuse its chart results across route navigation.
+- `ChartSession` also owns the natal selection foundation through read-only
+  `selectedObjectId` and `selectObject(id)`. Its response setter enforces the
+  [response lifetime](docs/specs/07-natal-chart-wheel.md#functional-requirements)
+  without adding a global store or transport fields. Selection controls remain planned.
 - `src/routes/+page.svelte` preserves the primary calculator route (`/`).
 - `src/lib/components/channels/` owns the interactive form, score settings,
   positions panel, personality core and score results.
@@ -22,6 +26,10 @@ visual checks remain manual.
 - `src/lib/presentation/icons.js` owns SVG strings and references to static
   assets, separated from domain and astronomy data.
 - `src/lib/presentation/share-url.js` preserves the existing URL parameters.
+- `src/lib/presentation/natal-wheel-geometry.ts` derives unit-circle zodiac and
+  timed house sectors, angle rays and canonical object anchors from a completed
+  response. Cosmograms omit house/angle geometry. This tested foundation is
+  not yet connected to a wheel component; layout and interaction remain planned.
 - `src/styles.css` and `static/` own theme tokens, local fonts, CSS, symbols and third-party notices.
 - Shared presentation components own non-sticky workspace navigation, brand
   geometry, `SelectField`, `FieldFeedback` and `OptionGroup`. They consume
@@ -73,13 +81,27 @@ added later without changing the route-level contract; neither the network
 endpoint nor server compute is implemented in this version. All user data is
 currently calculated locally, except city lookup and Swiss resources.
 
+`application/calculation-failure.js` handles active calculation failures for both
+manual and shared-input submissions. It owns field-error classification, the
+generic terminal status and one browser-local diagnostic record; the form applies
+returned field feedback and focus. [Calculation Gateway](docs/models/CALCULATION-GATEWAY.md#calculation-errors-in-the-ui)
+owns the reporting contract. Provider/core validation stays at its existing boundary.
+
 ## Provider and execution isolation
 
-- `adapters/ephemeris/swiss-browser.js` holds Swiss-specific body IDs, the WASM
-  initialization, CDN URLs and a retryable load promise.
-- `adapters/city/geo.js` handles Open-Meteo and is outside the core.
-- Providers return raw numerical ecliptic longitudes and, for Placidus, cusps.
-  The core checks and normalizes results. It rejects a hidden house substitution.
+- `adapters/ephemeris/swiss-browser.js` holds Swiss-specific body IDs, WASM
+  initialization, CDN URLs and the ready-provider cache. In-flight bootstrap
+  and ephemeris-file retry/cancellation use `adapters/async-operation.js`.
+  The [retry policy](docs/plans/retry-policy-follow-up.md) owns active limits
+  and exclusions.
+- `adapters/city/geo.js` handles Open-Meteo outside the core. City GET retries,
+  deadlines and concurrent subscriptions use the same shared operation layer;
+  form edits, replacement searches, selection, reset and destruction cancel
+  obsolete work while epoch checks prevent late feedback.
+- Providers return raw numerical longitudes and mode-specific chart geometry.
+  The core validates coordinates, cusps and angles before publishing a chart;
+  the [provider contract](docs/models/EPHEMERIS-PROVIDER.md) owns the detailed checks
+  and independent timed solar angle path. It rejects hidden house substitution.
 - The current `local-calculation-gateway.js` uses a provider loader. Tests may
   inject an alternative provider without importing or loading Swiss WASM.
 - No Web Worker or HTTP calculation provider has been implemented. Both require
@@ -104,9 +126,12 @@ currently calculated locally, except city lookup and Swiss resources.
   and the core's runtime independence.
 - `test/result-settings.test.js` verifies grouped control dependencies and help;
   chart explanation and renderer tests verify event content and values.
-- `test/app-svelte.test.js` is an older screen harness; its expectations need
-  reconciliation with the new workspace tabs and chart presentation before
-  it can establish current screen coverage.
+- `test/app-svelte.test.js` verifies compiled client hydration and SSR, workspace
+  tabs, chart values and detail selection, theme/session isolation, form and
+  sharing lifecycles, and cached score combinations for cosmograms and both
+  timed house systems.
+  Its JSDOM harness supplies browser media/scroll APIs and serves the local SVG
+  sprite without network access. Visual browser checks remain separate.
 - `npm run build` and `npm run build:static` pass. Local adapter-auto output
   does not verify a hosting platform. `npm run check` passes with
   zero errors and warnings; browser smoke tests and deployment checks remain pending.

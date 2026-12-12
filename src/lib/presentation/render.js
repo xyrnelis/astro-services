@@ -7,6 +7,8 @@ import {
 import { channelIndexById } from '../calculation/domain/channel-relations.js';
 import { PLANET_LABELS, SIGN_LABELS, HOUSE_LABELS, CONJUNCTION_SYMBOL } from './icons.js';
 
+export const COSMOGRAM_WARNING = 'Время рождения неизвестно. Расчёт на 12:00 по времени Минска. Положения объектов приблизительные, знаки могут меняться в течение дня.';
+
 function escapeHtml(value) {
   return String(value).replace(/[&<>'"]/g, (character) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;',
@@ -162,7 +164,7 @@ function formatBirthDetails(birth) {
   const system = birth.houseSystem === 'whole-sign-sun' ? 'Полнознаковая от Солнца' : 'Плацидус';
   const city = birth.cityLabel ? `, ${escapeHtml(birth.cityLabel)}, ${birth.latitude.toFixed(4)}, ${birth.longitude.toFixed(4)}` : '';
   if (birth.chartMode === 'cosmogram') {
-    return `<p class="birth-summary">${day}.${month}.${year}, космограмма, ${system}${city}. Время рождения неизвестно; расчёт на 00:00 UTC. Положения приблизительны, знаки могут меняться в течение дня.</p>`;
+    return `<p class="birth-summary">${day}.${month}.${year}, космограмма, ${system}${city}. ${COSMOGRAM_WARNING}</p>`;
   }
   const time = birth.time.length === 5 ? `${birth.time}:00` : birth.time;
   return `<p class="birth-summary">${day}.${month}.${year} ${escapeHtml(time)} (${escapeHtml(birth.timeZone)})${city}, ${system}</p>`;

@@ -1,6 +1,6 @@
 <script lang="ts">
   import { getChartSession } from '#lib/application/chart-session.svelte.ts';
-  import { renderPositionParts } from '#lib/presentation/render.js';
+  import { COSMOGRAM_WARNING, renderPositionParts } from '#lib/presentation/render.js';
   import { PLANET_LABELS, SIGN_LABELS, HOUSE_LABELS } from '#lib/presentation/icons.js';
   import { DISPLAY_PLANETS, PLANET_NAMES } from '#lib/calculation/domain/channels.js';
   import { SIGN_NAMES } from '#lib/calculation/domain/zodiac-signs.js';
@@ -27,7 +27,7 @@
 {#if parts && chart}
   <div id="positions" class="positions-results" aria-live="polite">
     {#if session.response?.birthDetails.chartMode === 'cosmogram'}
-      <p class="approximation">Время рождения неизвестно; расчёт на 00:00 UTC. Положения приблизительные и могут измениться в течение дня.</p>
+      <p class="approximation">{COSMOGRAM_WARNING}</p>
     {/if}
     <div class="natal-overview">
       <div class="chart-placeholder" aria-hidden="true"></div>

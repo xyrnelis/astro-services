@@ -2,7 +2,7 @@
 
 **Feature Branch**: `04_house-system-selection`
 **Created**: 2026-11-30
-**Status**: Implemented; automated tests and build passed.
+**Status**: Revised cosmogram convention and timed astronomical angles implemented; focused tests, static checks and static build passed. Manual browser checks remain.
 
 ## Purpose and references
 
@@ -12,8 +12,8 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 - **[R2]** [Reception scoring](../specs/02-reception-channel-impact.md): independent virtual exchanges and score options.
 - **[R3]** [Boundary scoring](../specs/03-boundary-planet-channel-scoring.md): additional sign/house memberships and combined scoring.
 - **[R4]** [Planet relationships](../models/PLANET-RELATIONS.md): canonical signs, houses and channel ownership.
-- **[R5]** [Architecture](../../ARCHITECTURE.md): current responsibilities and dependency boundaries.
-- **[R6]** [Chart calculation](../../src/lib/calculation/astronomy/chart-calculator.js), [form coordination](../../src/ui/app.js) and [shared URLs](../../src/lib/presentation/share-url.js): evidence of current behavior.
+- **[R5]** [Centralized calculation error handling](08-calculation-error-handling.md): shared calculation failure flow.
+
 - [Implementation plan](../plans/04-house-system-selection-implementation.md): planned code boundaries, contracts, dependencies and verification sequence.
 
 ## Behavior before this feature
@@ -43,11 +43,11 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 
 **Exception Flows:**
 - **Ex-01:** Invalid date, time or other required birth data follows the existing validation flow.
-- **Ex-02:** Placidus is unavailable; report the existing error without silently selecting another system. This does not prevent a separate Whole Sign from Sun sign calculation.
+- **Ex-02:** Calculation fails; follow [R5]. A separate Whole Sign from Sun sign calculation remains available under BR-06.
 
 **Acceptance Scenarios:**
 - **AS-01:** Given a fresh timed-chart form, when inspected, Placidus is selected and both systems are available.
-- **AS-02:** Given identical valid timed input, when calculated in both systems, planetary longitudes and signs agree; house assignments follow the selected system.
+- **AS-02:** Given identical valid timed input, when calculated in both systems, planetary longitudes and signs agree; house assignments follow the selected system; astronomical angles agree for the same birth instant and location (BR-12).
 - **AS-03:** Given a successful result, when another system is submitted, positions, house-dependent scores, lists and details all belong to the new calculation.
 
 ### UC-02: Calculate a cosmogram without birth time
@@ -59,7 +59,7 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 1. User explicitly selects cosmogram mode in the birth-data form.
 2. Birth time is no longer required or used as a supplied birth time.
 3. Whole Sign from Sun sign becomes selected and is the only available house system.
-4. User submits the required data; system calculates at 00:00 UTC on the entered date.
+4. User submits the required data; system calculates using BR-07.
 5. Results identify cosmogram mode, the house system and the calculation convention, without presenting an assumed instant as a known birth time.
 
 **Alternative Flows:**
@@ -108,22 +108,24 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 - **BR-03:** Using zero-based zodiac sign indices, `house = ((planetSignIndex - sunSignIndex + 12) % 12) + 1`. The Sun therefore belongs to house 1; every object in the same sign receives the same house.
 - **BR-04:** Solar whole-sign house boundaries are at the beginnings of signs, not at the Sun's degree. House N includes its starting boundary and excludes the next house's starting boundary. Use unrounded longitudes to determine signs.
 - **BR-05:** For a fixed supplied birth instant, changing house systems changes house assignment only; it does not change planetary longitudes, signs, zodiac definitions or channel ownership.
-- **BR-06:** Whole Sign from Sun sign calculation does not require valid Placidus cusps or a successful Placidus calculation. It must not inherit a Placidus-unavailable error solely because Placidus houses cannot be calculated.
-- **BR-07:** Timed mode requires a valid birth time for either system. Cosmogram mode represents unknown time, permits only Whole Sign from Sun sign, and uses 00:00 UTC on the entered date as its reference instant. Birthplace is optional and does not alter that instant.
+- **BR-06:** Whole Sign from Sun sign calculation does not require valid Placidus cusps or a successful Placidus calculation. Obtain timed astronomical angles independently of Placidus house availability (BR-12).
+- **BR-07:** Timed mode requires a valid birth time for either system. Cosmogram mode represents unknown time, permits only Whole Sign from Sun sign, and uses 12:00 local time in Minsk (`Europe/Minsk`) on the entered date as its reference instant, resolved with the date-specific time-zone offset. Minsk is a fixed calculation reference city for cosmograms; any supplied birthplace, time or manual UTC offset does not alter that reference. Birthplace remains optional; the assumed time and reference city must remain distinct from actual birth data. No city search is required for the fixed reference.
 - **BR-08:** Existing channel award rules remain defined by [R1]; house-based steps consume the houses assigned by the selected system. Do not remove house awards merely because cosmogram mode is active.
 - **BR-09:** Original reception eligibility remains sign-based. Reception exchanges follow [R2] using positions from the selected chart; the original solar house frame remains fixed during virtual exchanges, including exchanges involving the Sun.
 - **BR-10:** Boundary scoring uses the selected chart's house frame and the existing sign and house boundary rules for every house system, including coincident sign and house boundaries.
 - **BR-11:** Cosmogram positions use the reference instant and must not be presented as exact birth positions or an exact birth time. Positions and signs can change during the day.
+- **BR-12:** For both timed house systems, ASC and MC are the actual astronomical angles for the resolved birth instant and geographic location; DSC and IC are their respective opposites, normalized to `[0, 360)`. Placidus cusps 1, 7, 10 and 4 coincide with ASC, DSC, MC and IC respectively. Solar whole-sign cusps follow BR-02–BR-04 independently of these angles. A cosmogram has no reliable birth angles; do not supply assumed angles as natal data.
 
 ### Functional Requirements
 
 - **FR-01:** Add house-system selection to birth-data entry, available before submission, with Placidus as the initial default.
 - **FR-02:** Add an explicit cosmogram/unknown-time control. Update time-field required state and available house systems when the mode changes; enforce the same rules in calculation and shared-input validation.
-- **FR-03:** Display the effective mode and house system with results. For cosmograms, explain the approved calculation convention and unknown-time limitation in user-facing language.
+- **FR-03:** Display the effective mode and house system with results. For cosmograms, use the warning `Время рождения неизвестно. Расчёт на 12:00 по времени Минска. Положения объектов приблизительные, знаки могут меняться в течение дня.` and keep the assumed instant distinct from actual birth data.
 - **FR-04:** A new successful calculation replaces all dependent positions, receptions, boundary memberships, score variants and detailed results; preserve existing result-setting reset behavior from [R3].
 - **FR-05:** Extend shared-input restoration and serialization to preserve mode and house system, including cosmograms without a birth time. Keep legacy timed URLs compatible; exact parameter names remain an implementation decision.
 - **FR-06:** Clear mode/system state together with the form and shared birth data; restore the initial timed Placidus state.
 - **FR-07:** Keep controls labeled, keyboard accessible and usable on narrow screens. Explain that Whole Sign from Sun sign uses the Sun's sign as house 1.
+- **FR-08:** Extend the shared ephemeris and chart contracts to supply normalized `asc`, `dsc`, `mc`, `ic` longitudes for timed charts and an explicit absent angle set for cosmograms, following BR-12. Validate angles in the calculation core before returning the completed response. Invalid or unavailable required angles follow [R5]. Binding verification and the implemented operation are recorded in the [timed-angle investigation](../plans/04-timed-angle-contract.md).
 
 ### Key Entities
 
@@ -131,8 +133,10 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 - **HouseSystem:** Placidus or Whole Sign from Sun sign; retained with chart input and results.
 - **CosmogramCalculationConvention:** The approved method for obtaining planetary positions from a date without a known time; remains distinct from a user-supplied birth instant.
 
-### Scope and affected boundaries
+### Architecture Delta and Scope
 
+- Update `src/lib/adapters/ephemeris/swiss-browser.js`, `src/lib/calculation/astronomy/chart-calculator.js`, `src/lib/calculation/use-cases/calculate-natal.js` and `src/lib/application/contracts.ts` for FR-08; update [EPHEMERIS-PROVIDER](../models/EPHEMERIS-PROVIDER.md) and [CALCULATION-GATEWAY](../models/CALCULATION-GATEWAY.md) when the contract is implemented.
+- Update `src/lib/calculation/astronomy/time.js`, the birth-instant resolution in the use case above and `src/lib/presentation/render.js` for BR-07 and FR-03.
 - Planned boundaries: birth-data form and validation, birth-instant resolution, astronomy house assignment, chart metadata, result labels, shared input and focused tests.
 - Domain scoring receives positions in the selected frame; preserve existing award rules, reception options and channel ownership.
 - The feature uses the existing scoring rules for the selected house frame.
@@ -144,15 +148,15 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 - **TC-02:** Sun at 29° Pisces: Pisces is house 1 and Aries house 2. A separate chart with Sun at exactly 0° Aries starts house 1 in Aries.
 - **TC-03:** Sun in Leo: Cancer 29°59'59" is house 12; Leo 0°00'00" is house 1. Display rounding must not move a position across the boundary.
 - **TC-04:** Same timed input in both systems: identical longitudes/signs; expected houses from independent Placidus and solar whole-sign fixtures; baseline Placidus regression results preserved.
-- **TC-05:** Adapter fixture where Placidus is unavailable but planetary positions are valid: Placidus reports its error; Whole Sign from Sun sign succeeds without Placidus cusps.
+- **TC-05:** Given valid bodies and astronomical angles but unavailable Placidus cusps, a timed Placidus request follows [R5]; a timed Whole Sign from Sun sign request succeeds with solar cusps and the same astronomical angles. If required angles are unavailable, both timed modes follow [R5].
 - **TC-06:** Exercise fresh form, both timed systems, cosmogram activation, unused prior time, return to timed mode and clear. Verify required fields and allowed selections.
 - **TC-07:** Round-trip shared input for both timed systems and cosmogram; restore a legacy URL; reject incompatible mode/system combinations.
 - **TC-08:** Recalculate an existing chart with another system; assert that house-dependent events and result labels use the new frame. A virtual reception involving the Sun does not re-anchor that frame.
-- **TC-09:** Add reproducible unknown-time and boundary fixtures, including a day with a Sun or Moon sign transition.
+- **TC-09:** Add reproducible unknown-time and boundary fixtures, including a day with a Sun or Moon sign transition. For 2000-01-01, expect 10:00 UTC; for 2026-12-12, expect 09:00 UTC. Verify independence from supplied city, time and manual offset, and preserve unknown birth time in result and shared state.
 
 ## Confirmed decisions
 
-- **OD-01:** Display a general warning that positions are approximate and signs can change during the day.
-- **OD-02:** Birthplace is optional and is displayed when supplied; it does not affect the UTC reference instant.
+- **OD-01:** Resolved in BR-11 and FR-03.
+- **OD-02:** Birthplace is optional and is displayed when supplied; it does not affect the reference instant in BR-07.
 - **OD-03:** Resolved: apply existing sign and house boundary rules for every house system.
 - **OD-04:** On returning to timed mode, select Placidus.

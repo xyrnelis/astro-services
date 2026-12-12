@@ -1,13 +1,14 @@
 # Feature-04: Architecture Changes and Implementation Plan
 
 **Feature Branch**: `04_house-system-selection`
-**Status**: Implemented; automated tests and build passed. Manual browser checks remain.
+**Status**: Original implementation, revised cosmogram convention and timed-angle requirements implemented. Manual browser checks remain.
 **Behavior owner**: [Feature-04 specification](../specs/04-house-system-selection.md).
 
 ## Scope and evidence
 
 This plan maps Feature-04 requirements to the inspected source. Business rules and open decisions belong to the specification; this document owns the proposed technical changes and implementation sequence.
 
+- The original implementation details below predate the Svelte migration. The [timed-angle investigation](04-timed-angle-contract.md) records binding evidence and the implemented contract against the current architecture.
 - [Current architecture](../../ARCHITECTURE.md) remains a description of implemented behavior. Update it only after the corresponding implementation is verified.
 - Follow [code style](../../CODE_STYLE.md): native ES modules, local helpers, existing dependency boundaries and focused tests.
 - No framework, server, dependency, build-system replacement or generic house-system plugin framework is needed.
@@ -45,13 +46,13 @@ The UI coordinates these steps. Astronomy owns astronomical positions and house 
 - Keep display labels in presentation code, separate from serialized identifiers. Retain the existing application language.
 - Preserve entered date and applicable city/offset data. Represent unknown birth time as `time: null` in normalized input; ignore stale time-field contents in cosmogram mode.
 - The option validator does not invent dates, positions, location, timezones or a cosmogram reference instant.
-- City is optional for cosmograms, which use UTC regardless of city or offset. Do not loosen timed-mode location requirements as a side effect.
+- Cosmogram birthplace is optional. Its reference-instant rules are owned by [Feature-04 BR-07](../specs/04-house-system-selection.md#business-rules). Do not loosen timed-mode location requirements as a side effect.
 
 ### Resolved calculation context
 
 - Keep entered birth data separate from derived calculation time. A reference instant must not overwrite the entered unknown time or appear in a shared URL as the birth time.
 - Preserve `resolveBirthInstant()` for timed input, including its error codes, historical offset resolution and minute precision.
-- The existing time module resolves cosmograms at 00:00 UTC on the entered date.
+- `resolveCosmogramInstant()` now delegates the approved reference convention to the existing timezone resolver; reference metadata is documented in the [gateway contract](../models/CALCULATION-GATEWAY.md#request-and-result).
 - An interval convention would require multiple ephemeris evaluations and a defined result/uncertainty representation. That extension must be specified before committing to a single-instant resolver contract.
 - Keep the existing injectable-service approach in `initializeApp()` for deterministic calculation tests.
 

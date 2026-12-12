@@ -169,6 +169,16 @@ it('renders all channels, expandable steps, and the Proserpina notice', () => {
   assert.doesNotMatch(positionsMarkup, /Не совпадает с Sotis/);
 });
 
+it('identifies the Minsk-noon convention without presenting it as a known birth time', () => {
+  const markup = renderPositionParts({ positions: fixtures.cases[0].positions }, {
+    date: '2000-01-01', time: null, chartMode: 'cosmogram', houseSystem: 'whole-sign-sun',
+    timeZone: 'Europe/Minsk', appliedOffset: '+02:00', utc: '2000-01-01T10:00:00.000Z',
+  }).header;
+  assert.match(markup, /01\.01\.2000, космограмма, Полнознаковая от Солнца/);
+  assert.ok(markup.includes('Время рождения неизвестно. Расчёт на 12:00 по времени Минска. Положения объектов приблизительные, знаки могут меняться в течение дня.'));
+  assert.doesNotMatch(markup, /00:00 UTC|01\.01\.2000 12:00/);
+});
+
 it('renders the reception empty state', () => {
   const markup = renderPositionMarkup({ positions: {
     Sun: { sign: 'Aries', house: 1 }, Moon: { sign: 'Aries', house: 1 },

@@ -4,9 +4,11 @@ import { readFile, readdir } from 'node:fs/promises';
 import { calculateNatal } from '../src/lib/calculation/use-cases/calculate-natal.js';
 import { LocalCalculationGateway } from '../src/lib/adapters/calculation/local-calculation-gateway.js';
 import { PLANETS } from '../src/lib/calculation/domain/channels.js';
+import { readSharedBirth, writeSharedBirth } from '../src/lib/presentation/share-url.js';
 
 const raw = {
   positions: Object.fromEntries(PLANETS.map((planet, index) => [planet, { longitude: 5 + index * 30 }])),
+  angles: null,
   source: 'Test ephemeris',
 };
 const provider = { source: 'Test ephemeris', async calculate() { return raw; } };
@@ -16,13 +18,59 @@ it('runs the entire calculation headlessly with an interchangeable normalized ep
   const output = await calculateNatal(input, provider);
   assert.equal(output.chart.source, 'Test ephemeris');
   assert.equal(output.chart.positions.Sun.source, 'Test ephemeris');
-  assert.equal(output.birthDetails.utc, '1997-01-11T00:00:00.000Z');
+  assert.equal(output.birthDetails.utc, '1997-01-11T10:00:00.000Z');
   assert.equal(output.calculation.result.base.calculation.matrix.length, 6);
   assert.ok(output.calculation.result.combinedVariants['0111:0111']);
   assert.ok(output.calculation.core.variants['000']);
   const serialized = JSON.stringify(output);
   assert.ok(serialized.length > 1000);
   assert.doesNotMatch(serialized, /<svg|<use|window\.|document\./);
+});
+
+it('uses the same cosmogram reference across birth inputs and a shared-link round trip', async () => {
+  const calls = [];
+  const dateSensitiveProvider = {
+    async calculate(input) {
+      calls.push(input.utc.toISOString());
+      // Synthetic Moon crosses a sign boundary between midnight and Minsk noon.
+      return {
+        ...raw,
+        positions: {
+          ...raw.positions,
+          Moon: { longitude: input.utc.getUTCHours() >= 9 ? 30.001 : 29.999 },
+        },
+      };
+    },
+  };
+  const request = { ...input, date: '2000-01-01' };
+  const baseline = await calculateNatal(request, dateSensitiveProvider);
+  assert.equal(baseline.chart.positions.Moon.sign, 'Taurus');
+  assert.equal(baseline.birthDetails.time, null);
+  assert.equal(baseline.birthDetails.timeZone, 'Europe/Minsk');
+  assert.equal(baseline.birthDetails.appliedOffset, '+02:00');
+  assert.equal(baseline.birthDetails.cityLabel, undefined);
+  for (const ignored of [
+    { time: '23:59', utcOffset: '-11:00', city: { label: 'Supplied birthplace', latitude: -33.8688, longitude: 151.2093, timeZone: 'Australia/Sydney' } },
+    { time: 'invalid', utcOffset: 'invalid', city: { label: 'Other birthplace', latitude: 0, longitude: 0, timeZone: 'UTC' } },
+  ]) {
+    const output = await calculateNatal({ ...request, ...ignored }, dateSensitiveProvider);
+    assert.deepEqual(output.chart, baseline.chart);
+    assert.deepEqual(output.calculation, baseline.calculation);
+    assert.equal(output.birthDetails.time, null);
+    assert.equal(output.birthDetails.cityLabel, ignored.city.label);
+    assert.equal(output.birthDetails.timeZone, 'Europe/Minsk');
+    assert.equal(output.birthDetails.appliedOffset, '+02:00');
+  }
+  const url = writeSharedBirth('https://example.test/', { ...request, time: '23:59', utcOffset: '-11:00' });
+  const restored = readSharedBirth(url.search);
+  assert.equal(restored.time, null);
+  assert.equal(url.searchParams.has('t'), false);
+  assert.equal(url.searchParams.has('o'), false);
+  assert.equal(url.searchParams.has('c'), false);
+  assert.equal(url.searchParams.has('z'), false);
+  const replay = await calculateNatal(restored, dateSensitiveProvider);
+  assert.deepEqual(replay, baseline);
+  assert.deepEqual(calls, Array(4).fill('2000-01-01T10:00:00.000Z'));
 });
 
 it('executes via the local gateway without importing a Swiss engine', async () => {
@@ -50,12 +98,35 @@ it('keeps the loaded provider source when its result omits source metadata', asy
   let calculations = 0;
   const gateway = new LocalCalculationGateway(async () => {
     loads += 1;
-    return { source: 'Provider fallback', async calculate() { calculations += 1; return { positions: raw.positions }; } };
+    return { source: 'Provider fallback', async calculate() { calculations += 1; return { positions: raw.positions, angles: null }; } };
   });
   const output = await gateway.calculate(input);
   assert.equal(loads, 1);
   assert.equal(calculations, 1);
   assert.equal(output.chart.source, 'Provider fallback');
+});
+
+it('passes execution cancellation separately from input and stops before native computation', async () => {
+  const controller = new AbortController();
+  const original = structuredClone(input);
+  let release;
+  let loads = 0;
+  let computations = 0;
+  const gateway = new LocalCalculationGateway(async (options) => {
+    loads += 1;
+    assert.equal(options.signal, controller.signal);
+    return new Promise(resolve => { release = resolve; });
+  });
+  const canceled = assert.rejects(gateway.calculate(input, { signal: controller.signal }), { name: 'AbortError' });
+  await new Promise(setImmediate);
+  controller.abort();
+  release({ calculate: async () => { computations += 1; return raw; } });
+  await canceled;
+  assert.equal(loads, 1);
+  assert.equal(computations, 0);
+  assert.deepEqual(input, original);
+  await assert.rejects(gateway.calculate(input, { signal: controller.signal }), { name: 'AbortError' });
+  assert.equal(loads, 1);
 });
 
 it('keeps UI, CDN and runtime imports outside the calculation source tree', async () => {

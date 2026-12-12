@@ -2,9 +2,25 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { BirthTimeError, resolveBirthInstant, resolveCosmogramInstant } from '../src/lib/calculation/astronomy/time.js';
 
-it('resolves unknown birth time at midnight UTC and validates the date', () => {
-  assert.equal(resolveCosmogramInstant('1988-06-28').utc.toISOString(), '1988-06-28T00:00:00.000Z');
-  assert.throws(() => resolveCosmogramInstant('1988-02-30'), BirthTimeError);
+it('resolves unknown birth time at Minsk noon with the date-specific offset', () => {
+  for (const [date, utc, offset] of [
+    ['2000-01-01', '2000-01-01T10:00:00.000Z', '+02:00'],
+    ['2000-07-01', '2000-07-01T09:00:00.000Z', '+03:00'],
+    ['2026-12-12', '2026-12-12T09:00:00.000Z', '+03:00'],
+    ['1988-06-28', '1988-06-28T08:00:00.000Z', '+04:00'],
+  ]) {
+    const result = resolveCosmogramInstant(date);
+    assert.equal(result.utc.toISOString(), utc, date);
+    assert.equal(result.appliedOffset, offset, date);
+    assert.equal(result.timeZone, 'Europe/Minsk');
+  }
+});
+
+it('rejects invalid cosmogram dates before resolving a reference instant', () => {
+  for (const date of ['1988-02-30', '2000-13-01', 'invalid']) {
+    assert.throws(() => resolveCosmogramInstant(date),
+      (error) => error instanceof BirthTimeError && error.code === 'invalid-format');
+  }
 });
 
 describe('resolveBirthInstant', () => {

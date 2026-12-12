@@ -32,16 +32,45 @@ and `calculation` (existing baseline, boundary/reception variants and Personalit
 Core ledgers). All calculation variants are precomputed in the current workflow;
 UI selection reads cached snapshots without running astronomy or ranking again.
 
+`chart.angles` is a required `ChartAngles | null` field: timed charts expose
+validated `asc`, `dsc`, `mc`, `ic`; cosmograms expose `null`. The successful
+response otherwise retains its existing schema. There is no second angle copy
+in `calculation` and no new request or shared-URL parameter. The owning
+[provider contract](EPHEMERIS-PROVIDER.md#invocation) defines units and consistency checks.
+
+For cosmograms, `birthDetails.utc`, `timeZone` and `appliedOffset` describe the
+calculation reference from [Feature-04 BR-07](../specs/04-house-system-selection.md#business-rules).
+`birthDetails.time` stays null; optional city fields retain the supplied birthplace.
+
 The local gateway defers provider loading until the workflow requests chart
 data. Existing mode and birth-time validation runs before downloads or engine
 initialization; the gateway does not maintain a second validation policy.
 
+`CalculationExecutionOptions` is an optional second gateway/client argument
+carrying an `AbortSignal`. It is not serialized into birth input, URLs or results.
+The gateway forwards it to provider loading and checks it before native work
+and publication. Core request/provider-port data remains framework independent.
+The form invalidates its epoch before aborting on reset/replacement/destruction.
+
 ## Calculation errors in the UI
 
-The form displays actionable messages for invalid birth input, unavailable
-Placidus houses and ephemeris loading failures. Other calculation failures use
-a generic message. Provider errors retain their causes before the form handles
-them. The UI does not persist or send diagnostic data.
+`application/calculation-failure.js` is the single application reporting boundary
+for manual and shared-input calculations. The form calls it only after checking
+that the request is current. Recognized field errors return existing guidance;
+terminal provider/core failures use the generic status owned by
+[Feature-08](../specs/08-calculation-error-handling.md). The handler uses
+`ChartSession.fail()` to stop loading and remove the previous response.
+
+An injectable `recordFailure` interface has a browser-console sink. Each active
+terminal failure records one diagnostic containing its code, workflow operation
+and selected error fields with nested causes. Request objects, shared URLs and
+arbitrary metadata are not passed to the sink. Diagnostic snapshots omit stacks
+and primitive thrown values; no application log storage or external transmission
+is implemented. Field errors and obsolete attempts produce no terminal record.
+
+Selected numeric HTTP status, attempt count and retry-delay metadata are retained
+through adapter causes. Retry attempts stay silent; exhausted file loading reaches
+this boundary once. The shared layer owns the [retry policy](../plans/retry-policy-follow-up.md).
 
 A sharing-URL update failure is reported separately after a successful
 calculation; it does not clear the response or turn it into a calculation error.

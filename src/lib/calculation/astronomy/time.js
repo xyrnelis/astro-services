@@ -139,7 +139,7 @@ export function resolveBirthInstant({ date, time, timeZone, utcOffset }) {
   };
 }
 
+/** @param {string} date */
 export function resolveCosmogramInstant(date) {
-  const local = parseDateTime(date, '00:00');
-  return { utc: new Date(local.localTimestamp), appliedOffset: '+00:00', timeZone: 'UTC' };
+  return resolveBirthInstant({ date, time: '12:00', timeZone: 'Europe/Minsk' });
 }

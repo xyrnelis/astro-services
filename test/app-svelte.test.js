@@ -8,13 +8,16 @@ import { build } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { calculateNatal } from '../src/lib/calculation/use-cases/calculate-natal.js';
+import { BirthTimeError } from '../src/lib/calculation/astronomy/time.js';
 import { OPTION_KEYS } from '../src/lib/calculation/domain/score-options.js';
-import { renderResults, renderPersonalityCoreSummary } from '../src/lib/presentation/render.js';
-import { PLANETS } from '../src/lib/calculation/domain/channels.js';
+import { renderChannelBody, renderPersonalityCoreSummary } from '../src/lib/presentation/render.js';
+import { CHANNELS, DISPLAY_PLANETS, PLANETS } from '../src/lib/calculation/domain/channels.js';
 
-it('verifies the compiled Svelte screen, cached settings, themes and form lifecycle', async () => {
+it('verifies the compiled Svelte screen, cached settings, themes and form lifecycle', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'astro-theme-'));
   let dom;
+  const originalConsoleError = console.error;
+  const diagnostics = [];
   try {
     const entry = join(output, 'entry.js');
     await writeFile(entry, `
@@ -27,6 +30,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       export const destroyHarness = unmount;
       export { calculationCalls, calculationControl } from ${JSON.stringify(resolve('src/lib/application/calculation-client.ts'))};
       export { cityRequests } from ${JSON.stringify(resolve('src/lib/adapters/city/geo.js'))};
+      export { ChartSession } from ${JSON.stringify(resolve('src/lib/application/chart-session.svelte.ts'))};
     `);
     await build({
       configFile: false,
@@ -37,8 +41,8 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
         load(id) {
           if (id === resolve('src/lib/adapters/city/geo.js')) return `
             export const cityRequests = [];
-            export function searchCity(query) {
-              return new Promise((resolve, reject) => cityRequests.push({ query, resolve, reject }));
+            export function searchCity(query, options = {}) {
+              return new Promise((resolve, reject) => cityRequests.push({ query, resolve, reject, signal: options.signal }));
             }
           `;
           if (id !== resolve('src/lib/application/calculation-client.ts')) return;
@@ -47,11 +51,14 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
             import { PLANETS } from ${JSON.stringify(resolve('src/lib/calculation/domain/channels.js'))};
             import { solarChart } from ${JSON.stringify(resolve('test/fixtures/personality-core.js'))};
             export const calculationCalls = [];
-            export const calculationControl = { fail: false };
-            export function calculateLocally(input) {
+            export const calculationControl = { fail: false, error: undefined, defer: false, pending: [], rawResult: undefined };
+            export function calculateLocally(input, options = {}) {
               calculationCalls.push(input);
-              if (calculationControl.fail) return Promise.reject(new Error('Synthetic calculation failure'));
-              return calculateNatal(input, { calculate: async () => ({ cusps: Array.from({length:12},(_,i)=>i*30), source: 'Synthetic',
+              if (calculationControl.defer) return new Promise((resolve, reject) => calculationControl.pending.push({ resolve, reject, signal: options.signal }));
+              if (calculationControl.fail) return Promise.reject(calculationControl.error === undefined
+                ? new Error('Synthetic calculation failure') : calculationControl.error);
+              return calculateNatal(input, { calculate: async () => calculationControl.rawResult ?? ({ cusps: Array.from({length:12},(_,i)=>i*30), source: 'Synthetic',
+                angles: input.chartMode === 'cosmogram' ? null : { asc: 0, dsc: 180, mc: 270, ic: 90 },
                 positions: solarChart({ Sun: 10, Mars: 130, Mercury: 135 }).positions
               }) });
             }
@@ -95,6 +102,22 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     const virtualConsole = new VirtualConsole();
     virtualConsole.on('jsdomError', (error) => browserErrors.push(error));
     dom = new JSDOM(html, { pretendToBeVisual: true, url: 'https://example.test/', virtualConsole });
+    dom.window.matchMedia = (media) => Object.assign(new dom.window.EventTarget(), {
+      media, matches: false, onchange: null,
+    });
+    const sprite = await readFile(new URL('../static/astro-icons/astro-icons.svg', import.meta.url), 'utf8');
+    const spriteRequests = [];
+    dom.window.fetch = async (url) => {
+      spriteRequests.push(url);
+      assert.equal(url, '/astro-icons/astro-icons.svg');
+      return { ok: true, text: async () => sprite };
+    };
+    const scrollCalls = [];
+    dom.window.scrollTo = (options) => scrollCalls.push(options);
+    console.error = (...args) => {
+      if (args[0] === 'Natal calculation failed') diagnostics.push(args[1]);
+      else originalConsoleError(...args);
+    };
     assert.equal(dom.window.document.documentElement.dataset.theme, 'dark');
     const constructors = Object.getOwnPropertyNames(dom.window).filter((key) => /^(HTML|SVG)/.test(key));
     for (const key of [...constructors, 'window', 'history', 'document', 'navigator', 'Node', 'Element', 'HTMLElement', 'Text', 'Comment', 'Event', 'MutationObserver', 'customElements', 'HTMLInputElement', 'HTMLSelectElement', 'SVGElement']) {
@@ -106,7 +129,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     style.textContent = css;
     document.head.append(style);
     // Use the same bundled Svelte runtime as the compiled layout.
-    const { default: Harness, mountHarness, hydrateHarness, settle, destroyHarness, cityRequests, calculationCalls, calculationControl } = await import(pathToFileURL(join(output, 'theme.mjs')));
+    const { default: Harness, mountHarness, hydrateHarness, settle, destroyHarness, cityRequests, calculationCalls, calculationControl, ChartSession } = await import(pathToFileURL(join(output, 'theme.mjs')));
     const target = document.getElementById('target');
     const serverInput = target.querySelector('input');
     const app = hydrateHarness(Harness, target);
@@ -115,7 +138,8 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(app.snapshot().selected, 'dark');
     assert.equal(document.documentElement.dataset.theme, 'dark');
     const nodes = [...target.querySelectorAll('input, details, [role="tooltip"], [data-result], svg')];
-    const [input, details] = nodes;
+    const input = target.querySelector('input[aria-label="Test input"]');
+    const details = target.querySelector('details');
     input.value = 'Edited input';
     input.dispatchEvent(new Event('input', { bubbles: true }));
     details.open = true;
@@ -137,9 +161,9 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.equal(app.snapshot().selected, id);
       assert.equal(document.documentElement.dataset.theme, id);
       const currentColors = rootColors();
-      assert.equal(currentColors['--accent-primary'].toUpperCase(), id === 'light' ? '#FF7185' : '#A06CD5');
-      for (const [role, value] of Object.entries(darkColors)) {
-        if (role !== '--accent-primary') assert.equal(currentColors[role], value, role);
+      assert.equal(currentColors['--accent-primary'], `var(--accent-${id === 'light' ? 'reddi' : 'fiola'})`);
+      for (const role of ['--background', '--surface', '--field', '--text', '--text-muted', '--border', 'color-scheme']) {
+        assert.equal(currentColors[role], darkColors[role], role);
       }
       const currentNodes = [...target.querySelectorAll('input, details, [role="tooltip"], [data-result], svg')];
       currentNodes.forEach((node, index) => assert.equal(node, nodes[index]));
@@ -170,98 +194,224 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     await destroyHarness(second);
     await destroyHarness(app);
 
+    function selectTab(id) {
+      target.querySelector(`#tab-${id}`).click();
+      settle();
+      assert.equal(target.querySelector(`#tab-${id}`).getAttribute('aria-selected'), 'true');
+      assert.equal(target.querySelector(`#panel-${id}`).hidden, false);
+      assert.equal(target.querySelector(`#panel-${id === 'natal' ? 'channels' : 'natal'}`).hidden, true);
+    }
+    function editBirth() {
+      selectTab('natal');
+      target.querySelector('.birth-summary-button')?.click();
+      settle();
+      assert.equal(target.querySelector('.entry-hero').hidden, false);
+    }
+    function openSettings() {
+      selectTab('channels');
+      const toggle = target.querySelector('.channels-settings-toggle');
+      if (toggle.getAttribute('aria-expanded') === 'false') toggle.click();
+      settle();
+      assert.equal(target.querySelector('#result-settings').hidden, false);
+    }
+    const format = (value) => new Intl.NumberFormat('ru-RU').format(value);
+    const points = (score) => typeof score === 'number' ? score : score.total;
+    function assertChartValues(scores) {
+      const totals = scores.rowTotals.map((score) => format(points(score)));
+      assert.deepEqual([...target.querySelectorAll('.constellation .marker-control .chart-value')].map(node => node.textContent), totals);
+      const rows = [...target.querySelectorAll('.stack .row')];
+      assert.equal(rows.length, CHANNELS.length);
+      rows.forEach((row, index) => {
+        assert.equal(row.querySelector('.row-label .chart-value').textContent, totals[index]);
+        const captions = scores.matrix[index].flatMap((score, column) => points(score) > 0
+          ? [`${CHANNELS[index].label} → ${CHANNELS[column].label}: ${format(points(score))}`] : []);
+        assert.deepEqual([...row.querySelectorAll('button.segment')].map(button => button.getAttribute('aria-label')), captions);
+      });
+    }
+    function cachedScores(response, session) {
+      const result = response.calculation.result;
+      if (session.receptionEnabled && session.boundaryEnabled) return result.combinedVariants[`${session.receptionKey}:${session.boundaryKey}`];
+      if (session.receptionEnabled) return result.variants[session.receptionKey];
+      if (session.boundaryEnabled) return result.boundaryVariants[session.boundaryKey];
+      return result.base.calculation;
+    }
+    function assertDetail(response, session, row, column = null) {
+      const cached = cachedScores(response, session);
+      const base = response.calculation.result.base.calculation;
+      const selected = {
+        ...cached,
+        baseEvents: base.events,
+        // The baseline stores numbers; the other cached results carry score parts.
+        matrix: cached.matrix.map(values => values.map(score => typeof score === 'number' ? { base: score, total: score } : score)),
+      };
+      const expected = document.createElement('template');
+      expected.innerHTML = renderChannelBody(CHANNELS[row], selected, response.chart.positions,
+        [...response.calculation.pairs, ...response.calculation.boundaryReceptions],
+        session.receptionEnabled, session.boundaryEnabled, { targetIndex: column });
+      const detail = target.querySelector('.channel-detail');
+      assert.equal(detail.hidden, false);
+      assert.equal(detail.querySelector('.chart-heading').textContent, column === null
+        ? `${CHANNELS[row].label} · все начисления` : `${CHANNELS[row].label} → ${CHANNELS[column].label}`);
+      assert.equal(detail.querySelector('.channel-body').innerHTML, expected.innerHTML);
+    }
+
     const screen = mountHarness(Harness, target, { showApp: true });
     settle();
-    assert.equal(target.querySelectorAll('nav a[aria-disabled="true"]').length, 4);
+    assert.equal(target.querySelectorAll('[role="tab"]').length, 2);
+    assert.equal(target.querySelector('#tab-channels').disabled, true);
     assert.equal(target.querySelector('#result-settings'), null);
     const response = await calculateNatal(
       { date: '1997-01-11', chartMode: 'cosmogram', houseSystem: 'whole-sign-sun' },
-      { source: 'Synthetic', async calculate() { return { source: 'Synthetic', positions: Object.fromEntries(PLANETS.map((planet, i) => [planet, { longitude: 5 + i * 30 }])) }; } },
+      { source: 'Synthetic', async calculate() { return { source: 'Synthetic', angles: null, positions: Object.fromEntries(PLANETS.map((planet, i) => [planet, { longitude: 5 + i * 30 }])) }; } },
     );
     const chartSession = screen.snapshot().session;
+    await t.test('keeps canonical natal selection local to each session without changing calculation data', () => {
+      const selectedSession = new ChartSession();
+      const otherSession = new ChartSession();
+      assert.equal(selectedSession.selectedObjectId, null);
+      selectedSession.selectObject('Mars');
+      assert.equal(selectedSession.selectedObjectId, null);
+      selectedSession.complete(response);
+      otherSession.complete(response);
+      const snapshot = structuredClone(response);
+      const options = [selectedSession.receptionKey, selectedSession.boundaryKey, selectedSession.coreKey];
+      const calls = calculationCalls.length;
+      for (const id of DISPLAY_PLANETS) {
+        selectedSession.selectObject(id);
+        assert.equal(selectedSession.selectedObjectId, id);
+        selectedSession.selectObject(id);
+        assert.equal(selectedSession.selectedObjectId, id);
+      }
+      selectedSession.selectObject('Unknown');
+      assert.equal(selectedSession.selectedObjectId, DISPLAY_PLANETS.at(-1));
+      assert.equal(otherSession.selectedObjectId, null);
+      assert.equal(selectedSession.response, response);
+      assert.deepEqual(response, snapshot);
+      assert.deepEqual([selectedSession.receptionKey, selectedSession.boundaryKey, selectedSession.coreKey], options);
+      assert.equal(calculationCalls.length, calls);
+    });
+    await t.test('clears natal selection synchronously on response replacement and removal', () => {
+      for (const transition of [
+        session => session.begin(),
+        session => session.fail('Synthetic failure'),
+        session => session.clear(),
+        session => session.complete(structuredClone(response)),
+        session => { session.response = structuredClone(response); },
+        session => { session.response = null; },
+      ]) {
+        const selectedSession = new ChartSession();
+        selectedSession.complete(response);
+        selectedSession.selectObject('Mars');
+        selectedSession.complete(response);
+        assert.equal(selectedSession.selectedObjectId, 'Mars');
+        transition(selectedSession);
+        assert.equal(selectedSession.selectedObjectId, null);
+        selectedSession.response = response;
+        assert.equal(selectedSession.selectedObjectId, null);
+      }
+    });
     chartSession.complete(response);
+    assert.equal(chartSession.selectedObjectId, null);
+    chartSession.selectObject('Mars');
     settle();
-    assert.equal(target.querySelectorAll('nav a[aria-disabled="true"]').length, 0);
-    assert.equal(target.querySelectorAll('.matrix tbody tr').length, 6);
-    assert.ok([...target.querySelectorAll('.channel-body')].every((body) => body.children.length === 0));
+    assert.equal(target.querySelector('#tab-channels').disabled, false);
+    assert.equal(target.querySelector('.entry-hero').hidden, true);
+    assert.equal(target.querySelector('.matrix'), null);
+    assert.equal(target.querySelector('.channel-detail').hidden, true);
+    assertChartValues(response.calculation.result.base.calculation);
     assert.ok(target.querySelector('.personality-core'));
-    const toggle = target.querySelector('.theme-switch');
-    assert.equal(toggle.getAttribute('aria-checked'), 'false');
-    assert.match(toggle.textContent, /Фиола/);
-    const purpleIcon = toggle.querySelector('svg').innerHTML;
+    assert.match(target.querySelector('.approximation').textContent, /12:00 по времени Минска/);
+    const toggle = target.querySelector('button[aria-label="Переключить на тему «Редди»"]');
+    const purpleIcon = toggle.innerHTML;
     toggle.focus();
     toggle.click();
     settle();
-    assert.equal(toggle.getAttribute('aria-checked'), 'true');
-    assert.match(toggle.textContent, /Редди/);
-    assert.notEqual(toggle.querySelector('svg').innerHTML, purpleIcon);
+    assert.equal(toggle.getAttribute('aria-label'), 'Переключить на тему «Фиола»');
+    assert.notEqual(toggle.innerHTML, purpleIcon);
     assert.equal(document.documentElement.dataset.theme, 'light');
     assert.equal(document.activeElement, toggle);
     assert.equal(chartSession.response, response);
+    assert.equal(chartSession.selectedObjectId, 'Mars');
     toggle.click();
     settle();
-    assert.equal(toggle.getAttribute('aria-checked'), 'false');
-    assert.match(toggle.textContent, /Фиола/);
-    const nav = target.querySelector('nav a[href="#matrix"]');
-    nav.click();
+    assert.equal(toggle.getAttribute('aria-label'), 'Переключить на тему «Редди»');
+    selectTab('channels');
+    assert.equal(chartSession.selectedObjectId, 'Mars');
+    window.dispatchEvent(new Event('resize'));
     settle();
-    assert.equal(nav.getAttribute('aria-current'), 'location');
-    const help = target.querySelector('.reception-help');
+    assert.equal(chartSession.selectedObjectId, 'Mars');
+    assert.deepEqual(scrollCalls.at(-1), { top: 0, behavior: 'instant' });
+    assert.equal(target.querySelector('#result-settings').hidden, true);
+    openSettings();
+    const help = target.querySelector('button[aria-controls="reception-help-steps"]');
     assert.equal(target.querySelector('#reception-steps-toggle').disabled, true);
     help.click();
     settle();
-    assert.ok(target.querySelector('[role="tooltip"].reception-popover'));
+    assert.ok(target.querySelector('[role="tooltip"].option-group-popover'));
     window.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
     settle();
-    assert.equal(target.querySelector('.reception-popover'), null);
-    const channel = target.querySelector('details.channel-row');
-    const summary = channel.querySelector('summary');
-    channel.open = true;
-    channel.dispatchEvent(new Event('toggle'));
+    assert.equal(target.querySelector('.option-group-popover'), null);
+    const marker = target.querySelector('.constellation .marker-control');
+    marker.click();
+    await new Promise(setImmediate);
     settle();
-    assert.equal(channel.querySelectorAll('.step').length, 8);
-    summary.focus();
+    assertDetail(response, chartSession, 0);
+    const detail = target.querySelector('.channel-detail');
+    const heading = detail.querySelector('.chart-heading');
+    assert.equal(document.activeElement, heading);
+    assert.equal(detail.querySelectorAll('.step').length, 8);
     const mainSwitch = target.querySelector('#reception-toggle');
     mainSwitch.click();
     settle();
-    assert.equal(target.querySelector('details.channel-row'), channel);
-    assert.equal(channel.open, true);
-    assert.equal(document.activeElement, summary);
-    assert.equal(channel.querySelectorAll('.reception-step').length, 1);
-    assert.ok([...target.querySelectorAll('details.channel-row:not([open]) .channel-body')].every((body) => body.children.length === 0));
+    assert.equal(target.querySelector('.channel-detail'), detail);
+    assert.equal(document.activeElement, heading);
+    assert.equal(detail.querySelectorAll('.reception-step').length, 1);
+    assertDetail(response, chartSession, 0);
     assert.equal(chartSession.receptionEnabled, true);
     assert.equal(target.querySelector('#reception-signs-toggle').disabled, false);
-    const matrixScroll = target.querySelector('#matrix .table-scroll');
-    matrixScroll.scrollLeft = 87;
-    matrixScroll.focus();
+    const stack = target.querySelector('.stack');
+    marker.focus();
     target.querySelector('#reception-signs-toggle').click();
     settle();
-    assert.equal(target.querySelector('#matrix .table-scroll'), matrixScroll);
-    assert.equal(matrixScroll.scrollLeft, 87);
-    assert.equal(document.activeElement, matrixScroll);
+    assert.equal(target.querySelector('.stack'), stack);
+    assert.equal(document.activeElement, marker);
     assert.equal(target.querySelector('#reception-conjunctions-toggle').disabled, true);
     const resultNode = target.querySelector('#results');
     screen.setTheme('light');
     settle();
     assert.equal(target.querySelector('#results'), resultNode);
     assert.equal(chartSession.response, response);
+    assert.equal(chartSession.selectedObjectId, 'Mars');
     assert.equal(chartSession.receptionEnabled, true);
+    const cell = target.querySelector('.stack .row button.segment');
+    const column = cachedScores(response, chartSession).matrix[0].findIndex(score => points(score) > 0);
+    cell.click();
+    await new Promise(setImmediate);
+    settle();
+    assertDetail(response, chartSession, 0, column);
+    target.querySelector('.channel-detail .detail-heading button').click();
+    settle();
+    assert.equal(target.querySelector('.channel-detail').hidden, true);
+    assert.equal(document.activeElement, cell);
+    target.querySelector('.stack .row-label').click();
+    await new Promise(setImmediate);
+    settle();
+    assertDetail(response, chartSession, 0);
     chartSession.complete(structuredClone(response));
     settle();
-    assert.notEqual(target.querySelector('details.channel-row'), channel);
-    assert.equal(target.querySelector('details.channel-row').open, false);
+    assert.equal(target.querySelector('.channel-detail').hidden, true);
+    editBirth();
     target.querySelector('#clear-form').click();
     settle();
     assert.equal(target.querySelector('#results'), null);
-    assert.equal(target.querySelectorAll('nav a[aria-disabled="true"]').length, 4);
+    assert.equal(target.querySelector('#tab-channels').disabled, true);
     const dateInput = target.querySelector('input[name="date"]');
-    // Let earlier hash-navigation tasks finish before changing the query URL.
-    await new Promise((resolve) => setTimeout(resolve, 0));
     dateInput.value = '2000-01-01';
     dateInput.dispatchEvent(new Event('input', { bubbles: true }));
     target.querySelector('input[name="cosmogram"]').click();
     settle();
     const replaceState = history.replaceState;
+    const diagnosticsBeforeSharing = diagnostics.length;
     try {
       history.replaceState = () => { throw new Error('Synthetic history failure'); };
       target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
@@ -270,16 +420,18 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.ok(chartSession.response, 'URL failure must preserve a valid calculation');
       assert.equal(chartSession.loading, false);
       assert.equal(chartSession.statusKind, 'error');
-      assert.equal(target.querySelectorAll('.matrix tbody tr').length, 6);
+      assertChartValues(chartSession.response.calculation.result.base.calculation);
     } finally {
       history.replaceState = replaceState;
     }
+    assert.equal(diagnostics.length, diagnosticsBeforeSharing);
     target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
     await new Promise(setImmediate);
     settle();
     assert.ok(chartSession.response);
-    assert.equal(chartSession.statusKind, 'success');
+    assert.equal(chartSession.statusKind, '');
     assert.match(window.location.search, /d=2000-01-01/);
+    editBirth();
     const cityInput = target.querySelector('input[name="city"]');
     function searchCity(query) {
       cityInput.value = query;
@@ -291,6 +443,26 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       return request;
     }
     const calculationStatus = chartSession.status;
+    const editedSearch = searchCity('Edited test city');
+    cityInput.value = 'Changed query';
+    cityInput.dispatchEvent(new Event('input', { bubbles: true }));
+    settle();
+    assert.equal(editedSearch.signal.aborted, true);
+    editedSearch.resolve([{ label: 'Obsolete result', latitude: 0, longitude: 0, timeZone: 'UTC' }]);
+    await new Promise(setImmediate);
+    settle();
+    assert.equal(target.querySelector('#city-results').textContent.trim(), '');
+    assert.doesNotMatch(target.querySelector('#city-feedback')?.textContent ?? '', /Ищем город/);
+    const replacedSearch = searchCity('Repeated test city');
+    target.querySelector('#city-search').click();
+    settle();
+    assert.equal(replacedSearch.signal.aborted, true);
+    const repeatedSearch = cityRequests.at(-1);
+    assert.equal(repeatedSearch.signal.aborted, false);
+    replacedSearch.reject(new Error('Obsolete repeated query'));
+    repeatedSearch.resolve([]);
+    await new Promise(setImmediate);
+    settle();
     const firstSearch = searchCity('First test city');
     assert.equal(chartSession.status, calculationStatus);
     chartSession.begin();
@@ -300,20 +472,21 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     settle();
     assert.equal(chartSession.status, loadingStatus);
     assert.equal(chartSession.loading, true);
+    assert.match(target.querySelector('#city-feedback').textContent, /Города не найдены/);
     const failedSearch = searchCity('Failing test city');
     chartSession.fail('Synthetic calculation error');
     failedSearch.reject(new Error('Synthetic city error'));
     await new Promise(setImmediate);
     settle();
     assert.equal(chartSession.status, 'Synthetic calculation error');
-    assert.match(target.querySelector('#city-results').textContent, /Synthetic city error/);
+    assert.match(target.querySelector('#city-feedback').textContent, /Не удалось найти город/);
+    assert.equal(cityInput.getAttribute('aria-invalid'), 'true');
+    const supersededSearch = searchCity('Superseded test city');
     const successfulSearch = searchCity('Successful test city');
+    assert.equal(supersededSearch.signal.aborted, true);
     successfulSearch.resolve([{ label: 'Selected test city', latitude: 0, longitude: 0, timeZone: 'UTC' }]);
     await new Promise(setImmediate);
     settle();
-    target.querySelector('#city-search').click();
-    settle();
-    const supersededSearch = cityRequests.at(-1);
     target.querySelector('.city-option').click();
     supersededSearch.reject(new Error('Superseded city error'));
     await new Promise(setImmediate);
@@ -321,15 +494,22 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(chartSession.status, 'Synthetic calculation error');
     assert.match(target.querySelector('#location-output').textContent, /UTC/);
     assert.equal(target.querySelector('#city-results').textContent.trim(), '');
+    assert.equal(cityInput.getAttribute('aria-invalid'), 'false');
     const staleSearch = searchCity('Stale test city');
     target.querySelector('#clear-form').click();
     settle();
+    assert.equal(staleSearch.signal.aborted, true);
     staleSearch.reject(new Error('Obsolete city error'));
     await new Promise(setImmediate);
     settle();
     assert.equal(chartSession.status, '');
     assert.equal(target.querySelector('#city-results').textContent.trim(), '');
+    const unmountedSearch = searchCity('Unmounted test city');
     await destroyHarness(screen);
+    assert.equal(unmountedSearch.signal.aborted, true);
+    unmountedSearch.reject(new Error('Obsolete city error after destruction'));
+    await new Promise(setImmediate);
+    settle();
     for (const search of [
       '?d=1988-06-28&m=cosmogram&hs=whole-sign-sun',
       '?d=1988-06-28&t=11:00&c=Test&la=20&lo=30&z=UTC',
@@ -369,6 +549,8 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       settle();
       assert.equal(document.activeElement, coreControls[0]);
       const coreMarkup = target.querySelector('.personality-core').innerHTML;
+      assert.equal(target.querySelector('#result-settings').hidden, true);
+      openSettings();
       for (const mode of ['reception', 'boundary']) {
         target.querySelector(`#${mode}-toggle`).click();
         settle();
@@ -409,27 +591,35 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
           });
         }
         settle();
-        const expected = document.createElement('template');
-        expected.innerHTML = renderResults(prepared.calculation, true, receptionKey, { includeBoundaries: true, boundaryOptionKey: boundaryKey });
-        assert.equal(target.querySelector('.matrix').outerHTML, expected.content.querySelector('.matrix').outerHTML);
+        assertChartValues(prepared.calculation.result.combinedVariants[`${receptionKey}:${boundaryKey}`]);
       }
       assert.equal(target.querySelector('.personality-core').innerHTML, coreMarkup);
       for (const mode of ['boundary', 'reception', 'boundary', 'reception']) {
         target.querySelector(`#${mode}-toggle`).click();
         settle();
-        const expected = document.createElement('template');
-        expected.innerHTML = renderResults(prepared.calculation, session.receptionEnabled, session.receptionKey,
-          { includeBoundaries: session.boundaryEnabled, boundaryOptionKey: session.boundaryKey });
-        assert.equal(target.querySelector('.matrix').outerHTML, expected.content.querySelector('.matrix').outerHTML);
+        assertChartValues(cachedScores(prepared, session));
       }
+      const settings = target.querySelector('.channels-settings-toggle');
+      settings.click();
+      settle();
+      assert.equal(target.querySelector('#result-settings').hidden, true);
+      settings.click();
+      settle();
+      assertChartValues(cachedScores(prepared, session));
+      selectTab('natal');
+      assert.equal(target.querySelector('.personality-core').innerHTML, coreMarkup);
+      selectTab('channels');
+      assertChartValues(cachedScores(prepared, session));
       assert.equal(calculationCalls.length, callCount);
       assert.equal(session.response, prepared);
       assert.equal(window.location.href, sharedUrl);
       if (search.includes('t=11:00')) {
+        editBirth();
         const time = target.querySelector('input[name="time"]');
-        assert.equal(time.pattern, '(?:[01][0-9]|2[0-3]):[0-5][0-9]');
-        for (const [rawTime, expected] of [['1002', '10:02'], ['11:00', '11:00']]) {
-          time.value = rawTime;
+        assert.equal(time.type, 'time');
+        for (const expected of ['10:02', '11:00']) {
+          editBirth();
+          time.value = expected;
           time.dispatchEvent(new Event('input', { bubbles: true }));
           settle();
           assert.equal(time.value, expected);
@@ -442,6 +632,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
         }
       }
       calculationControl.fail = true;
+      editBirth();
       target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       await new Promise(setImmediate);
       settle();
@@ -450,6 +641,8 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.equal(session.statusKind, 'error');
       calculationControl.fail = false;
       session.complete(prepared);
+      settle();
+      editBirth();
       target.querySelector('#clear-form').click();
       settle();
       assert.equal(target.querySelector('.personality-core'), null);
@@ -460,23 +653,209 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       const cosmogram = target.querySelector('input[name="cosmogram"]');
       cosmogram.click();
       settle();
-      assert.equal(target.querySelector('select[name="houseSystem"]').value, 'whole-sign-sun');
+      assert.equal(target.querySelector('input[name="houseSystem"]').value, 'whole-sign-sun');
       assert.equal(target.querySelector('input[name="time"]').disabled, true);
       cosmogram.click();
       settle();
-      assert.equal(target.querySelector('select[name="houseSystem"]').value, 'placidus');
+      assert.equal(target.querySelector('input[name="houseSystem"]').value, 'placidus');
       assert.equal(target.querySelector('#house-system-note'), null);
       session.complete(prepared);
+      settle();
+      editBirth();
       const beforeInvalid = calculationCalls.length;
+      const beforeInvalidDiagnostics = diagnostics.length;
       target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
       await new Promise(setImmediate);
       settle();
-      assert.equal(session.response, null);
+      assert.equal(session.response, prepared);
       assert.equal(calculationCalls.length, beforeInvalid);
+      assert.equal(diagnostics.length, beforeInvalidDiagnostics);
+      assert.equal(target.querySelector('input[name="date"]').getAttribute('aria-invalid'), 'true');
+      assert.equal(document.activeElement, target.querySelector('input[name="date"]'));
       await destroyHarness(restored);
     }
+
+    const sharedCosmogram = '/?d=2026-12-12&m=cosmogram&hs=whole-sign-sun';
+    history.replaceState(null, '', sharedCosmogram);
+    const failureScreen = mountHarness(Harness, target, { showApp: true });
+    await new Promise(setImmediate);
+    settle();
+    const failureSession = failureScreen.snapshot().session;
+    const genericFailure = 'Не удалось выполнить расчёт. Повторите попытку позже.';
+    for (const error of [
+      ...['ephemeris-load-failed', 'ephemeris-calculation-failed', 'placidus-unavailable', 'body-unavailable']
+        .map(code => Object.assign(new Error('Provider internals', {
+          cause: Object.assign(new Error('Native detail'), { fn: 'native-operation' }),
+        }), { code })),
+      new Error('Unexpected internals'), null,
+    ]) {
+      const previous = failureSession.response;
+      assert.ok(previous);
+      editBirth();
+      calculationControl.fail = true;
+      calculationControl.error = error;
+      const before = diagnostics.length;
+      target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await new Promise(setImmediate);
+      settle();
+      assert.equal(failureSession.response, null);
+      assert.equal(failureSession.loading, false);
+      assert.equal(target.querySelectorAll('#status').length, 1);
+      assert.equal(target.querySelector('#status').textContent.trim(), genericFailure);
+      assert.equal(target.querySelector('#positions'), null);
+      assert.equal(target.querySelector('#results'), null);
+      assert.equal(target.querySelector('.personality-core'), null);
+      assert.equal(target.querySelector('#tab-channels').disabled, true);
+      assert.equal(target.querySelector('#tab-natal').getAttribute('aria-selected'), 'true');
+      assert.equal(target.querySelector('.entry-hero').hidden, false);
+      assert.equal(target.querySelector('input[name="date"]').value, '2026-12-12');
+      assert.equal(target.querySelector('input[name="cosmogram"]').checked, true);
+      assert.doesNotMatch(target.textContent, /Provider internals|Native detail|Unexpected internals|ephemeris-load-failed/);
+      assert.equal(diagnostics.length, before + 1);
+      assert.equal(diagnostics.at(-1).code, error?.code ?? null);
+      if (error?.cause) assert.equal(diagnostics.at(-1).error.cause.fn, 'native-operation');
+      calculationControl.fail = false;
+      calculationControl.error = undefined;
+      target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await new Promise(setImmediate);
+      settle();
+      assert.ok(failureSession.response);
+      assert.notEqual(failureSession.response, previous);
+      assert.equal(failureSession.status, '');
+      assert.equal(failureSession.statusKind, '');
+      assert.equal(target.querySelector('.entry-hero').hidden, true);
+      assert.equal(diagnostics.length, before + 1);
+    }
+    await destroyHarness(failureScreen);
+
+    calculationControl.fail = true;
+    calculationControl.error = Object.assign(new Error('Shared provider failure'), { code: 'ephemeris-load-failed' });
+    history.replaceState(null, '', sharedCosmogram);
+    const beforeSharedFailure = diagnostics.length;
+    const sharedFailure = mountHarness(Harness, target, { showApp: true });
+    await new Promise(setImmediate);
+    settle();
+    assert.equal(sharedFailure.snapshot().session.response, null);
+    assert.equal(target.querySelector('#status').textContent.trim(), genericFailure);
+    assert.equal(diagnostics.length, beforeSharedFailure + 1);
+    await destroyHarness(sharedFailure);
+
+    for (const [code, field] of [
+      ['invalid-offset', 'utcOffset'], ['invalid-local-time', 'time'],
+      ['ambiguous-local-time', 'time'], ['invalid-time-zone', 'city'], ['missing-time-zone', 'city'],
+    ]) {
+      calculationControl.error = new BirthTimeError(code, 'Internal input details');
+      history.replaceState(null, '', '/?d=2000-01-01&t=11:00&c=Test&la=20&lo=30&z=UTC');
+      const before = diagnostics.length;
+      const invalid = mountHarness(Harness, target, { showApp: true });
+      await new Promise(setImmediate);
+      settle();
+      const fieldInput = target.querySelector(`input[name="${field}"]`);
+      assert.equal(document.activeElement, fieldInput, code);
+      assert.equal(fieldInput.getAttribute('aria-invalid'), 'true', code);
+      assert.equal(invalid.snapshot().session.loading, false);
+      assert.equal(invalid.snapshot().session.status, '');
+      assert.equal(target.querySelector('#status').textContent.trim(), '');
+      assert.doesNotMatch(target.textContent, /Internal input details/);
+      assert.equal(diagnostics.length, before);
+      await destroyHarness(invalid);
+    }
+    calculationControl.fail = false;
+    calculationControl.error = undefined;
+
+    const validRaw = {
+      positions: Object.fromEntries(PLANETS.map((planet, index) => [planet, { longitude: 5 + index * 30 }])),
+      cusps: Array.from({ length: 12 }, (_, index) => index * 30),
+      angles: { asc: 0, dsc: 180, mc: 270, ic: 90 },
+    };
+    for (const [invalidRaw, code] of [
+      [{ ...validRaw, angles: undefined }, 'angles-unavailable'],
+      [{ ...validRaw, angles: { ...validRaw.angles, dsc: 181 } }, 'angles-unavailable'],
+      [{ ...validRaw, cusps: [0, 60, 30, ...validRaw.cusps.slice(3)] }, 'placidus-unavailable'],
+      [{ ...validRaw, substituted: true }, 'placidus-unavailable'],
+      [{ ...validRaw, positions: { ...validRaw.positions, Moon: { longitude: NaN } } }, 'body-unavailable'],
+    ]) {
+      calculationControl.rawResult = invalidRaw;
+      history.replaceState(null, '', '/?d=2000-01-01&t=11:00&c=Test&la=20&lo=30&z=UTC');
+      const before = diagnostics.length;
+      const invalid = mountHarness(Harness, target, { showApp: true });
+      await new Promise(setImmediate);
+      settle();
+      assert.equal(invalid.snapshot().session.response, null);
+      assert.equal(invalid.snapshot().session.loading, false);
+      assert.equal(target.querySelector('#status').textContent.trim(), genericFailure);
+      assert.equal(target.querySelector('#results'), null);
+      assert.equal(target.querySelector('#positions'), null);
+      assert.equal(target.querySelector('#tab-channels').disabled, true);
+      assert.equal(target.querySelector('.entry-hero').hidden, false);
+      assert.equal(diagnostics.length, before + 1);
+      assert.equal(diagnostics.at(-1).code, code);
+      await destroyHarness(invalid);
+    }
+    calculationControl.rawResult = undefined;
+
+    calculationControl.defer = true;
+    history.replaceState(null, '', sharedCosmogram);
+    const staleScreen = mountHarness(Harness, target, { showApp: true });
+    await new Promise(setImmediate);
+    settle();
+    const staleSession = staleScreen.snapshot().session;
+    const beforeStale = diagnostics.length;
+    const resetRequest = calculationControl.pending.at(-1);
+    target.querySelector('#clear-form').click();
+    settle();
+    assert.equal(resetRequest.signal.aborted, true);
+    resetRequest.reject(new Error('Obsolete after reset'));
+    await new Promise(setImmediate);
+    settle();
+    assert.equal(staleSession.response, null);
+    assert.equal(staleSession.status, '');
+    assert.equal(diagnostics.length, beforeStale);
+    function submitCosmogram(date) {
+      const dateInput = target.querySelector('input[name="date"]');
+      dateInput.value = date;
+      dateInput.dispatchEvent(new Event('input', { bubbles: true }));
+      const mode = target.querySelector('input[name="cosmogram"]');
+      if (!mode.checked) mode.click();
+      settle();
+      target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      settle();
+    }
+    submitCosmogram('2000-01-01');
+    const replacedRequest = calculationControl.pending.at(-1);
+    target.querySelector('#clear-form').click();
+    settle();
+    assert.equal(replacedRequest.signal.aborted, true);
+    calculationControl.defer = false;
+    submitCosmogram('2026-12-12');
+    await new Promise(setImmediate);
+    settle();
+    const replacement = staleSession.response;
+    assert.ok(replacement);
+    replacedRequest.reject(new Error('Obsolete after replacement'));
+    await new Promise(setImmediate);
+    settle();
+    assert.equal(staleSession.response, replacement);
+    assert.equal(staleSession.status, '');
+    assert.equal(diagnostics.length, beforeStale);
+    assert.ok(target.querySelector('#positions'));
+    editBirth();
+    calculationControl.defer = true;
+    submitCosmogram('2000-01-01');
+    const unmountedRequest = calculationControl.pending.at(-1);
+    await destroyHarness(staleScreen);
+    assert.equal(unmountedRequest.signal.aborted, true);
+    unmountedRequest.reject(new Error('Obsolete after destruction'));
+    await new Promise(setImmediate);
+    settle();
+    assert.equal(diagnostics.length, beforeStale);
+    calculationControl.defer = false;
+
+    assert.ok(spriteRequests.length > 0);
+    assert.ok(spriteRequests.every(url => url === '/astro-icons/astro-icons.svg'));
     assert.deepEqual(browserErrors, []);
   } finally {
+    console.error = originalConsoleError;
     dom?.window.close();
     await rm(output, { recursive: true, force: true });
   }

@@ -1,3 +1,5 @@
+import { asyncOperations, throwIfAborted } from '../async-operation.js';
+
 const GEOCODING_ENDPOINT = 'https://geocoding-api.open-meteo.com/v1/search';
 
 export function normalizeCityMatches(payload) {
@@ -9,16 +11,16 @@ export function normalizeCityMatches(payload) {
   }] : []));
 }
 
-export async function searchCity(query) {
-  const normalized = query.trim();
-  if (normalized.length < 2) {
-    return [];
-  }
-  const url = new URL(GEOCODING_ENDPOINT);
-  url.search = new URLSearchParams({ name: normalized, count: '5', language: 'ru', format: 'json' }).toString();
-  const response = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!response.ok) {
-    throw new Error('Не удалось найти город. Повторите попытку позже.');
-  }
-  return normalizeCityMatches(await response.json());
+export function createCitySearch({ operations = asyncOperations } = {}) {
+  return async function search(query, { signal } = {}) {
+    throwIfAborted(signal);
+    const normalized = query.trim();
+    if (normalized.length < 2) return [];
+    const url = new URL(GEOCODING_ENDPOINT);
+    url.search = new URLSearchParams({ name: normalized, count: '5', language: 'ru', format: 'json' }).toString();
+    const payload = await operations.readCityJson(url, { signal });
+    throwIfAborted(signal);
+    return normalizeCityMatches(payload);
+  };
 }
+export const searchCity = createCitySearch();
