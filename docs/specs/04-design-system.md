@@ -121,7 +121,7 @@ Calculated checks for the fixed palette (sRGB relative luminance): text/backgrou
 
 #### DT-04: Layout and geometry
 
-- Desktop horizontal content and navigation inset: 64 px. Desktop application section gap: 16 px.
+- All-page horizontal content and navigation inset: `clamp(16px, 2.5vw, 48px)`. Desktop application section gap: 16 px.
 - Default v4 density: 12 px; panel padding: density + 6 px (18 px); table vertical cell padding: density × 0.65; horizontal cell padding: 7 px.
 - Rectangular card/control radius: 0 px in delivered v4 defaults; outline panel variant; filled matrix highlight. Semantic round switches, dots and circular help/brand graphics retain their own geometry.
 - Panel outline: 1 px solid `border`; entry control sizing follows [compact entry](06-channel-charts-and-compact-entry.md).

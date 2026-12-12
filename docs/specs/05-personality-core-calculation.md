@@ -36,7 +36,7 @@ Identify the planets that most strongly reflect and influence personality under 
 1. System uses the original positions to evaluate the core rules in BR-01 to BR-08.
 2. System records each qualifying occurrence and aggregates counts by planet ID.
 3. System displays a `Ядро личности` section in the existing positions/receptions panel.
-4. User sees each qualifying planet once, with its occurrence count in the form `(xN)`.
+4. User sees each qualifying planet once, with its occurrence count in the form `×N`.
 5. Entries are ordered by descending original-core count.
 
 **Alternative Flows:**
@@ -53,7 +53,7 @@ Identify the planets that most strongly reflect and influence personality under 
 - **AS-02:** Given a chart with no Sun conjunction, when the original core is evaluated, the explicit Sun rule still contributes one occurrence.
 - **AS-03:** Given one planet qualifying for several permitted reasons, when displayed, one entry shows their aggregated count.
 - **AS-04:** Given a solar whole-sign chart, when evaluating first-house occupants, no occurrence duplicates the Sun-conjunction group merely because it is also house 1.
-- **AS-05:** Given counts 3, 1 and 2, when rendered, entries appear in the order 3, 2, 1 with `(x3)`, `(x2)` and `(x1)` respectively.
+- **AS-05:** Given counts 3, 1 and 2, when rendered, entries appear in the order 3, 2, 1 with `×3`, `×2` and `×1` respectively.
 
 ### UC-02: Inspect boundary and reception additions
 
@@ -63,18 +63,18 @@ Identify the planets that most strongly reflect and influence personality under 
 **Main Success Scenario:**
 1. System retains the original core and its counts.
 2. User enables the core section's boundary and/or reception checkbox; system evaluates the corresponding supplemental configurations under BR-11 to BR-14.
-3. System shows supplementary planets in braces `{...}` after the main calculation, distinguishing them from the original core.
+3. System shows supplementary glyph-and-counter entries on a separate line labeled `Дополнительно:` after the main calculation, distinguishing them from the original core.
 
 **Alternative Flows:**
 - **Alt-01:** No supplemental planet qualifies; the original core remains visible.
-- **Alt-02:** A supplemental planet already appears in the original core; its additional occurrences appear in braces without changing the original count.
+- **Alt-02:** A supplemental planet already appears in the original core; its additional occurrences appear on the labeled supplemental line without changing the original count.
 - **Alt-03:** Several reception pairs overlap; each exchange-based extension starts each pair from original positions, following [R3].
 
 **Exception Flows:**
 - **Ex-01:** Supplementary processing must not mutate original positions, house boundaries, original-core counts or channel results.
 
 **Acceptance Scenarios:**
-- **AS-06:** Given boundary/reception additions, when displayed, braces follow the main list and the original counts remain identifiable.
+- **AS-06:** Given boundary/reception additions, when displayed, the labeled supplemental line follows the main list and the original counts remain identifiable.
 - **AS-07:** Given independent reception pairs, when their processing order changes, supplemental output remains deterministic under BR-11 to BR-14.
 - **AS-08:** Given the original and supplemental views, when channel result switches change, the always-visible original core is not removed or recalculated from a virtual chart.
 
@@ -126,14 +126,14 @@ This mapping is confirmed for Personality Core with `Двойное управл
 ### Functional Requirements
 
 - **FR-01:** Add `Ядро личности` as a subsection directly after the planet placements table, before boundary and reception sections in the positions panel. Show the main result by default for every successful chart, independently of channel-scoring switches.
-- **FR-02:** Render one main-list entry per planet with positive count, using existing planet labels/icons and a literal suffix `(xN)`, for example `(x1)` or `(x3)`. Use 14px for count text in both original and supplemental lists; preserve symbol sizes. Omit zero-count planets.
+- **FR-02:** Render one main-list entry per planet with positive count, using existing planet labels/icons and a literal suffix `×N`, for example `×1` or `×3`. Use compact horizontal glyph-and-counter groups without parentheses, braces or comma separators. Use 14px for count text in both original and supplemental lists; preserve symbol sizes. Omit zero-count planets.
 - **FR-03:** Sort by descending original count; use the existing `DISPLAY_PLANETS` order to break ties.
-- **FR-04:** Place optional supplemental output in literal braces on the next line after the main list. Preserve its origin as boundary, reception or combined, without merging it into an unexplained main count. Each supplemental planet uses its own additional `(xN)` count, including planets already in the main list. Sort this list by descending additional count, with the same tie-breaker. Do not fold additional counts into main-list ordering.
+- **FR-04:** Place optional supplemental output on a separate line labeled `Дополнительно:` after the main list. Preserve its origin as boundary, reception or combined, without merging it into an unexplained main count. Each supplemental planet uses its own additional `×N` count, including planets already in the main list. Sort this list by descending additional count, with the same tie-breaker. Do not fold additional counts into main-list ordering.
 - **FR-05:** Keep occurrence provenance available for verification: recipient planet, selecting rule, anchor when applicable, and supplemental trigger/reception identity when applicable. Do not infer counts from formatted strings.
 - **FR-06:** Manual calculation, shared restoration, recalculation and clear must update the core consistently with the positions panel. Shared links continue to serialize chart input, not calculated core entries.
 - **FR-07:** Preserve the existing positions table, reception lists, channel matrices, score options and rankings. Core occurrence counts do not add channel awards.
 - **FR-08:** Directly under `Ядро личности`, place three independently operable checkboxes in one row: `Двойное управление`, `Учитывать пограничности`, `Учитывать рецепции`. All start unchecked. The first changes ruler selection for original and supplemental calculations; the other two select supplemental phases. These are core-specific settings, independent of channel result switches.
-- **FR-09:** With both supplement options off, show only the main list. With either on, show the matching additions in braces; omit an empty supplemental list. A changed setting updates core results for the current chart without recalculating astronomy.
+- **FR-09:** With both supplement options off, show only the main list. With either on, show the matching additions on the labeled supplemental line; omit an empty supplemental list. A changed setting updates core results for the current chart without recalculating astronomy.
 - **FR-10:** Support wrapping on narrow screens and accessible planet names. Keep documentation in English and the existing product interface in Russian.
 - **FR-11:** Supplemental explanations put the counted planet first, then show planet/sign symbols for the effective conjunction, `(дисп. ☉ <sign>)` for the Sun-sign ruler, the qualifying reception signs after `рецепция:`, and eligibility boundary transitions after `погр.:`. If a later post-exchange boundary also contributes, distinguish it with `после обмена:`. House reasons show the relevant house symbols. Distinct qualifying configurations remain distinguishable without changing counts.
 - **FR-12:** Group supplemental explanations by recipient planet in `DISPLAY_PLANETS` order, starting with Sun through Pluto, followed by Chiron and Proserpina. Separate groups with light spacing and dividers. The expanded explanation area is 280px tall on desktop, adapts to mobile viewport height and scrolls internally; it remains keyboard scrollable.
@@ -142,7 +142,7 @@ This mapping is confirmed for Personality Core with `Двойное управл
 
 - **CoreOccurrence:** A planet selected once by a specific core rule; retains its anchor and origin for counting and verification.
 - **CorePlanetSummary:** Planet ID and positive original count, derived from original occurrences; sorted for presentation.
-- **CoreSupplement:** Additional occurrences grouped by planet, with origin, trigger and reception identity where applicable; shown in braces after the original summary.
+- **CoreSupplement:** Additional occurrences grouped by planet, with origin, trigger and reception identity where applicable; shown on the labeled supplemental line after the original summary.
 
 ### Scope and affected boundaries
 
@@ -161,8 +161,8 @@ This mapping is confirmed for Personality Core with `Двойное управл
 - **TC-05:** In a solar whole-sign chart, house 1 contains Sun and Mercury: Sun's explicit occurrence and Mercury's Sun conjunction remain, with no repeated first-house occupant contribution.
 - **TC-06:** For Placidus, cusp 1 is exactly 0° Taurus: its ruler is selected from Taurus under the approved rulership policy. A planet assigned to house 1 is eligible regardless of whether its sign matches cusp 1.
 - **TC-07:** Given original summary counts Mercury 3, Sun 2 and Mars 2, render Mercury first, then Sun and Mars in display order, with the exact count suffixes. This fixture tests presentation, not a complete chart.
-- **TC-08:** Solar chart: Sun 130°, Mercury 131°, Moon 100°, Venus 45°, Chiron 190°, Mars 10°, Pluto 220°, Jupiter 250°, Neptune 340°, Saturn 280°, Uranus 310°, Proserpina 160°. Major-only output is Sun `(x2)`, Mercury `(x2)`: explicit Sun, Sun as Leo ruler, Mercury conjunct Sun, Mercury conjunct Leo's ruler. Dual mode adds Moon `(x1)` as the second Leo ruler; no other object shares Moon's sign. No first-house reasons are added.
-- **TC-09:** With major-only solar houses, evaluate the isolated Sun/Mars reception: Sun 10° Aries, Mars 10° Leo, Mercury 15° Leo; all other objects occupy other signs. The original core contains Sun, Mars and Mercury once each. Exchange Sun/Mars: new Sun-ruler, Mercury-conjunct-Sun and Mercury-conjunct-ruler-Sun reasons add Sun `(x1)` and Mercury `(x2)` in braces. Unchanged original reasons are not copied, and original counts remain.
+- **TC-08:** Solar chart: Sun 130°, Mercury 131°, Moon 100°, Venus 45°, Chiron 190°, Mars 10°, Pluto 220°, Jupiter 250°, Neptune 340°, Saturn 280°, Uranus 310°, Proserpina 160°. Major-only output is Sun `×2`, Mercury `×2`: explicit Sun, Sun as Leo ruler, Mercury conjunct Sun, Mercury conjunct Leo's ruler. Dual mode adds Moon `×1` as the second Leo ruler; no other object shares Moon's sign. No first-house reasons are added.
+- **TC-09:** With major-only solar houses, evaluate the isolated Sun/Mars reception: Sun 10° Aries, Mars 10° Leo, Mercury 15° Leo; all other objects occupy other signs. The original core contains Sun, Mars and Mercury once each. Exchange Sun/Mars: new Sun-ruler, Mercury-conjunct-Sun and Mercury-conjunct-ruler-Sun reasons add Sun `×1` and Mercury `×2` on the supplemental line. Unchanged original reasons are not copied, and original counts remain.
 - **TC-10:** Verify both timed house systems and a cosmogram, manual/shared equivalence, repeated calculation, clear and stable original results while result-setting switches change.
 - **TC-11:** Sun 29° Aries and Mercury 5° Taurus: a Sun-to-Taurus boundary configuration adds Mercury's Sun-conjunction reason and changes ruler selection to Venus in major-only mode. Other independently qualifying reasons are evaluated separately; the physical house frame remains fixed.
 - **TC-12:** Verify boundary-only, reception-only and combined fixtures, overlapping pairs, duplicate suppression per configuration and an already-original planet gaining a different supplemental reason. All three settings initially remain off.

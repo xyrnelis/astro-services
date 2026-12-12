@@ -82,18 +82,6 @@
           <span class="empty">{emptyLabel}</span>
         {/each}
       </div>
-      {#if active && onSelect}
-        <div class="chips" role="group" aria-label={`${legendLabel}: ${row.label}`}>
-          {#each row.cells.filter(cell => cell.value / max < .18) as cell (cell.id)}
-            <button type="button" class="secondary-button chart-control chip" style:--segment-color={cell.color}
-              aria-pressed={selection?.segmentId === cell.id} aria-controls={controlsId}
-              aria-label={`${row.label} → ${cell.label}: ${format.format(cell.value)}`}
-              onclick={(event) => fire(row.id, cell.id, event)}>
-              {@render glyph(cell.id)}{#if !icon}{cell.label}{/if} <strong class="chart-value">{format.format(cell.value)}</strong>
-            </button>
-          {/each}
-        </div>
-      {/if}
     </div>
   {/each}
   {#if visibleSeries.size}
@@ -133,11 +121,6 @@
   .segment:focus-visible { z-index: 1; }
   .segment-value { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 3px; overflow: hidden; max-width: 100%; font-size: 16px; }
   .empty { align-self: center; padding-inline: 8px; color: var(--text-muted); font-size: .875rem; }
-  .chips { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px; }
-  .chips:empty { display: none; }
-  .chip { display: inline-flex; align-items: center; gap: 4px; min-width: 44px; padding-inline: 6px; }
-  .chip .glyph { color: var(--segment-color); }
-  .chip[aria-pressed='true'] { border-color: var(--segment-color); }
   .legend { display: flex; flex-wrap: wrap; gap: 4px 11px; margin: 8px 0 0; padding: 6px 0 0; border-top: 1px solid var(--border); list-style: none; color: var(--text-muted); font-size: .875rem; }
   .legend li { display: flex; align-items: center; gap: 3px; }
   .legend .glyph { color: var(--segment-color); }
@@ -145,7 +128,6 @@
   @container segment (max-width: 20px) { .segment-value { visibility: hidden; } }
   @container stack (max-width: 390px) {
     .row { grid-template-columns: minmax(0, 1fr); }
-    .chips { grid-column: 1; }
     .scale { grid-template-columns: auto minmax(0, 1fr); }
     .scale::before { display: none; }
   }

@@ -139,7 +139,7 @@
           const sharedUrl = writeSharedBirth(window.location.href, request);
           history.replaceState(null, '', `${sharedUrl.pathname}${sharedUrl.search}${sharedUrl.hash}`);
         } catch {
-          session.setStatus('Расчёт готов. Не удалось обновить ссылку для сохранения данных.', 'error');
+          session.setStatus('Не удалось обновить ссылку для сохранения данных.', 'error');
         }
       }
     } catch (error) {

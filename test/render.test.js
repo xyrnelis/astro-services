@@ -20,6 +20,35 @@ const iconManifest = JSON.parse(
 );
 const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
+it('groups natal boundary details and preserves both sides of reception pairs', () => {
+  const positions = Object.fromEntries(Object.entries(fixtures.cases[0].positions).map(([id, value]) => [id, {
+    ...value, formattedLongitude: '01°00′00″',
+  }]));
+  const parts = renderPositionParts({ positions }, null, [{ planets: ['Mercury', 'Sun'] }], {
+    memberships: [
+      { planetId: 'Mercury', kind: 'sign', addedSign: 'Aries' },
+      { planetId: 'Mercury', kind: 'house', addedHouse: 2, cuspHouse: 2 },
+      { planetId: 'Sun', kind: 'sign', addedSign: 'Taurus' },
+    ],
+    boundaryReceptions: [{ planets: ['Mercury', 'Sun'], signs: ['Aries', 'Taurus'], triggerIds: ['Mercury:sign:Aries'] }],
+  });
+  assert.equal((parts.boundaries.match(/class="boundary-object"/g) ?? []).length, 2);
+  assert.equal((parts.boundaries.match(/#planet-mercury/g) ?? []).length, 1);
+  assert.match(parts.boundaries, /class="boundary-name">Меркурий/);
+  assert.doesNotMatch(parts.boundaries, /граница дома/i);
+  assert.match(parts.boundaries, /Знак .* \/ .*#sign-aries/);
+  assert.match(parts.boundaries, /Дом .* \/ .*#house-roman-02/);
+  assert.match(parts.boundaries, /#house-roman-02/);
+  assert.match(parts.receptions, /class="reception-pair"/);
+  assert.match(parts.receptions, /Меркурий в/);
+  assert.match(parts.receptions, /Солнце в/);
+  assert.match(parts.boundaryReceptions, /class="pair-metadata"/);
+  assert.match(parts.boundaryReceptions, /С учётом пограничности/);
+  assert.match(parts.boundaryReceptions, /#sign-aries/);
+  const empty = renderPositionParts({ positions }, null, [], { memberships: [], boundaryReceptions: [] });
+  assert.equal(empty.boundaryReceptions, '');
+});
+
 function spriteViewBox(id) {
   const match = iconSprite.match(new RegExp(`<symbol id="${id}" viewBox="([^"]+)"`));
   assert.ok(match, `missing sprite symbol: ${id}`);

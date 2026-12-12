@@ -168,17 +168,21 @@ function formatBirthDetails(birth) {
   return `<p class="birth-summary">${day}.${month}.${year} ${escapeHtml(time)} (${escapeHtml(birth.timeZone)})${city}, ${system}</p>`;
 }
 
-function renderReceptions(receptions, positions) {
+function renderReceptions(receptions, positions, structured = false) {
   const items = receptions.map(({ planets: [first, second] }) => {
+    if (structured) {
+      const placed = (planet) => `${PLANET_NAMES[planet]} в ${SIGN_NAMES_IN[positions[planet].sign]}, ${positions[planet].house} дом`;
+      return `<li class="reception-pair"><span>${escapeHtml(placed(first))}</span><span class="pair-arrow">↔</span><span>${escapeHtml(placed(second))}</span></li>`;
+    }
     return `<li>${escapeHtml(receptionListTitle({ planets: [first, second] }, positions))}</li>`;
   }).join('');
   const content = items || '<p class="empty-receptions">Взаимные рецепции не обнаружены</p>';
   return `<section class="receptions"><h3>Взаимные рецепции</h3>${items ? `<ul>${items}</ul>` : content}</section>`;
 }
 
-function renderBoundaryMemberships(memberships) {
+function renderBoundaryMemberships(memberships, grouped = false, positions = {}) {
   if (!memberships.length) return '<section class="receptions"><h3>Пограничности</h3><p class="empty-receptions">Пограничные положения не обнаружены</p></section>';
-  const items = memberships.map((membership) => {
+  const renderItem = (membership) => {
     const planet = PLANET_LABELS[membership.planetId] ?? escapeHtml(membership.planetId);
     if (membership.kind === 'sign') {
       const sign = SIGN_LABELS[membership.addedSign] ?? escapeHtml(membership.addedSign);
@@ -187,11 +191,28 @@ function renderBoundaryMemberships(memberships) {
     const house = HOUSE_LABELS[membership.addedHouse] ?? escapeHtml(membership.addedHouse);
     const cusp = HOUSE_LABELS[membership.cuspHouse] ?? escapeHtml(membership.cuspHouse);
     return `<li>${planet} — дом ${house} (Граница дома ${cusp})</li>`;
-  }).join('');
+  };
+  const groups = new Map();
+  for (const membership of memberships) {
+    if (!groups.has(membership.planetId)) groups.set(membership.planetId, []);
+    groups.get(membership.planetId).push(membership);
+  }
+  const items = grouped ? [...groups.entries()].map(([planetId, group]) => {
+    const details = group.map(membership => {
+      if (membership.kind === 'sign') {
+        const original = membership.natalSign ?? positions[planetId]?.sign;
+        return `<span class="symbol-text">Знак ${SIGN_LABELS[original] ?? escapeHtml(original)} / ${SIGN_LABELS[membership.addedSign] ?? escapeHtml(membership.addedSign)}</span>`;
+      }
+      const original = membership.natalHouse ?? positions[planetId]?.house;
+      return `<span class="symbol-text">Дом ${HOUSE_LABELS[original] ?? escapeHtml(original)} / ${HOUSE_LABELS[membership.addedHouse] ?? escapeHtml(membership.addedHouse)}</span>`;
+    }).join('<span class="boundary-separator" aria-hidden="true">·</span>');
+    return `<li class="boundary-object"><span class="boundary-symbol">${PLANET_LABELS[planetId] ?? escapeHtml(planetId)}</span><div class="boundary-content"><div class="boundary-name">${escapeHtml(PLANET_NAMES[planetId] ?? planetId)}</div><div class="boundary-metadata">${details}</div></div></li>`;
+  }).join('') : memberships.map(renderItem).join('');
   return `<section class="receptions"><h3>Пограничности</h3><ul>${items}</ul></section>`;
 }
 
-function renderBoundaryReceptions(receptions) {
+function renderBoundaryReceptions(receptions, structured = false) {
+  if (structured && !receptions.length) return '';
   if (!receptions.length) return '<section class="receptions"><h3>Взаимные рецепции с пограничностью</h3><p class="empty-receptions">Взаимные рецепции с пограничностью не обнаружены</p></section>';
   const items = receptions.map(({ planets, signs, triggerIds }) => {
     const title = planets.map((planet, index) => `${PLANET_NAMES[planet]} в ${SIGN_NAMES_IN[signs[index]]}`).join(' ↔ ');
@@ -199,9 +220,13 @@ function renderBoundaryReceptions(receptions) {
       const [planet, , sign] = id.split(':');
       return `${PLANET_LABELS[planet] ?? escapeHtml(planet)} ${SIGN_LABELS[sign] ?? escapeHtml(sign)}`;
     }).join(', ');
+    if (structured) {
+      const [first, second] = planets.map((planet, index) => `${PLANET_NAMES[planet]} в ${SIGN_NAMES_IN[signs[index]]}`);
+      return `<li class="reception-pair"><span>${escapeHtml(first)}</span><span class="pair-arrow">↔</span><span>${escapeHtml(second)}</span><span class="pair-metadata">(пограничность: ${triggers})</span></li>`;
+    }
     return `<li>${escapeHtml(title)} (пограничность: ${triggers})</li>`;
   }).join('');
-  return `<section class="receptions"><h3>Взаимные рецепции с пограничностью</h3><ul>${items}</ul></section>`;
+  return `<section class="receptions"><h3>${structured ? 'С учётом пограничности' : 'Взаимные рецепции с пограничностью'}</h3><ul>${items}</ul></section>`;
 }
 
 function renderCoreReason(event) {
@@ -237,9 +262,9 @@ function renderCoreReason(event) {
 }
 
 export function renderPersonalityCoreSummary(variant) {
-  const list = (summary) => summary.map(({ planetId, count }) => `${PLANET_LABELS[planetId]} <span class="core-count">(x${count})</span>`).join(', ');
+  const list = (summary) => summary.map(({ planetId, count }) => `<span class="core-entry">${PLANET_LABELS[planetId]}<span class="core-count">×${count}</span></span>`).join('');
   const additional = variant.supplementalSummary.length
-    ? `<br /><span class="core-supplement">{${list(variant.supplementalSummary)}}</span>` : '';
+    ? `<br /><span class="core-supplement"><span class="core-supplement-label">Дополнительно: </span>${list(variant.supplementalSummary)}</span>` : '';
   const phaseLabels = { boundary: 'Пограничность', reception: 'Рецепция', combined: 'Пограничность и рецепция' };
   const reasons = DISPLAY_PLANETS.map((planet) => {
     const events = variant.supplemental.filter((event) => event.planetId === planet);
@@ -260,7 +285,7 @@ export function renderPositionParts(chart, birth, receptions = [], boundaryData)
   }).join('');
   const header = `<h2>Положения объектов</h2>${formatBirthDetails(birth)}<div class="table-scroll" tabindex="0" role="region" aria-label="Положения объектов"><table class="positions"><thead><tr><th>Планета</th><th>Дом</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const rest = `${boundaryData ? renderBoundaryMemberships(memberships) : ''}${renderReceptions(receptions, chart.positions)}${boundaryData ? renderBoundaryReceptions(boundaryReceptions) : ''}`;
-  return { header, rest };
+  return { header, rest, boundaries: boundaryData ? renderBoundaryMemberships(memberships, true, chart.positions) : '', receptions: renderReceptions(receptions, chart.positions, true), boundaryReceptions: boundaryData ? renderBoundaryReceptions(boundaryReceptions, true) : '' };
 }
 
 export function selectResultView({ positions, pairs, boundaryReceptions = [], result }, includeReceptions = false, optionKey = '0111', { includeBoundaries = false, boundaryOptionKey = '0111' } = {}) {

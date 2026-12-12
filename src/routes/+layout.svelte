@@ -6,6 +6,7 @@
   import '#lib/presentation/patterns/control-sizes.css';
   import '#lib/presentation/patterns/compact-patterns.css';
   import '#lib/presentation/patterns/chart-patterns.css';
+  import '#lib/presentation/patterns/natal-detail-patterns.css';
   import SiteStarfield from '#lib/components/SiteStarfield.svelte';
   import { CHART_SESSION_KEY, ChartSession } from '#lib/application/chart-session.svelte.ts';
 

@@ -58,5 +58,7 @@ it('groups interleaved explanations by planet in display order and isolates coun
   assert.equal(region.getAttribute('role'), 'region');
   const counts = [...document.querySelectorAll('.core-count')];
   assert.equal(counts.length, variant.summary.length + variant.supplementalSummary.length);
-  assert.ok(counts.every((span) => /^\(x\d+\)$/.test(span.textContent) && !span.querySelector('svg')));
+  assert.ok(counts.every((span) => /^×\d+$/.test(span.textContent) && !span.querySelector('svg')));
+  assert.match(document.querySelector('.core-supplement').textContent, /Дополнительно:/);
+  assert.doesNotMatch(document.querySelector('.core-supplement').textContent, /[{}]/);
 });

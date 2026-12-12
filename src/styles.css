@@ -14,7 +14,12 @@
   --text: #F5F1FC;
   --text-muted: #BDB5D0;
   --border: #827895;
+  --page-gutter: clamp(16px, 2.5vw, 48px);
   --page-section-gap: clamp(20px, 2.5vw, 32px);
+  --details-grid-color: rgb(150 109 193 / .05);
+  --details-wash-color: rgb(57 37 77 / .2);
+  --details-divider-color: rgb(120 91 159 / .56);
+  --details-divider-color-narrow: rgb(120 91 159 / .48);
   --border-subtle: color-mix(in srgb, var(--border) 32%, transparent);
   --border-prominent: color-mix(in srgb, var(--border) 76%, var(--surface));
   --status-error: #FF8390;
@@ -119,7 +124,7 @@ h3 { font-size: 18px; line-height: 1.4; }
 .brand-wordmark { font-family: var(--font-display);  font-synthesis: none; font-size: 30px; line-height: 1.15; letter-spacing: var(--mira-tracking); }
 .brand-wordmark > span { display: block; font-size: 16px; line-height: 1.4; margin-top: 3px; letter-spacing: var(--mira-tracking-small); }
 .workspace { position: relative; isolation: isolate; }
-.page-shell { position: relative; width: 100%; padding: var(--page-section-gap) 64px 12px; }
+.page-shell { position: relative; width: 100%; padding: var(--page-section-gap) var(--page-gutter) 12px; }
 .page-header { position: relative; padding: 16px 0 32px; isolation: isolate; }
 .channels-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .channels-settings-toggle { padding: 12px 18px; border: 1px solid var(--border); border-radius: var(--radius-base); background: var(--surface); color: var(--accent-secondary);  }
@@ -256,7 +261,6 @@ button, a, input, select, summary { transition: color 150ms, background-color 15
   .brand-wheel { width: 52px; height: 52px; }
   .brand-wordmark { font-size: 26px; }
   .brand-wordmark > span { font-size: 14px; }
-  .page-shell { padding: var(--page-section-gap) 12px 12px; }
   .page-header { padding-bottom: 24px; }
   h1 { font-size: 34px; }
   .result-section, .result-settings { border-top-color: var(--accent-tertiary); }
@@ -271,3 +275,20 @@ button, a, input, select, summary { transition: color 150ms, background-color 15
 }
 
 #status.idle { position: absolute; width: 1px; min-height: 0; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* Inline labels and their existing SVG glyphs share a common center line. */
+.symbol-text { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+.symbol-text > .astro-symbol { display: block; flex: none; }
+
+/* Natal result heading hierarchy. */
+.natal-heading-2 { font-family: var(--font-display); font-size: var(--natal-heading-2-size); font-synthesis: none; }
+.natal-details h3 { font-family: var(--font-display); font-size: var(--natal-heading-3-size); font-synthesis: none; }
+.natal-details .personality-core, .natal-details .receptions { margin-top: 0; padding-top: 0; border-top: 0; }
+.natal-details .receptions + .receptions { margin-top: 18px; }
+
+:root[data-theme='light'] {
+  --details-grid-color: color-mix(in srgb, var(--accent-primary) 16%, transparent);
+  --details-wash-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  --details-divider-color: color-mix(in srgb, var(--accent-primary) 56%, transparent);
+  --details-divider-color-narrow: color-mix(in srgb, var(--accent-primary) 48%, transparent);
+}

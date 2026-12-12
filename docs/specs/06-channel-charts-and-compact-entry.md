@@ -30,6 +30,43 @@ display data and do not implement calculation rules.
   scrolling and layout. An empty calculation status occupies no visible space
   and remains available as a live region.
 
+## Natal results layout
+
+- After a successful calculation, replace the entry card with a clickable
+  summary of the entered date, time and city and show the natal results.
+  Selecting the summary reopens the existing form with its values and accepted
+  city selection preserved. A new successful calculation collapses it again.
+- Show a Miratrix level-one natal heading, and place the existing object
+  positions and calculated house cusps at the right edge in separate columns.
+  Leave the chart area empty until a chart is separately approved.
+- Below, use a reusable content-column layout for Personality Core, boundary
+  memberships, and both ordinary and boundary receptions. The layout accepts
+  any number of columns, distributes width from content with optional growth
+  weights and preferred widths, wraps when needed, and places vertical dividers
+  between adjacent columns in the same row. Keep existing calculated entries,
+  empty states, controls and explanations. Use Miratrix level-three headings;
+  object positions and cusp headings use level two. Reflow on narrow screens.
+- The detail panel fills the existing full-width results shell with no nested
+  width cap or centered container, using 28 px vertical and 24 px outer
+  horizontal padding. Desktop column weights are
+  1.02 / .96 / 1.12 with 24 px clearance on each side of the dividers.
+- Below 960 px available component width, stack in reading order with 24 px
+  vertical and 20 px horizontal padding and 20 px clearance on either side
+  of horizontal dividers. All pages share horizontal gutters of `clamp(16px, 2.5vw, 48px)`.
+- Titles use 20/26 px, body text 16/23 px and secondary text 14/20 px. Core
+  controls stack with 16 px checkboxes, 8 px label gaps, 28 px row rhythm and
+  20 px before glyphs; narrow layouts enlarge label hit areas. Titles have
+  16 px clearance to their first item. Group boundary details under one planet glyph and name, with secondary metadata showing original / added signs and houses without parenthetical triggering-cusp notes. Use
+  icons sized to the adjacent text (16 px planets, 14 px metadata symbols).
+  Use 12–14 px between groups; receptions have 12 px between pairs and 18 px
+  before the boundary-reception subsection.
+- A single decoration-only wash and 18 px grid fades independently along both
+  axes. The violet theme uses the supplied prototype colors; the red theme
+  derives colors from semantic accents. Mask only the pseudo-element and
+  use a radial wash fallback when intersecting masks are unsupported.
+- Retain the approximate-time warning for cosmograms. Do not display example
+  data or derive new calculation outcomes for the presentation.
+
 ## Channel results
 
 - Keep existing result settings above two reusable visual components: a
@@ -38,7 +75,7 @@ display data and do not implement calculation rules.
   for the selected settings, without changing calculation logic or data.
 - The Channels page includes a calculation settings toggle. Settings are collapsed initially and retain their selections when
   opened or closed.
-- Chart panels use the shared stellar frame, Miratrix headings and 14 px medium captions. The constellation uses the secondary accent. The stacked legend colors its glyphs.
+- Chart panels and the selection-driven calculation detail panel use the shared stellar frame, Miratrix headings and 14 px medium captions. The constellation uses the secondary accent. The stacked legend colors its glyphs.
 - Use a common scale for all stacked rows. Preserve channel order, names,
   values and glyphs; do not rely on color alone to identify a channel.
 - Selecting a constellation marker or stacked row opens a detail panel for

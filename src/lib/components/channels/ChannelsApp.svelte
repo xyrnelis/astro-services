@@ -11,6 +11,10 @@
   type View = 'natal' | 'channels';
   let selected = $state<View>('natal');
   let settingsOpen = $state(false);
+  let editingBirth = $state(false);
+  const birth = $derived(session.response?.birthDetails);
+  const birthSummary = $derived(birth ? [birth.date.split('-').reverse().join('.'), birth.time || 'Время неизвестно', birth.cityLabel].filter(Boolean).join(' · ') : '');
+  $effect(() => { if (session.response) editingBirth = false; });
   const hasResults = $derived(Boolean(session.response));
   const active = $derived(hasResults ? selected : 'natal');
   $effect(() => { if (!hasResults && selected !== 'natal') selected = 'natal'; });
@@ -26,7 +30,7 @@
 <div class="workspace">
 <main class="page-shell">
   <div id="panel-natal" role="tabpanel" aria-labelledby="tab-natal" hidden={active !== 'natal'} tabindex="0">
-    <div class="entry-hero card--stellar">
+    <div class="entry-hero card--stellar" hidden={hasResults && !editingBirth}>
       <header class="entry-intro">
         <h3 class="type-heading-3">Натальная карта</h3>
       </header>
@@ -36,7 +40,11 @@
       {#if session.loading}<span class="loader" aria-hidden="true"></span>{/if}
       {#if session.status}<span>{session.status}</span>{/if}
     </div>
-    <PositionsView />
+    {#if hasResults && !editingBirth}
+      <button class="birth-summary-button" type="button" onclick={() => editingBirth = true}>{birthSummary}</button>
+      <h1 class="natal-title">Натальная карта</h1>
+      <PositionsView />
+    {/if}
   </div>
   <div id="panel-channels" role="tabpanel" aria-labelledby="tab-channels" hidden={active !== 'channels'} tabindex="0">
     <header class="page-header channels-header">
@@ -67,4 +75,7 @@
     background: radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--background) 32%, transparent));
   }
   .entry-intro { text-align: center; }
+  .entry-hero[hidden] { display: none; }
+  .birth-summary-button { border: 0; padding: 0; background: transparent; color: var(--text-muted); font: inherit; text-align: left; }
+  .natal-title { font-family: var(--font-display); font-size: var(--natal-heading-1-size); margin: 8px 0 20px; }
 </style>

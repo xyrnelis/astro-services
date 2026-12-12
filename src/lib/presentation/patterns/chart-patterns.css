@@ -5,3 +5,5 @@
 
 .caption-medium { font: var(--caption-medium-font-size)/1.45 var(--font-technical); color: var(--text-muted); }
 .chart-heading { margin: 0 0 4px; font-family: var(--font-display); font-synthesis: none; }
+.chart-caption { margin: 0 0 10px; }
+.channel-detail :is(.step, .reception-group) li strong { color: var(--accent-secondary); }

@@ -46,6 +46,7 @@ These are implementation locations, not additional requirements. Confirm the act
 - `src/lib/components/channels/PositionsView.svelte`: positions-panel composition and existing list placement.
 - `src/lib/components/channels/PersonalityCore.svelte`: existing summary, three controls and explanations, using shared component treatments.
 - `src/lib/components/channels/ResultSettings.svelte`: adapts reception/boundary state and dependency rules for the shared `OptionGroup.svelte`; the presentation component receives labels, checked/disabled states and callbacks.
+- `src/lib/components/ContentColumns.svelte`: reusable snippet-based flexible columns, optional width/growth settings and row-aware dividers. `PositionsView` supplies the three natal detail columns.
 - `src/lib/components/FieldFeedback.svelte`: shared reserved feedback slot used by date, time, city and UTC fields.
 - `src/lib/presentation/patterns/chart-patterns.css`: common chart-control text size, selected border and numeric typography; plot geometry and icon dimensions remain inside each chart.
 - `src/lib/presentation/patterns/surface-patterns.css`: shared field and panel fills, borders, radius variants and disabled appearance; native fields, custom selects, cards and option groups use these rules.

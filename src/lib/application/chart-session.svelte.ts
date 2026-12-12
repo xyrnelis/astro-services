@@ -38,7 +38,7 @@ export class ChartSession {
     this.response = response;
     this.coreOptions = { dual: false, boundaries: false, receptions: false };
     this.loading = false;
-    this.setStatus('Расчёт готов.', 'success');
+    this.setStatus('');
   }
 
   fail(message: string) {

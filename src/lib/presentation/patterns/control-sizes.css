@@ -27,6 +27,10 @@
   /* Entry-screen overrides and dimensions. */
   --entry-card-width: 510px;
   --heading-3-size: 28px;
+  --natal-heading-1-size: 40px;
+  --natal-heading-2-size: 22px;
+  --natal-heading-3-size: 20px;
+  --natal-table-row-height: 32px;
   --caption-font-size: 12px;
   --caption-medium-font-size: 14px;
   --entry-label-gap: 4px;

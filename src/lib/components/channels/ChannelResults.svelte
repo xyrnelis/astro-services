@@ -66,7 +66,7 @@
 
   function closeSteps() {
     picked = null;
-    if (trigger?.isConnected && !trigger.closest('.chips')) trigger.focus();
+    if (trigger?.isConnected) trigger.focus();
     else chartHeading?.focus();
     trigger = null;
   }
@@ -106,11 +106,11 @@
       </section>
     </div>
 
-    <section id={panelId} class="result-section channel-detail" hidden={!detail} aria-labelledby={headingId}>
+    <section id={panelId} class="result-section card--stellar channel-detail" hidden={!detail} aria-labelledby={headingId}>
       {#if detail}
         <header class="detail-heading">
           <div>
-            <h2 id={headingId} tabindex="-1" bind:this={detailHeading}>{detail.title}</h2>
+            <h2 id={headingId} class="chart-heading" tabindex="-1" bind:this={detailHeading}>{detail.title}</h2>
             <p class="chart-caption caption-medium">Баллы: {detail.total}</p>
           </div>
           <button type="button" class="secondary-button" onclick={closeSteps}>Закрыть</button>
@@ -127,7 +127,6 @@
 
 <style>
   .channel-graphs { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.26fr); gap: 12px; align-items: start; }
-  .chart-caption { margin: 0 0 10px; }
   .detail-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .channel-detail { width: calc((100% - 12px) * .572727); align-self: flex-end; }
   .channel-detail:not([hidden]) { animation: channel-panel-in 225ms cubic-bezier(.22, .75, .22, 1); }

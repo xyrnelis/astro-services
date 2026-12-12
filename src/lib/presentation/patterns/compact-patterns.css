@@ -50,7 +50,7 @@
 .bp-compact-cut:disabled { opacity: .55; }
 
 /* Navigation styles restored from the last successful build. */
-.bp-nav-site-header{z-index:20;isolation:isolate;align-items:center;flex-direction:column;gap:var(--page-section-gap);padding:8px clamp(12px,3.33vw,64px) 0;display:flex;position:relative}
+.bp-nav-site-header{z-index:20;isolation:isolate;align-items:center;flex-direction:column;gap:var(--page-section-gap);padding:8px var(--page-gutter) 0;display:flex;position:relative}
 .bp-nav-site-brand{--logo-height:clamp(56px,9.375vw,90px);color:var(--text);text-align:start;background:0 0;border:0;border-radius:5px;align-items:center;gap:calc(var(--logo-height) * .14);padding:0;display:flex}
 .bp-nav-site-brand .brand-wheel{aspect-ratio:1;width:auto;height:var(--logo-height)}
 .bp-nav-site-brand .brand-wordmark{font-size:calc(var(--logo-height) * .6444);line-height:1}
