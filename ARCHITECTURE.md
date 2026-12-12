@@ -1,9 +1,8 @@
 # Current Architecture: Astro Services
 
-Status: migrated source tree and redesigned presentation, 2026-12-11. The
-`npm test` passes; both production build modes pass, including
-static subpath output checks. Svelte checking reports zero errors and warnings.
-Detailed visual checks remain manual.
+Status: current source structure, including reusable presentation components.
+Scoped verification is recorded in the owning implementation plan; detailed
+visual checks remain manual.
 
 ## Product runtime
 
@@ -16,14 +15,22 @@ Detailed visual checks remain manual.
 - `BirthForm` owns city-search feedback and request invalidation separately
   from the calculation status held by `ChartSession`.
 - `src/lib/presentation/render.js` owns view-only matrix, award and position
-  markup helpers. `ChannelResults` preserves the matrix scroll region and
-  keyed `ChannelDetail` controls; channel award bodies render only while open.
+  markup helpers. `ChannelResults` adapts cached results to two data-driven
+  chart components and a selection-driven award detail panel. The previous
+  matrix/summary markup and renderer remain retained for a later decision.
   Score selection reads cached variants; it does not recalculate.
 - `src/lib/presentation/icons.js` owns SVG strings and references to static
   assets, separated from domain and astronomy data.
 - `src/lib/presentation/share-url.js` preserves the existing URL parameters.
 - `src/styles.css` and `static/` own theme tokens, local fonts, CSS, symbols and third-party notices.
-- Shared presentation components own sticky navigation, brand geometry and background graphics. `presentation/parallax.js` owns the local pointer effect and cleanup; no animation package is required.
+- Shared presentation components own non-sticky workspace navigation, brand
+  geometry, `SelectField`, `FieldFeedback` and `OptionGroup`. They consume
+  presentation props; feature components retain session access and rules.
+- `presentation/patterns/` owns shared control sizes, field/panel surfaces,
+  compact controls and chart typography/selection treatments. Chart geometry
+  and icon dimensions remain local to the reusable chart components.
+- `SiteStarfield` mounts `zodiac-sky.js`, which owns the active background,
+  pointer motion, preferences and cleanup.
 - `presentation/asset-path.js` and `vite.config.ts` share the configured `BASE_PATH` for public assets and static subpath deployment.
 
 ## Calculation Core
@@ -95,9 +102,11 @@ currently calculated locally, except city lookup and Swiss resources.
   changing their scoring rules, variant keys or ranking formulae.
 - `test/calculation-boundaries.test.js` checks a swapped provider, JSON output
   and the core's runtime independence.
-- `test/app-svelte.test.js` compiles the active screen and verifies hydration,
-  themes, cached settings, form/status lifecycle and shared-link restoration
-  with synthetic providers. Retired controller tests and fixtures were removed.
+- `test/result-settings.test.js` verifies grouped control dependencies and help;
+  chart explanation and renderer tests verify event content and values.
+- `test/app-svelte.test.js` is an older screen harness; its expectations need
+  reconciliation with the new workspace tabs and chart presentation before
+  it can establish current screen coverage.
 - `npm run build` and `npm run build:static` pass. Local adapter-auto output
   does not verify a hosting platform. `npm run check` passes with
   zero errors and warnings; browser smoke tests and deployment checks remain pending.

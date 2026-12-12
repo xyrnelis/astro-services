@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "notes": "Selected Noto Roman houses as default; editable optical-weight Zodiac symbols; original Zodiac Chiron retained; excluded Noto Chiron and legacy Roman houses.",
+  "notes": "User-supplied planet and sign icons; existing Chiron, Proserpina, house and aspect icons retained.",
   "icons": [
     {
       "id": "planet-sun",
@@ -9,13 +9,8 @@
       "group": "planets",
       "name": "Sun",
       "labelRu": "Солнце",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4389,
-        "strokeWidth": 20,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.2188 18.2188 46 46"
     },
     {
       "id": "planet-moon",
@@ -24,13 +19,8 @@
       "group": "planets",
       "name": "Moon",
       "labelRu": "Луна",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4444,
-        "strokeWidth": 18,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.9570 88.6804 46 46"
     },
     {
       "id": "planet-mercury",
@@ -39,13 +29,8 @@
       "group": "planets",
       "name": "Mercury",
       "labelRu": "Меркурий",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.0802,
-        "strokeWidth": 18,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.2668 159.0987 46 46"
     },
     {
       "id": "planet-venus",
@@ -54,13 +39,8 @@
       "group": "planets",
       "name": "Venus",
       "labelRu": "Венера",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.0833,
-        "strokeWidth": 15,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.2189 229.5969 46 46"
     },
     {
       "id": "planet-mars",
@@ -69,13 +49,8 @@
       "group": "planets",
       "name": "Mars",
       "labelRu": "Марс",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.45,
-        "strokeWidth": 18,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.2188 300.0684 46 46"
     },
     {
       "id": "planet-jupiter",
@@ -84,13 +59,8 @@
       "group": "planets",
       "name": "Jupiter",
       "labelRu": "Юпитер",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.1672,
-        "strokeWidth": 18,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "16.2189 368.5315 50 50"
     },
     {
       "id": "planet-saturn",
@@ -99,13 +69,8 @@
       "group": "planets",
       "name": "Saturn",
       "labelRu": "Сатурн",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.0741,
-        "strokeWidth": 14,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.2189 441.0138 46 46"
     },
     {
       "id": "planet-uranus",
@@ -114,13 +79,8 @@
       "group": "planets",
       "name": "Uranus",
       "labelRu": "Уран",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.428,
-        "strokeWidth": 13,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.2188 581.9320 46 46"
     },
     {
       "id": "planet-neptune",
@@ -129,13 +89,8 @@
       "group": "planets",
       "name": "Neptune",
       "labelRu": "Нептун",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.068,
-        "strokeWidth": 14,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.7181 511.9565 45 45"
     },
     {
       "id": "planet-pluto",
@@ -144,13 +99,8 @@
       "group": "planets",
       "name": "Pluto",
       "labelRu": "Плутон",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4335,
-        "strokeWidth": 17,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "18.2186 652.3810 46 46"
     },
     {
       "id": "planet-chiron",
@@ -174,13 +124,8 @@
       "group": "signs",
       "name": "Aries",
       "labelRu": "Овен",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4444,
-        "strokeWidth": 18,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0011 646.9980 56 56"
     },
     {
       "id": "sign-taurus",
@@ -189,13 +134,8 @@
       "group": "signs",
       "name": "Taurus",
       "labelRu": "Телец",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4335,
-        "strokeWidth": 18,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0001 787.0006 56 56"
     },
     {
       "id": "sign-gemini",
@@ -204,13 +144,8 @@
       "group": "signs",
       "name": "Gemini",
       "labelRu": "Близнецы",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4389,
-        "strokeWidth": 19,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "16.9852 717.0022 56 56"
     },
     {
       "id": "sign-cancer",
@@ -219,13 +154,8 @@
       "group": "signs",
       "name": "Cancer",
       "labelRu": "Рак",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.5878,
-        "strokeWidth": 11,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0007 576.9994 56 56"
     },
     {
       "id": "sign-leo",
@@ -234,13 +164,8 @@
       "group": "signs",
       "name": "Leo",
       "labelRu": "Лев",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.071,
-        "strokeWidth": 13,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0000 437.0018 56 56"
     },
     {
       "id": "sign-virgo",
@@ -249,13 +174,8 @@
       "group": "signs",
       "name": "Virgo",
       "labelRu": "Дева",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.2161,
-        "strokeWidth": 11,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "16.9990 297.0028 56 56"
     },
     {
       "id": "sign-libra",
@@ -264,13 +184,8 @@
       "group": "signs",
       "name": "Libra",
       "labelRu": "Весы",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4389,
-        "strokeWidth": 18,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "16.9986 156.9998 56 56"
     },
     {
       "id": "sign-scorpio",
@@ -279,13 +194,8 @@
       "group": "signs",
       "name": "Scorpio",
       "labelRu": "Скорпион",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.0959,
-        "strokeWidth": 11,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "16.9988 17.0034 56 56"
     },
     {
       "id": "sign-sagittarius",
@@ -294,13 +204,8 @@
       "group": "signs",
       "name": "Sagittarius",
       "labelRu": "Стрелец",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4444,
-        "strokeWidth": 17,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0025 86.9985 56 56"
     },
     {
       "id": "sign-capricorn",
@@ -309,13 +214,8 @@
       "group": "signs",
       "name": "Capricorn",
       "labelRu": "Козерог",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.45,
-        "strokeWidth": 16,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0000 227.0003 56 56"
     },
     {
       "id": "sign-aquarius",
@@ -324,13 +224,8 @@
       "group": "signs",
       "name": "Aquarius",
       "labelRu": "Водолей",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.415,
-        "strokeWidth": 15,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0000 367.0000 56 56"
     },
     {
       "id": "sign-pisces",
@@ -339,13 +234,8 @@
       "group": "signs",
       "name": "Pisces",
       "labelRu": "Рыбы",
-      "source": "zodiacfonts-free",
-      "opticalStyle": {
-        "scale": 1.4444,
-        "strokeWidth": 17,
-        "targetHeightAtViewBox512": 377,
-        "maxWidthAtViewBox512": 416
-      }
+      "source": "user-supplied",
+      "sourceViewBox": "17.0020 506.9996 56 56"
     },
     {
       "id": "aspect-conjunction",

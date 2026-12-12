@@ -26,6 +26,9 @@ Avoid repeated reading of unchanged files, repository-wide searches, and full te
 
 ## Routing: project guidance
 
+Never read or inspect `docs/legacy/` or any file within it. Legacy documents
+are archived historical material and are not an authority for current work.
+
 - Product purpose, platform goals, and delivery constraints: [intent.md](intent.md).
 - Verified application structure, module ownership, and dependencies: [ARCHITECTURE.md](ARCHITECTURE.md).
 - Coding conventions, imports, extraction rules, and test-writing style: [CODE_STYLE.md](CODE_STYLE.md).

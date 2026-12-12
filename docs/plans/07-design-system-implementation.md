@@ -37,14 +37,19 @@ This section owns the theme implementation structure for [part 1 FR-25](../specs
 These are implementation locations, not additional requirements. Confirm the actual consumers before each approved task.
 
 - `src/styles.css`: theme tokens, typography, full-width responsive layout, component states, graphics and reduced-motion styles; legacy competing definitions were replaced.
-- `src/lib/components/SiteNavigation.svelte`, `BrandWheel.svelte`, `WorkspaceGraphics.svelte`: sticky section navigation, shared brand geometry and deterministic decorative scene.
-- `src/lib/presentation/parallax.js`: bounded pointer effect, dynamic preference handling and lifecycle disposal.
+- `src/lib/components/SiteNavigation.svelte`, `BrandWheel.svelte`, `SiteStarfield.svelte`: workspace navigation, shared brand geometry and the active decorative scene.
+- `src/lib/components/zodiac-sky.js`: active background motion and lifecycle cleanup.
 - `src/lib/presentation/asset-path.js`: base-aware public asset paths, using the same build configuration value as the framework.
 - `src/lib/components/channels/ChannelsApp.svelte`: calculator shell, header, section arrangement and footer. Move current footer inline presentation into shared styles when integrating it.
+- `src/lib/presentation/patterns/compact-patterns.css`: shared compact-control sizes, surfaces, focus and cut chrome used by news, theme and form settings controls. The transparent theme control keeps its SVG outline.
 - `src/lib/components/channels/BirthForm.svelte`: presentation of existing input modes, form controls, city matches and actions.
 - `src/lib/components/channels/PositionsView.svelte`: positions-panel composition and existing list placement.
 - `src/lib/components/channels/PersonalityCore.svelte`: existing summary, three controls and explanations, using shared component treatments.
-- `src/lib/components/channels/ResultSettings.svelte`: existing reception/boundary controls and accessible help.
+- `src/lib/components/channels/ResultSettings.svelte`: adapts reception/boundary state and dependency rules for the shared `OptionGroup.svelte`; the presentation component receives labels, checked/disabled states and callbacks.
+- `src/lib/components/FieldFeedback.svelte`: shared reserved feedback slot used by date, time, city and UTC fields.
+- `src/lib/presentation/patterns/chart-patterns.css`: common chart-control text size, selected border and numeric typography; plot geometry and icon dimensions remain inside each chart.
+- `src/lib/presentation/patterns/surface-patterns.css`: shared field and panel fills, borders, radius variants and disabled appearance; native fields, custom selects, cards and option groups use these rules.
+- `src/lib/presentation/patterns/control-sizes.css`: shared field/action dimensions, entry sizing and compact-control dimensions; imported once by the root layout.
 - `src/lib/components/channels/ChannelResults.svelte`: result container presentation.
 - `src/lib/presentation/render.js`: existing positions, matrix, summary and explanation HTML; change markup only as required for presentation, preserving content and escaping.
 - `src/lib/presentation/icons.js`: presentation-owned glyph markup and asset URLs; retain one glyph mapping.
@@ -75,7 +80,7 @@ The previous design handoff described an older archive. Current source inspectio
 The user approved all remaining steps. Source changes cover the items below; automated checks and user visual acceptance are distinguished in the handoff.
 
 1. **Theme foundation, tokens and text roles:** implement the planned presentation theme architecture and part 1 FR-01–FR-02/FR-25; verify AS-02/AS-04/AS-25 and part 4 AS-26. Use readable fallbacks if font assets remain unresolved. No package is required for this task.
-2. **Full-width shell and section navigation:** part 1 FR-03–FR-06; verify AS-01/AS-03. Uses the user-selected sticky header, last-selected active destination and unavailable result links until results exist.
+2. **Full-width shell and section navigation:** part 1 FR-03–FR-06; verify AS-01/AS-03. Historical delivery choice: a sticky header and section links. The current approved replacement is recorded in [channel charts and compact entry](../specs/06-channel-charts-and-compact-entry.md).
 3. **Input and feedback components:** part 2 FR-07–FR-11; verify AS-05–AS-07/AS-10 across current house-system/cosmogram states.
 4. **Existing feature presentation:** part 2 FR-12–FR-15/FR-24; verify AS-08–AS-13/AS-24, including Personality Core and all existing boundary/reception views.
 5. **Brand and static graphics:** part 3 FR-16–FR-17; verify AS-14/AS-15 and asset resolution.
@@ -109,10 +114,40 @@ All eight source steps are complete. A navigation theme switch provides the temp
 - Both production build modes pass. `BASE_PATH=/astro-check npm run build:static` also passes; output checks verify the notice link, six font URLs, compiled icon base and absence of specs/test fixtures in the published files. Leave `BASE_PATH` unset for a root deployment.
 - The migration baseline test was integrated during this check and later archived when Feature 08 was suspended.
 - The active-screen test covers unavailable navigation before results, six matrix rows, Personality Core, separate option help while disabled, Escape dismissal, mode/dependency toggles, clearing results and theme changes without result-node replacement.
-- Pointer tests cover bounded/coalesced movement, dynamic reduced-motion/coarse-pointer handling, cleanup and absence of optional motion APIs. There is no Parallax.js loading/failure dependency to verify.
-- Visual review is delegated to the user. Check 1920/1440/850/390 widths, 200% zoom, sticky-header wrapping and anchors, local table scroll, long labels, fonts and missing-glyph/blocked-font fallback, contrast, keyboard help, reduced motion and decorative layering. No real-browser visual result is claimed.
+- Historical pointer tests covered the retired workspace decoration. That unused component, its isolated helper/test and CSS were removed; the active zodiac background is separate.
+- Visual review is delegated to the user. Check 1920/1440/850/390 widths, 200% zoom, navigation wrapping, local table scroll, long labels, fonts and missing-glyph/blocked-font fallback, contrast, keyboard help, reduced motion and decorative layering. No real-browser visual result is claimed.
 - Native date/time behavior, city lookup, Swiss WASM/CDN loading and deployment smoke tests remain manual checks. Production hosting is not verified by adapter-auto's local build.
 
 ## Documentation handoff
 
 After each approved implementation task, update only the affected owning documents from verified results. Keep architecture statements in `ARCHITECTURE.md`, coding rules in `CODE_STYLE.md`, visual requirements in the specification and proposed delivery work here.
+
+## Adjusting control sizes
+
+Edit [control-sizes.css](../../src/lib/presentation/patterns/control-sizes.css).
+Its root variables group standard fields/actions, compact controls and entry
+overrides. The entry screen overrides action text size and action gaps; short
+desktop media rules use separate entry control-height and padding variables.
+The responsive entry spacing rules are in the same file. Component files keep
+feature layout and behavior; theme colors remain in `src/styles.css`.
+
+While the Vite development server is running, save the stylesheet and inspect
+the updated page. Check the normal desktop view, a short desktop window and a
+narrow mobile view before accepting size changes. Browser visual acceptance
+remains with the user.
+
+The focused `test/result-settings.test.js` checks independent group toggles,
+option dependencies, shared help state and Escape dismissal after extraction.
+
+## Remaining reuse and cleanup completed
+
+Moved field feedback to shared components and consolidated common chart-control
+treatments without changing plot geometry or icon dimensions. Removed unused
+workspace decoration, its private parallax helper/test, the unused Svelte
+channel-detail wrapper, old switch/description styles and inert button variant
+metadata. The matrix/summary renderer and commented markup remain retained.
+
+Verification: 13 focused settings/chart-explanation/renderer tests, Svelte
+checking, static build and diff whitespace check pass. Visual verification is
+manual. The old full-screen test requires updating for the current UI and is
+not claimed as passing in this refactoring pass.

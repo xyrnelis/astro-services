@@ -1,8 +1,11 @@
 <script lang="ts">
   import { setContext } from 'svelte';
   import { THEME_CONTEXT_KEY, ThemeController } from '#lib/presentation/theme.svelte.ts';
+  import '#lib/presentation/patterns/surface-patterns.css';
   import '../styles.css';
+  import '#lib/presentation/patterns/control-sizes.css';
   import '#lib/presentation/patterns/compact-patterns.css';
+  import '#lib/presentation/patterns/chart-patterns.css';
   import SiteStarfield from '#lib/components/SiteStarfield.svelte';
   import { CHART_SESSION_KEY, ChartSession } from '#lib/application/chart-session.svelte.ts';
 

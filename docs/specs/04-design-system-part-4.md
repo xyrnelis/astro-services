@@ -42,12 +42,12 @@ The [implementation plan](../plans/07-design-system-implementation.md) owns curr
 
 ### Functional Requirements
 
-- **FR-21:** Shared typography, styles and approved assets MUST remain available at the intended deployment URL, including a configured subpath. Preserve working license destinations and same-document section links.
+- **FR-21:** Shared typography, styles and approved assets MUST remain available at the intended deployment URL, including a configured subpath. Preserve working license destinations and navigation destinations.
 - **FR-22:** The interface MUST remain usable when optional decorative assets or dependencies fail. Use part 1 FR-02 font fallbacks and part 3 FR-18 motion fallback. Such failures must not change displayed result content or initiate a calculation.
 - **FR-23:** The deployed application MUST exclude the non-production R1 artifact, private review state, demonstration input/output and laboratory authoring controls. Apply approved visual patterns to existing product content.
 
 ## Coverage and open presentation choices
 
-Part 1 DR-01 covers all currently displayed features, including house-system/cosmogram controls, positions, Personality Core, boundary and reception lists, result settings, matrix summaries and detailed explanations. Part 2 FR-24 explicitly covers the Personality Core presentation.
+Part 1 DR-01 covers all currently displayed features, including house-system/cosmogram controls, positions, Personality Core, boundary and reception lists, result settings and detailed explanations; channel result presentation follows [channel charts](06-channel-charts-and-compact-entry.md). Part 2 FR-24 explicitly covers the Personality Core presentation.
 
 Navigation, breakpoints, font sources and decorative placement are recorded beside their owning requirements. The user will perform visual acceptance after implementation. Source paths, automated check results and remaining verification limits belong to the implementation plan.

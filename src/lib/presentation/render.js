@@ -86,10 +86,11 @@ function stepLabels(channel) {
   };
 }
 
-function renderSteps(labels, events, boundaryEvents) {
+function renderSteps(labels, events, boundaryEvents, omitEmpty = false) {
   return Array.from({ length: 8 }, (_, index) => {
     const step = index + 1;
     const stepEvents = [...events.filter((event) => event.step === step), ...boundaryEvents.filter((event) => event.step === step).map((event) => ({ ...event, boundary: true }))];
+    if (omitEmpty && !stepEvents.length) return '';
     const items = stepEvents.length
       ? `<ul>${stepEvents.map((event) => `<li><strong>${CHANNELS[event.targetIndex].label} +1</strong><span>${renderAwardReason(event)}${event.boundary ? ' (погр)' : ''}</span></li>`).join('')}</ul>`
       : '<p class="empty-step">0 значений</p>';
@@ -109,13 +110,13 @@ function receptionListTitle(pair, positions) {
   return `${PLANET_NAMES[first]} в ${SIGN_NAMES_IN[positions[first].sign]}, ${positions[first].house} дом ↔ ${PLANET_NAMES[second]} в ${SIGN_NAMES_IN[positions[second].sign]}, ${positions[second].house} дом`;
 }
 
-function renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries) {
+function renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries, accepts, omitEmpty) {
   const pairById = Object.fromEntries(pairs.map((pair) => [pair.id, pair]));
   const groups = result.receptions
     .map((contribution) => ({
       contribution,
-      events: contribution.events.filter((event) => event.sourceChannel === channel.id),
-      boundaryEvents: includeBoundaries ? (contribution.boundaryEvents ?? []).filter((event) => event.sourceChannel === channel.id) : [],
+      events: contribution.events.filter(accepts),
+      boundaryEvents: includeBoundaries ? (contribution.boundaryEvents ?? []).filter(accepts) : [],
     }))
     .filter(({ events, boundaryEvents }) => events.length || boundaryEvents.length)
     .map(({ contribution, events, boundaryEvents }) => {
@@ -130,16 +131,23 @@ function renderReceptionStep(channel, labels, result, positions, pairs, includeB
       }).join('');
       return `<section class="reception-group"><h5>${escapeHtml(title)}</h5><ul>${items(events, false)}${items(boundaryEvents, true)}</ul></section>`;
     });
+  if (omitEmpty && !groups.length) return '';
   const content = groups.length ? groups.join('') : '<p class="empty-step">0 значений</p>';
   return `<section class="step reception-step"><h4>Шаг 9: Взаимные рецепции</h4>${content}</section>`;
 }
 
-export function renderChannelBody(channel, result, positions, pairs, includeReceptions, includeBoundaries) {
+/** @param {{ targetIndex?: number | null, omitEmpty?: boolean }} [options] */
+export function renderChannelBody(channel, result, positions, pairs, includeReceptions, includeBoundaries, options = {}) {
+  const { targetIndex = null, omitEmpty = false } = options;
   const labels = stepLabels(channel);
-  const events = result.baseEvents.filter((event) => event.sourceChannel === channel.id);
-  const boundaryEvents = includeBoundaries ? (result.boundaries ?? []).flatMap((group) => group.events.filter((event) => event.sourceChannel === channel.id)) : [];
-  const receptionStep = includeReceptions ? renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries) : '';
-  return `${renderSteps(labels, events, boundaryEvents)}${receptionStep}`;
+  const accepts = (event) => event.sourceChannel === channel.id
+    && (targetIndex === null || event.targetIndex === targetIndex);
+  const events = result.baseEvents.filter(accepts);
+  const boundaryEvents = includeBoundaries ? (result.boundaries ?? []).flatMap((group) => group.events.filter(accepts)) : [];
+  const receptionStep = includeReceptions
+    ? renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries, accepts, omitEmpty)
+    : '';
+  return `${renderSteps(labels, events, boundaryEvents, omitEmpty)}${receptionStep}`;
 }
 
 function renderChannelDetails(result, positions, pairs, includeReceptions, includeBoundaries) {

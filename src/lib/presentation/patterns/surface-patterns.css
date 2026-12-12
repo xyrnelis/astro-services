@@ -1,0 +1,16 @@
+/* Shared appearance only; control dimensions live in control-sizes.css. */
+input:not([type='checkbox']), select, textarea, .field-surface {
+  color: var(--text);
+  background: var(--field);
+  border: 1px solid var(--border);
+  border-radius: var(--surface-radius, 0);
+}
+input:disabled, select:disabled, .field-surface:disabled { opacity: .55; }
+
+.panel-surface, .result-section, .result-settings, .option-group {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--surface-radius, 0);
+}
+.surface-rounded { --surface-radius: var(--radius-base); }

@@ -10,6 +10,7 @@
   const session = getChartSession();
   type View = 'natal' | 'channels';
   let selected = $state<View>('natal');
+  let settingsOpen = $state(false);
   const hasResults = $derived(Boolean(session.response));
   const active = $derived(hasResults ? selected : 'natal');
   $effect(() => { if (!hasResults && selected !== 'natal') selected = 'natal'; });
@@ -25,22 +26,24 @@
 <div class="workspace">
 <main class="page-shell">
   <div id="panel-natal" role="tabpanel" aria-labelledby="tab-natal" hidden={active !== 'natal'} tabindex="0">
-    <div class="entry-hero card--entry-frame">
+    <div class="entry-hero card--stellar">
       <header class="entry-intro">
-        <h1>Построить натальную карту</h1>
-        <p>Одна карта для всех расчётов</p>
+        <h3 class="type-heading-3">Натальная карта</h3>
       </header>
       <BirthForm />
     </div>
-    <div id="status" class={`status ${session.statusKind}`} aria-live="polite" aria-busy={session.loading}>
+    <div id="status" class={`status ${session.statusKind}`} class:idle={!session.status && !session.loading} aria-live="polite" aria-busy={session.loading}>
       {#if session.loading}<span class="loader" aria-hidden="true"></span>{/if}
-      <span>{session.status}</span>
+      {#if session.status}<span>{session.status}</span>{/if}
     </div>
     <PositionsView />
   </div>
   <div id="panel-channels" role="tabpanel" aria-labelledby="tab-channels" hidden={active !== 'channels'} tabindex="0">
-    <header class="page-header"><h1>Каналы</h1></header>
-    <ResultSettings />
+    <header class="page-header channels-header">
+      <button type="button" class="channels-settings-toggle" aria-expanded={settingsOpen} aria-controls="result-settings"
+        onclick={() => settingsOpen = !settingsOpen}><span aria-hidden="true">{settingsOpen ? '▾' : '▸'}</span> Настройки расчёта</button>
+    </header>
+    <ResultSettings open={settingsOpen} />
     <ChannelResults />
   </div>
   <footer class="license-footer" aria-label="Информация о лицензиях">
@@ -59,21 +62,9 @@
   [role='tabpanel'] { padding-bottom: 24px; }
   .entry-hero {
     min-width: 0;
-    display: grid; justify-items: center; align-content: center; gap: 14px;
-    width: min(100%, var(--entry-card-width)); min-height: 580px; margin-inline: auto; padding: 28px 22px;
+    display: grid; justify-items: center; align-content: start;
+    width: min(100%, var(--entry-card-width)); margin-inline: auto;
     background: radial-gradient(ellipse at 50% 34%, color-mix(in srgb, var(--surface) 92%, transparent), color-mix(in srgb, var(--background) 32%, transparent));
   }
-  .entry-hero::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    color: color-mix(in srgb, var(--accent-primary) 24%, transparent);
-    background: linear-gradient(currentColor 1px, transparent 1px), linear-gradient(90deg, currentColor 1px, transparent 1px);
-    background-size: 39px 39px; opacity: .4;
-    mask-image: radial-gradient(ellipse at center, #000 36%, transparent 98%);
-  }
   .entry-intro { text-align: center; }
-  .entry-intro h1 { font-size: clamp(26px, 4vw, 39px); line-height: 1.15; }
-  .entry-intro p { margin: 6px 0 0; color: var(--text-muted); font-family: var(--font-technical); }
-  @media(max-width: 600px) {
-    .entry-hero { min-height: auto; gap: 12px; padding: 22px 10px; }
-  }
 </style>

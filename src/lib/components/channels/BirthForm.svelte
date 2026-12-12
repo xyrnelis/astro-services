@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
-  import FieldFeedback from './FieldFeedback.svelte';
+  import FieldFeedback from '../FieldFeedback.svelte';
   import SelectField from '../SelectField.svelte';
   import type { BirthCity, CalculationRequest } from '#lib/application/contracts.ts';
   import { calculateLocally } from '#lib/application/calculation-client.ts';
@@ -71,7 +71,6 @@
     await tick();
     ({ date: dateInput, time: timeInput, city: cityInput, utcOffset: offsetInput })[field]?.focus();
   }
-
 
   function selectCity(city: BirthCity) {
     searchRequest += 1;
@@ -202,16 +201,16 @@
 </script>
 
 <svelte:window onkeydown={(event) => {
-  if (settingsOpen && event.key === 'Escape' && event.target instanceof Element && event.target.closest('.input-panel')) {
+  if (settingsOpen && event.key === 'Escape' && event.target instanceof Element && event.target.closest('.birth-form-content')) {
     event.preventDefault();
     showSettings(false);
   }
 }} />
 
-<section class="input-panel" aria-labelledby="birth-data-title">
+<section class="birth-form-content" aria-labelledby="birth-data-title">
   <div class="birth-heading">
     <h2 id="birth-data-title" tabindex="-1" bind:this={settingsHeading}>{settingsOpen ? 'Настройки карты' : 'Данные рождения'}</h2>
-    <button class="gear bp-compact-cut" data-bp-variant="BTN_SFT_C02_ICO" type="button" bind:this={settingsButton}
+    <button class="bp-compact-cut bp-compact-control bp-pad-icon-sm bp-surface-quiet" type="button" bind:this={settingsButton}
       aria-label="Настройки карты" title="Настройки карты" aria-controls="birth-settings" aria-expanded={settingsOpen}
       onclick={() => showSettings(!settingsOpen)}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.7 2.4a7 7 0 0 1 1.6.9l2.4-.6 2 3.5-1.7 1.8a7 7 0 0 1 0 2l1.7 1.8-2 3.5-2.4-.6a7 7 0 0 1-1.6.9L14 21h-4l-.7-2.4a7 7 0 0 1-1.6-.9l-2.4.6-2-3.5 1.7-1.8a7 7 0 0 1 0-2L3.3 9.2l2-3.5 2.4.6a7 7 0 0 1 1.6-.9L10 3Z"/><circle cx="12" cy="12" r="2.8"/></svg>
@@ -246,7 +245,7 @@
     </div>
     <output id="location-output">{locationText}</output>
     <div class="form-actions">
-      <button class="primary-button" data-bp-variant="BTN_SOL_C00_TXT" type="submit" disabled={session.loading}>{isCosmogram ? 'Построить космограмму' : 'Построить карту'}</button>
+      <button class="primary-button" type="submit" disabled={session.loading}>{isCosmogram ? 'Построить космограмму' : 'Построить карту'}</button>
       <button class="secondary-button" id="clear-form" type="button" onclick={reset}>Очистить</button>
     </div>
     </div>
@@ -272,22 +271,12 @@
 </section>
 
 <style>
-  .input-panel { width: min(100%, 570px); border-radius: var(--radius-base); padding: 18px 30px 21px; font-family: var(--font-technical); }
-  .birth-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-  .input-panel label:not(.checkbox-label) { gap: 9px; }
-  .birth-heading h2 { font-size: 18px; margin: 0; }
-  .gear { width: 34px; height: 34px; padding: 7px; color: var(--text-muted); flex: none; }
-  .gear:hover, .gear[aria-expanded='true'] { color: var(--text); --bp-chrome-border: var(--accent-primary); }
-  .gear[aria-expanded='true'] { --bp-chrome-fill: var(--accent-primary); color: var(--on-primary); }
-  .gear svg { width: 100%; height: 100%; display: block; }
+  .birth-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .birth-heading h2 { margin: 0; }
   #birth-form { display: grid; grid-template-columns: minmax(0, 1fr); }
   .birth-pane { grid-area: 1 / 1; min-width: 0; }
-  .inactive { visibility: hidden; pointer-events: none; }
-  .birth-pane input:not([type='checkbox']), .birth-pane button { border-radius: var(--radius-base); }
+  .birth-pane.inactive, #birth-settings.inactive { display: none; }
   .birth-date-time { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 5px 12px; }
-  .birth-date-time .cosmogram-control { min-height: 28px; font-size: 14px; }
-  .birth-pane .form-row { margin-top: 9px; }
-  .birth-pane .form-actions { margin-top: 13px; gap: 8px; }
   .birth-pane .form-actions .primary-button { flex: 1; min-width: 0; }
   .birth-pane .form-actions .secondary-button { flex: 0 0 auto; }
   .birth-pane output { padding-top: 4px; }
@@ -296,14 +285,15 @@
   #birth-settings { display: flex; flex-direction: column; align-items: flex-start; }
   .settings-fields { width: 100%; display: flex; align-items: flex-start; gap: 12px; }
   .settings-field { flex: 1 1 0; min-width: 0; }
-  .settings-field > label { margin-bottom: 9px; }
-  .settings-field p { font-size: 13px; }
+  .settings-field > label { margin-bottom: var(--entry-settings-label-gap); }
+  .settings-field p { font-size: var(--caption-font-size); }
   .settings-done { margin-top: auto; align-self: flex-start; }
   @media(max-width: 600px) {
-    .input-panel { padding: 14px; }
     .settings-fields { flex-wrap: wrap; }
     .settings-field { flex-basis: 100%; }
-    .birth-date-time { grid-template-columns: minmax(0, 1fr); }
     .birth-pane .form-grid { gap: 6px; }
+  }
+  @media(max-width: 360px) {
+    .birth-date-time { grid-template-columns: minmax(0, 1fr); }
   }
 </style>

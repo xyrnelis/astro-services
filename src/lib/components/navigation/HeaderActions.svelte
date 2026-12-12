@@ -32,7 +32,7 @@
 
 <div class="bp-nav-actions">
   <div class="bp-nav-news" bind:this={news}>
-    <button class="bp-nav-cut bp-compact-cut bp-nav-news-button" data-bp-variant="BTN_SFT_C02_TXIC" type="button" bind:this={trigger}
+    <button class="bp-nav-cut bp-compact-cut bp-compact-control bp-pad-label bp-surface-soft bp-caption-button bp-nav-news-button" type="button" bind:this={trigger}
       aria-expanded={open} aria-controls="header-news" onclick={() => { open = !open; }}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" /></svg>
       Что нового
@@ -51,8 +51,8 @@
       {/each}
     </section>
   </div>
-  <button class="bp-nav-cut bp-compact-cut bp-nav-theme" data-bp-variant="BTN_CNT_C02_ICO" type="button" aria-label={label} title={label} onclick={() => theme.setTheme(target)}>
-    <svg class="bp-nav-theme-outline" viewBox="0 0 36 36" aria-hidden="true"><path d="M10.5 .5H35.5V25.5L25.5 35.5H.5V10.5Z" /></svg>
+  <button class="bp-nav-cut bp-compact-cut bp-compact-control bp-pad-icon-md bp-surface-target bp-nav-theme" type="button" aria-label={label} title={label} onclick={() => theme.setTheme(target)}>
+    <svg class="bp-control-outline" viewBox="0 0 36 36" aria-hidden="true"><path d="M10.5 .5H35.5V25.5L25.5 35.5H.5V10.5Z" /></svg>
     <svg viewBox="0 0 24 24" aria-hidden="true">
       {#if target === 'light'}
         <path d="M12 2.5c1.2 4.7 3.8 7.3 8.5 8.5-4.7 1.2-7.3 3.8-8.5 8.5C10.8 14.8 8.2 12.2 3.5 11 8.2 9.8 10.8 7.2 12 2.5Z"/><circle cx="19" cy="19" r="1.5"/>

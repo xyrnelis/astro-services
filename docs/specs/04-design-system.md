@@ -1,7 +1,7 @@
 # Astro Services Design System (part 1: Foundations and Layout)
 
 **Created**: 2026-12-11
-**Status**: Source implementation complete; user visual review pending; open items are marked locally.
+**Status**: Existing implementation with approved changes planned in [channel charts and compact entry](06-channel-charts-and-compact-entry.md); user visual review pending.
 
 ## Purpose and references
 
@@ -47,7 +47,7 @@ Apply the approved Astro Editorial design with switchable purple and red accents
 
 The design-rule category replaces Business Rules for this presentation-only feature. These requirements describe presentation for every existing feature. Current application content and interactions provide the preservation baseline; feature documents provide context. Any disagreement is recorded in the implementation plan for separate resolution.
 
-- **DR-01:** Preserve the information and interactions currently presented by all features, including Russian labels, input modes, visible results, help and empty states. Current code determines this content baseline; this specification determines its visual treatment and semantic HTML. Presentation components display supplied information and expose user actions without knowing calculation algorithms, providers, caches or internal data structures. Do not replace real content with prototype examples.
+- **DR-01:** Preserve existing information and interactions, including Russian labels, input modes, help and empty states, except where an approved feature explicitly changes their presentation. Current code determines this content baseline; this specification determines its visual treatment and semantic HTML. Presentation components display supplied information and expose user actions without knowing calculation algorithms, providers, caches or internal data structures. Do not replace real content with prototype examples.
 - **DR-02:** Support `dark` and `light` theme identities under FR-25. The `dark` identity uses the approved purple accent and `light` uses a temporary red accent for comparison; both retain dark surfaces. A fully distinct light palette, saved preferences and automatic system-theme selection require a separately approved task. Visual laboratory controls, review checkboxes, JSON import/export and font-upload controls remain outside production scope.
 - **DR-03:** Use one shared source of semantic design tokens; components consume role tokens, not independent copies of palette values.
 - **DR-04:** Maintain legibility on every rendered surface. Proposed measurable accessibility gate: at least 4.5:1 for ordinary text, 3:1 for large text and meaningful control boundaries; verify state and accent foregrounds against their actual backgrounds. Use text/symbols in addition to color for meaning.
@@ -57,10 +57,10 @@ The design-rule category replaces Business Rules for this presentation-only feat
 
 - **FR-01:** The UI MUST apply DT-01 and DT-02 consistently to the page, navigation, panels, controls, numeric highlights and status feedback. Changing a semantic role in the active theme must update its consumers together; components must not choose colors by theme name.
 - **FR-02:** The UI MUST use DT-03 for text roles and weights. Load approved font assets with readable fallbacks; avoid synthetic heavy display-font weights when real weights are unavailable. Use the supplied local Miratrix regular (400), with its license designation supplied by the project owner; the original accompanying license was unavailable. Manrope and IBM Plex Mono include their source OFL files. Miratrix lacks `Ў`, `ў`, `І`, `і`; use the fallback stack for missing glyphs. Do not synthesize bold Miratrix.
-- **FR-03:** The UI MUST have an edge-to-edge horizontal navigation bar and full-width workspace. The navigation background and border reach both viewport edges. The inner navigation and content share DT-04 horizontal insets, with no outside margin around the navigation and no fixed desktop max-width.
-- **FR-04:** The workspace MUST follow this section order: page heading; birth input and positions (including the existing Personality Core and all associated lists); results settings; matrix and summaries; detailed calculation; existing license/footer links. Approved decorative treatments belong to part 3; their placement must respect the content sequence. At desktop width the birth and positions panels share a two-column grid (1 : 1.15 in R1); summaries use three columns; if both result modes are available, their settings use two columns. Preserve the semantic heading hierarchy.
-- **FR-05:** The navigation MUST use the Zodiac Mechanics identity (part 3 FR-16) and Miratrix section links from R1: `Каналы`, `Положения`, `Настройки`, `Матрица`, `Расчёт`. Links navigate to sections of the same document. Keep navigation keyboard-accessible and indicate the active destination. The header is sticky. Mark the last selected destination active; links to result sections are unavailable until results exist. Reset the active destination to `Каналы` when results are cleared. Anchor positioning accounts for the wrapped header height.
-- **FR-06:** The layout MUST reflow to one column when panels cannot fit. Navigation links wrap, labels wrap, and wide data tables scroll locally. Do not shrink body/control typography to fit. Use DT-04 mobile reference values and part 2 data rules. Use 1050 px for single-column panels/settings/summaries and 720 px for compact navigation, mobile insets and density. Validate wrapping and zoom during user visual review.
+- **FR-03:** The navigation and workspace span the viewport. The header has a transparent background, allowing the star field behind it. Entry card and related navigation controls share the width specified by [compact entry](06-channel-charts-and-compact-entry.md).
+- **FR-04:** The natal workspace presents the entry form, positions and Personality Core; the channels workspace presents result settings and results. Preserve the semantic heading hierarchy and existing footer links. Channel result presentation follows [channel charts](06-channel-charts-and-compact-entry.md).
+- **FR-05:** Use the Zodiac Mechanics identity and two workspace tabs: `Натальная карта` and `Каналы`. Keep the active tab indicated and keyboard accessible; disable `Каналы` until results exist and return to `Натальная карта` when results are cleared. The header scrolls in normal document flow.
+- **FR-06:** The layout reflows when content cannot fit. Navigation and labels wrap, and wide data tables scroll locally. Use 720 px for compact navigation and mobile insets. Validate wrapping and zoom during user visual review.
 
 - **FR-25:** The presentation layer MUST support changing between `dark` and `light` without reloading the page or changing displayed product data, form selections, expanded content or focus. Start in `dark`. Provide an accessible top-navigation switch with a distinct icon and current theme name: `Фиола` when off selects `dark`; `Редди` when on selects `light`. The initial selection is `dark`. The `light` theme overrides the primary and tertiary accents as specified in DT-01; other base roles remain shared and derived roles update accordingly. Theme changes apply consistently to controls, native fields, tables, feedback, icons and decorative graphics. Typography, layout and motion preferences remain common to both themes. Future palettes must use the same semantic roles and pass the same accessibility checks.
 
@@ -103,17 +103,19 @@ Calculated checks for the fixed palette (sRGB relative luminance): text/backgrou
 
 #### DT-03: Typography
 
+- Current presentation uses normal font weight throughout, including headings, controls and emphasized text. Font-face weight descriptors identify the available files and do not set displayed weight.
+
 - Display and navigation family: Miratrix. Angry is an earlier explored family, inactive in the approved application composition.
-- Body family: Manrope; base 16 px / 1.5, weight 500; longer paragraphs may use 1.55–1.6.
+- Body family: Manrope; base 14 px / 1.5; longer paragraphs may use 1.55–1.6.
 - Technical family: IBM Plex Mono for numbers, dates, times, coordinates, degrees, scores, technical labels and captions.
-- Large page heading: Miratrix, fluid `clamp(34px, 5.3vw, 76px)`, line-height 1.13 in the display treatment; mobile 34 px. Actual font weight must be verified with the delivered font.
-- Card heading: 24 px / 1.25, weight 700 where supported; secondary card titles may use 20 px / 1.3.
-- Subheading, accordion summary and main settings label: 18 px / 1.4, weight 700.
-- Navigation: 16 px / 1.4, weight 600 where supported; 14 px in the compact device reference.
-- Body labels and settings: 16 px / 1.55; labels weight 600, option text weight 500.
-- Buttons: 16 px / 1.4, weight 700; field text: 16 px / 1.4, weight 400. Date/time/numeric fields use mono; ordinary text uses Manrope.
-- Numeric table values: 16 px / 1.45, weight 500; highlighted values and totals weight 700.
-- Technical captions, explanations, help, status and table headings: 14 px / 1.5–1.55; headings weight 600. Preserve the 14 px minimum for functional text; use larger sizes when necessary.
+- Large page heading: Miratrix, fluid `clamp(34px, 5.3vw, 76px)`, line-height 1.13 in the display treatment; mobile 34 px. Verify font rendering with the delivered font.
+- Card heading: 24 px / 1.25; secondary card titles may use 20 px / 1.3.
+- Subheading, accordion summary and main settings label: 18 px / 1.4.
+- Navigation buttons: 16 px / 1.4.
+- Body labels and settings: 14 px / 1.55.
+- Buttons and form labels in the entry screen follow [compact entry](06-channel-charts-and-compact-entry.md). Elsewhere buttons use 16 px / 1.4; field text uses 14 px / 1.4.
+- Numeric table values: 14 px / 1.45.
+- Captions use 12 px; other text uses 14 px. Buttons use 16 px. Existing heading sizes remain unchanged.
 - `--mira-tracking: 0.04em` for large Miratrix display text; `--mira-tracking-small: 0.1em` for compact Miratrix text, including navigation. Do not apply these to Manrope or IBM Plex Mono.
 - Fallbacks: Manrope → Arial → sans-serif; IBM Plex Mono → monospace; Miratrix → Arial Black / DejaVu Sans → sans-serif. Verify real-font rendering before sign-off.
 
@@ -122,7 +124,7 @@ Calculated checks for the fixed palette (sRGB relative luminance): text/backgrou
 - Desktop horizontal content and navigation inset: 64 px. Desktop application section gap: 16 px.
 - Default v4 density: 12 px; panel padding: density + 6 px (18 px); table vertical cell padding: density × 0.65; horizontal cell padding: 7 px.
 - Rectangular card/control radius: 0 px in delivered v4 defaults; outline panel variant; filled matrix highlight. Semantic round switches, dots and circular help/brand graphics retain their own geometry.
-- Panel outline: 1 px solid `border`; form field and standard action minimum height: 44 px.
+- Panel outline: 1 px solid `border`; entry control sizing follows [compact entry](06-channel-charts-and-compact-entry.md).
 - Desktop navigation: 12 px vertical padding and min-height 110 px, allowing wrapping; horizontal padding follows the content inset.
 - Mobile v4 reference: 12 px content/navigation inset, 8 px density, one-column form and summaries; compact logo per part 3.
 - Tablet reference: single-column top area and summaries; retain comfortable text sizes. No simulated-device width cap is used in production.

@@ -64,27 +64,13 @@ The function returns one object:
 
 ## Current presentation
 
-### Channel matrix and summaries
-
-- `Матрица каналов` shows all 36 numeric cells and one row total per source channel.
-- The highest cell value in each row receives `matrix-highest` styling, including every tie for highest.
-- The next distinct lower value receives `matrix-runner-up` styling only when at most two cells share that value. When there is no lower value, no runner-up is shown.
-- `Верхние значения по каналам` lists each source channel's highlighted targets, in descending value order, breaking ties by canonical target index.
-- `Глобальный максимум` lists only the channel IDs in `globalTopByTotal`, rendered as labels; it does not include runners-up.
-- `Ранжирование по сумме` displays all six source channels in descending `rowTotals` order; ties use canonical channel order.
-
-### Detailed calculation
-
-- `Подробный расчёт` contains one expandable section per source channel.
-- Each section contains steps 1–8 in order, with its baseline events grouped by step.
-- Every event is displayed as its target channel followed by `+1` and its recorded reason.
-- Steps without events display `0 значений`.
+Channel result presentation is being replaced by [channel charts and compact entry](06-channel-charts-and-compact-entry.md). Calculation output and scoring rules above remain unchanged.
 
 ## Existing user scenarios
 
 ### UC-BASE-01: Calculate a valid chart
 
-Given valid positions for all twelve objects, a calculation produces six matrix rows, source events, row totals, and the existing presentation sections.
+Given valid positions for all twelve objects, a calculation produces six matrix rows, source events, row totals, and the selected result presentation.
 
 ### UC-BASE-02: Count multiple reasons
 
@@ -104,7 +90,7 @@ If a required planet position is missing, or its sign or house is unrecognized, 
 - **AT-BASE-02**: Steps 5–6 award once per qualifying other planet in the same sign and exclude only the respective anchor.
 - **AT-BASE-03**: Steps 7–8 consider all twelve planets and preserve repeated awards.
 - **AT-BASE-04**: Each event increases exactly one matrix cell by `1`; matrix, totals and leader fields agree.
-- **AT-BASE-05**: The renderer applies the stated highest/runner-up and summary-ordering rules, with empty steps showing `0 значений`.
+- **AT-BASE-05**: Detailed steps preserve each event and show `0 значений` for empty steps.
 
 ## Scope boundary
 

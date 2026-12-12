@@ -76,21 +76,12 @@ it('keeps Roman house symbols proportionate at 16, 20, and 24 pixels', () => {
   }
 });
 
-it('keeps optical stroke corrections synchronized between planet sources and the sprite', async () => {
-  const adjustedPlanets = [
-    ['planet-mercury', 18],
-    ['planet-venus', 15],
-    ['planet-jupiter', 18],
-  ];
-
-  for (const [id, strokeWidth] of adjustedPlanets) {
-    const icon = iconManifest.icons.find((entry) => entry.id === id);
+it('keeps updated planet and sign sources aligned with their sprite symbols', async () => {
+  for (const icon of iconManifest.icons.filter(entry => entry.source === 'user-supplied')) {
     const source = await readFile(new URL(`../static/astro-icons/${icon.file}`, import.meta.url), 'utf8');
-
-    assert.equal(icon.opticalStyle.strokeWidth, strokeWidth);
-    assert.match(source, new RegExp(`<style>g \\{ stroke-width: ${strokeWidth}; \\}</style>`));
     assert.match(source, /(?:fill|stroke)="currentColor"/);
-    assert.match(iconSprite, new RegExp(`#${id} > g \\{ stroke-width: ${strokeWidth}; \\}`));
+    assert.ok(iconSprite.includes(`viewBox="${icon.sourceViewBox}"`));
+    assert.equal(spriteViewBox(icon.id), '0 0 512 512');
   }
 });
 

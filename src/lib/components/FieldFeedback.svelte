@@ -12,7 +12,7 @@
 </div>
 
 <style>
-  .field-feedback { display: grid; margin-top: 4px; font: 400 13px/1.38 var(--font-technical); color: var(--text-muted); }
+  .field-feedback { display: grid; margin-top: 4px; font: 14px/1.38 var(--font-technical); color: var(--text-muted); }
   .field-feedback > span { grid-area: 1 / 1; overflow-wrap: anywhere; }
   .reserve { visibility: hidden; }
   .error { color: var(--status-error); }
