@@ -6,8 +6,10 @@
   import PositionsView from './PositionsView.svelte';
   import ResultSettings from './ResultSettings.svelte';
   import ChannelResults from './ChannelResults.svelte';
+  import { getEntryBackground } from '#lib/presentation/entry-background.svelte.ts';
 
   const session = getChartSession();
+  const background = getEntryBackground();
   type View = 'natal' | 'channels';
   let selected = $state<View>('natal');
   let settingsOpen = $state(false);
@@ -17,7 +19,12 @@
   $effect(() => { if (session.response) editingBirth = false; });
   const hasResults = $derived(Boolean(session.response));
   const active = $derived(hasResults ? selected : 'natal');
+  const entryVisible = $derived(active === 'natal' && (!hasResults || editingBirth));
   $effect(() => { if (!hasResults && selected !== 'natal') selected = 'natal'; });
+  $effect(() => {
+    background.setVisible(entryVisible);
+    return () => background.setVisible(false);
+  });
 
   function selectView(view: View) {
     if ((view === 'channels' && !hasResults) || active === view) return;
@@ -30,7 +37,7 @@
 <div class="workspace">
 <main class="page-shell">
   <div id="panel-natal" role="tabpanel" aria-labelledby="tab-natal" hidden={active !== 'natal'} tabindex="0">
-    <div class="entry-hero card--stellar" hidden={hasResults && !editingBirth}>
+    <div class="entry-hero card--stellar" hidden={!entryVisible}>
       <header class="entry-intro">
         <h3 class="type-heading-3">Натальная карта</h3>
       </header>

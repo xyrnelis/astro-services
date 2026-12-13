@@ -37,8 +37,15 @@ visual checks remain manual.
 - `presentation/patterns/` owns shared control sizes, field/panel surfaces,
   compact controls and chart typography/selection treatments. Chart geometry
   and icon dimensions remain local to the reusable chart components.
-- `SiteStarfield` mounts `zodiac-sky.js`, which owns the active background,
-  pointer motion, preferences and cleanup.
+- `SiteStarfield` renders the persistent fixed-star backdrop during SSR and
+  hydration. The root layout hides its stars after the active Entry Canvas's
+  first paint and restores them on stop; its gradient remains mounted.
+  `src/styles.css` owns the shared `sky-*` palette roles.
+- `EntryZodiacAnimation` wraps the isolated `entry-zodiac-canvas.ts` renderer;
+  `entry-zodiac-reference.js` adapts the supplied v7 particle geometry, drawing and mesh logic.
+  The root layout mounts it for visible Entry with motion allowed. A layout-local
+  `presentation/entry-background.svelte.ts` controller receives visibility from
+  `ChannelsApp`; the root owns preference subscriptions and activation readiness.
 - `presentation/asset-path.js` and `vite.config.ts` share the configured `BASE_PATH` for public assets and static subpath deployment.
 
 ## Calculation Core
@@ -122,6 +129,9 @@ owns the reporting contract. Provider/core validation stays at its existing boun
 
 - Headless Node tests remain under `test/`; domain algorithms were moved without
   changing their scoring rules, variant keys or ranking formulae.
+- Entry renderer tests cover seeded geometry, graph evolution, pointer behavior,
+  Canvas operations, local glyph loading and compiled-wrapper disposal. Fake
+  Canvas calls do not verify painted appearance or browser frame timing.
 - `test/calculation-boundaries.test.js` checks a swapped provider, JSON output
   and the core's runtime independence.
 - `test/result-settings.test.js` verifies grouped control dependencies and help;
@@ -130,8 +140,9 @@ owns the reporting contract. Provider/core validation stays at its existing boun
   tabs, chart values and detail selection, theme/session isolation, form and
   sharing lifecycles, and cached score combinations for cosmograms and both
   timed house systems.
-  Its JSDOM harness supplies browser media/scroll APIs and serves the local SVG
-  sprite without network access. Visual browser checks remain separate.
+  Its JSDOM harness checks SSR/hydration, background activation and cleanup with
+  controlled media, Canvas and local SVG boundaries, without network access.
+  Visual browser checks remain separate.
 - `npm run build` and `npm run build:static` pass. Local adapter-auto output
   does not verify a hosting platform. `npm run check` passes with
   zero errors and warnings; browser smoke tests and deployment checks remain pending.

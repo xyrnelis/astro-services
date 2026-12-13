@@ -1,6 +1,6 @@
 # Astro Services Design System (part 3: Identity, Graphics and Motion)
 
-**Status**: Source implementation complete with a local pointer effect; user visual review pending.
+**Status**: Shared background, renderer and production Entry lifecycle pass automated verification. User visual review remains pending.
 
 ## Purpose and references
 
@@ -15,18 +15,18 @@ Implement the selected astrological visual identity and decorative effects. [Par
 **Main Success Scenario:**
 1. The system shows the combined Zodiac Mechanics logo and navigation ornament (FR-16).
 2. The system renders the selected decorative layers behind the workspace (FR-17).
-3. User moves a mouse or trackpad pointer; the star/planet layers shift at distinct depths (FR-18).
+3. The shared gradient and fixed stars remain behind every screen without pointer effects (FR-18).
 4. Selected reference-inspired treatments appear in their designated decorative locations (FR-19).
 **Alternative Flows:**
 - **Alt-01:** User opens a narrow device; the brand remains legible, decorative layers adapt and the large navigation ornament may be omitted.
 - **Alt-02:** User requests reduced motion or uses a touch/coarse pointer; FR-20 applies.
 **Exception Flows:**
-- **Ex-01:** The optional parallax library cannot load or initialize; the local fallback remains available (FR-18).
+- **Ex-01:** JavaScript is delayed or unavailable; the server-rendered static backdrop remains visible (FR-18).
 **Acceptance Scenarios:**
 - **AS-14:** Given the desktop header, when inspected visually, the wheel is left of a two-line wordmark, with `ASTRO` above `SERVICES`; the motion cycle is 15 s, and the wide navigation ornament is clipped inside its own layer.
 - **AS-15:** Given the default workspace, when inspected, the selected graphics in GT-02 are visible in their intended layers; forms and data surfaces remain opaque and readable.
-- **AS-16:** Given a fine pointer and motion enabled, when the pointer traverses the viewport, three star/planet layers move with distinct relative depths within the configured amplitude. They never intercept a click or scroll gesture.
-- **AS-17:** Given reduced motion or an unavailable optional dependency, when the calculator opens, core interactions remain usable and the decorative layers follow FR-18/FR-20.
+- **AS-16:** Given Chart, Channels, Settings or the static Entry fallback, when moving the pointer or switching screens, the same full-viewport gradient and fixed stars remain behind the content without flashing, glyphs, lines or twinkle. They never intercept a click or scroll gesture. The planned animated Entry scene follows FR-26.
+- **AS-17:** Given reduced motion or delayed JavaScript, when the calculator opens, the static backdrop is already present and core interactions remain usable under FR-18/FR-20.
 
 ### UC-06: Interact with animated UI components
 
@@ -43,6 +43,8 @@ Implement the selected astrological visual identity and decorative effects. [Par
 **Acceptance Scenarios:**
 - **AS-18:** Given a result-mode change, when the selected result is displayed, score text changes immediately; only the visual highlight transition uses its motion duration.
 - **AS-19:** Given reduced-motion preference, when opening disclosures or changing controls, the intended final state is immediately accessible without continuous rotation, drift or parallax.
+- **AS-27:** Given the isolated Entry renderer at 1440 × 900, it shows 56 zodiac glyphs and 188 stars, including 28 distant stars. Adding distant stars does not change glyphs or their connections. Coarse-pointer devices animate without pointer attraction. Isolated verification does not establish production activation or painted appearance.
+- **AS-28:** Given Entry with motion allowed, exactly one Canvas instance animates after initialization. Entry → calculate → Channels → Settings → Edit stops motion on results and restores one instance on return, including without a URL change. Reduced motion stops the renderer immediately and disabling it restarts only on Entry. Static stars remain until first paint and return on stop; the gradient and fixed-star nodes persist. Late asset completion cannot reactivate an obsolete instance. Theme changes preserve the current instance and geometry while preserving the reference colors.
 
 ## Requirements *(mandatory)*
 
@@ -55,10 +57,12 @@ Implement the selected astrological visual identity and decorative effects. [Par
 ### Functional Requirements
 
 - **FR-16:** Render Zodiac Mechanics according to GT-01 in the full-width navigation from part 1 FR-03. Reuse its wheel geometry in the decorative navigation layer. Use a single shared visual identity, with the text accessible as the product name.
-- **FR-17:** Render the five selected workspace graphic types and associated treatment defaults in GT-02. Planet glyphs are included as elements of the Star Field; the standalone Planet Glyph sample is not a separately enabled background layer. Avoid adding unselected decorative patterns by default.
-- **FR-18:** Present pointer-reactive Star Field using the three layers and visual parameters in GT-02. Keep a visually equivalent local fallback if an optional effect cannot initialize. Disable pointer tracking for touch/coarse pointers, reduced motion or a disabled effect. Keep movement out of document flow; repeated display must not multiply effects or interfere with controls.
+- **FR-17:** Render selected workspace graphics in their designated regions under GT-02. The shared Star Field contains no glyphs or constellation lines; separate local decorations and brand geometry retain their existing placement. Avoid adding unselected decorative patterns by default.
+- **FR-18:** Present one persistent static Star Field at the app-layout boundary, full-viewport and outside the form card, using GT-02. Render its gradient and fixed stars before client mounting. Chart, Channels and Settings have no moving background glyphs, lines, twinkle or pointer effects. Entry uses the same scene as its reduced-motion and initialization fallback under FR-27. Screen and theme changes must not replace the scene or interfere with controls.
 - **FR-19:** Support the four selected Supolka-inspired visual treatments in GT-03. Apply them using the existing product content or clearly decorative geometry. Approved placement: floating symbols and trajectory behind the page heading; outlined contrast cards for existing panels; secondary-accent section around existing results settings with dark nested mode cards. Add no demonstration content.
-- **FR-20:** Use MT-01 as the common motion policy. Keep controls responsive during transitions. Respect `prefers-reduced-motion` for CSS and pointer effects, including when preference changes. On coarse pointers, preserve static graphics without mouse tracking. The optional scroll appearance remains deferred.
+- **FR-20:** Use MT-01 as the common motion policy. Keep controls responsive during transitions. Respect `prefers-reduced-motion` for CSS and pointer effects, including when preference changes. The shared backdrop remains static for every preference; production Entry motion falls back to it under reduced motion. Entry may animate on coarse-pointer devices with pointer attraction disabled; other graphics retain their static coarse-pointer fallback. The optional scroll appearance remains deferred.
+- **FR-26:** Provide one full-viewport Canvas 2D Entry scene, outside the form card, with no pointer interception or accessible content. Reuse the supplied reference zodiac glyph paths, distribute drifting glyphs across the viewport, recompute neighbors, fade nearby connections and occasionally bridge neighboring groups. Pointer participation joins at most two nearby glyphs and gently attracts them, without repulsion. GT-04 owns the preset. The renderer owns asset/frame/listener disposal; FR-27 owns production activation.
+- **FR-27:** Animate only while the natal-data form is displayed and reduced motion is off. Derive visibility from the actual form/tab/editing state, independently of navigation or calculation internals. Keep initial SSR static. Mount one renderer per activation; reset readiness before mounting and accept first-paint readiness only from the current instance. Hide fixed stars only after that paint, and restore them when stopping, without replacing the gradient or star nodes. Leaving Entry or enabling reduced motion disposes the renderer, including pending assets; remove the preference subscription when leaving Entry. Initialization failure keeps static stars visible without automatic retry. A later allowed activation may try again. Theme changes preserve the reference colors and do not restart the renderer. Keep presentation visibility isolated per layout.
 
 ### Graphic Tokens and Asset Specifications
 
@@ -80,10 +84,9 @@ Use the delivered R1 default application preview as the visual baseline. Power r
 - **Grid Background:** full-width vertical coordinate grid; 32 px nominal pitch, border role, 32% power, 100% scale, static. R1 multiplies power by 0.27 for the actual grid opacity.
 - **Halftone Texture:** nebula variant, secondary accent, 48% power, 100% scale, static. Confine to an upper decorative region; R1 limits width to `min(720px, 70%)` and applies an additional opacity multiplier of 0.5.
 - **Orbital Lines:** thin ellipse/orbit variant, primary accent, 55% power, 100% scale, static. Use the upper decorative region; fine line/tick geometry comes from R1.
-- **Star Field:** sparse variant, boundary color, 78% power, 100% scale; roughly 100 deterministic points across three layers, with depth values 0.2, 0.55 and 0.95. R1 multiplies power by 0.65 for the scene opacity. Default configured pointer amplitude: 24 px; reference adjustment range: 0–48 px. Use distinct depths; keep visual motion subtle. The production implementation need not expose an amplitude editor.
-- **Star Field glyphs:** reuse Sun, Moon, Saturn, Mars, Venus and Chiron SVG assets from the existing project catalog. R1 shows two glyphs per layer, sizes 26/36/46 px, with 38% individual opacity; tint using the star-layer color. Use decorative positioning, unrelated to actual chart coordinates.
+- **Star Field:** use the shared `sky-*` roles in [DT-01](04-design-system.md#dt-01-semantic-palette). Keep deterministic fixed stars and responsive thinning, without animations, pointer tracking or runtime asset loading. Preserve the existing star density for this static replacement; future Entry renderer counts are a separate concern.
 - **Constellation Pattern:** connected point groups, info color, 45% power, 100% scale, static. Use small line-connected clusters in the upper decoration region.
-- Unselected standalone samples: Zodiac Wheel Fragment (separate workspace layer), Planet Glyph, Moon Phases and Decorative Divider. The brand wheel and embedded star-field glyphs remain in scope through GT-01 and GT-02.
+- Unselected standalone samples: Zodiac Wheel Fragment (separate workspace layer), Planet Glyph, Moon Phases and Decorative Divider. The brand wheel remains in scope through GT-01; glyphs are excluded from the shared backdrop.
 
 #### GT-03: Reference adaptation
 
@@ -92,6 +95,21 @@ Use the delivered R1 default application preview as the visual baseline. Power r
 - **Contrast Card:** dark rectangular outlined composition, tertiary accent detail, 100% scale; follow shared panel/text tokens. No new content or click action inferred from the sample.
 - **Color Section:** secondary accent surface, contrast-selected foreground, dark nested cards; R1 shows two nested cards at 100% scale. Preserve readable functional text and use the pattern only for approved content.
 - Grid, halftone and animated brand inspiration are already owned by GT-01/GT-02. The standalone numbering adaptation is not an additional selected treatment.
+
+#### GT-04: Entry zodiac reference
+
+The supplied [v7 renderer](references/particles-v7/sky.js) and
+[preview](references/particles-v7/index.html) own the visual reference.
+Use its `particles` mode with opacity 45%, strength 130%, speed 70%, size 80%,
+density 75%, radius 60% and mesh 60%. Preserve its seeded geometry, glyph paths,
+palette, travelling waves, mesh selection, fades, pointer attraction and twinkle.
+No laboratory controls or alternate modes are exposed in the application.
+
+At 1440 × 900 this yields 56 glyphs, 160 ordinary stars and 28 distant stars:
+188 stars total. At 390 × 844 it yields 24 glyphs and 109 stars. The reference
+uses a 690 px mobile boundary and a mobile pixel-ratio cap of 1.5 (desktop 2).
+Reference colors remain fixed across application themes; theme controls retain
+their existing effect on the application UI. FR-27 owns activation and cleanup.
 
 ### Motion Tokens
 
@@ -109,7 +127,7 @@ Use the approved laboratory motion-study defaults, except the dedicated brand cy
 - Generic orbital rotation: 24 s (20–40 s reference range), when an enabled layer uses it.
 - Generic graphic drift: 20 s (15–30 s reference range), when an enabled layer uses it.
 - Scroll appearance: 350 ms reference sample only; not enabled on the calculator. Any future use requires a separate placement decision.
-- Pointer fallback: 180 ms ease-out movement with the subtle amplitude and layer depths in GT-02.
+- Shared backdrop: no continuous motion, pointer following or transition on screen changes; see FR-18.
 - Continuous wheel animation uses linear easing. Other transition curves are implementation details unless visual review requires a specific curve.
 - Reduced-motion policy: stop continuous animations and pointer movement; make essential state changes immediate. Do not use reduced motion as a reason to hide functional content.
 

@@ -12,6 +12,7 @@ import { BirthTimeError } from '../src/lib/calculation/astronomy/time.js';
 import { OPTION_KEYS } from '../src/lib/calculation/domain/score-options.js';
 import { renderChannelBody, renderPersonalityCoreSummary } from '../src/lib/presentation/render.js';
 import { CHANNELS, DISPLAY_PLANETS, PLANETS } from '../src/lib/calculation/domain/channels.js';
+import { installEntryZodiacBrowser, zodiacSprite } from './fixtures/entry-zodiac-browser.js';
 
 it('verifies the compiled Svelte screen, cached settings, themes and form lifecycle', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'astro-theme-'));
@@ -80,7 +81,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     await writeFile(serverEntry, `
       import Harness from ${JSON.stringify(resolve('test/fixtures/ThemeHarness.svelte'))};
       import { render } from ${JSON.stringify(resolve('node_modules/svelte/src/server/index.js'))};
-      export const renderHarness = () => render(Harness).body;
+      export const renderHarness = (props = {}) => render(Harness, { props }).body;
     `);
     await build({
       configFile: false,
@@ -103,14 +104,12 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     virtualConsole.on('jsdomError', (error) => browserErrors.push(error));
     dom = new JSDOM(html, { pretendToBeVisual: true, url: 'https://example.test/', virtualConsole });
     dom.window.matchMedia = (media) => Object.assign(new dom.window.EventTarget(), {
-      media, matches: false, onchange: null,
+      media, matches: media === '(prefers-reduced-motion: reduce)', onchange: null,
     });
-    const sprite = await readFile(new URL('../static/astro-icons/astro-icons.svg', import.meta.url), 'utf8');
     const spriteRequests = [];
     dom.window.fetch = async (url) => {
       spriteRequests.push(url);
-      assert.equal(url, '/astro-icons/astro-icons.svg');
-      return { ok: true, text: async () => sprite };
+      assert.fail(`Unexpected decorative asset request: ${url}`);
     };
     const scrollCalls = [];
     dom.window.scrollTo = (options) => scrollCalls.push(options);
@@ -132,9 +131,19 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     const { default: Harness, mountHarness, hydrateHarness, settle, destroyHarness, cityRequests, calculationCalls, calculationControl, ChartSession } = await import(pathToFileURL(join(output, 'theme.mjs')));
     const target = document.getElementById('target');
     const serverInput = target.querySelector('input');
+    const serverBackdrop = target.querySelector('.site-starfield');
+    const serverStars = [...serverBackdrop.children];
+    assert.equal(serverStars.length, 190);
+    assert.equal(serverBackdrop.getAttribute('aria-hidden'), 'true');
+    assert.ok(serverBackdrop.hasAttribute('inert'));
+    assert.equal(serverBackdrop.querySelector('svg, canvas'), null);
+    assert.equal(window.getComputedStyle(serverBackdrop).position, 'fixed');
+    assert.equal(window.getComputedStyle(serverBackdrop).pointerEvents, 'none');
     const app = hydrateHarness(Harness, target);
     settle();
     assert.equal(target.querySelector('input'), serverInput);
+    assert.equal(target.querySelector('.site-starfield'), serverBackdrop);
+    assert.deepEqual([...serverBackdrop.children], serverStars);
     assert.equal(app.snapshot().selected, 'dark');
     assert.equal(document.documentElement.dataset.theme, 'dark');
     const nodes = [...target.querySelectorAll('input, details, [role="tooltip"], [data-result], svg')];
@@ -153,6 +162,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     };
     const darkColors = rootColors();
     assert.equal(darkColors['--background'].toUpperCase(), '#10101A');
+    assert.equal(darkColors['--sky-background'].replace(/,\s*/g, ','), 'radial-gradient(ellipse at 68% 55%,#1d102c 0%,transparent 61%),#0d0915');
     assert.equal(darkColors['color-scheme'], 'dark');
     assert.ok(Object.keys(darkColors).length >= 25);
     for (const id of ['light', 'dark', 'light']) {
@@ -162,9 +172,11 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.equal(document.documentElement.dataset.theme, id);
       const currentColors = rootColors();
       assert.equal(currentColors['--accent-primary'], `var(--accent-${id === 'light' ? 'reddi' : 'fiola'})`);
-      for (const role of ['--background', '--surface', '--field', '--text', '--text-muted', '--border', 'color-scheme']) {
+      for (const role of ['--background', '--sky-background', '--sky-star', '--sky-star-bright', '--sky-star-glow', '--surface', '--field', '--text', '--text-muted', '--border', 'color-scheme']) {
         assert.equal(currentColors[role], darkColors[role], role);
       }
+      assert.equal(target.querySelector('.site-starfield'), serverBackdrop);
+      assert.deepEqual([...serverBackdrop.children], serverStars);
       const currentNodes = [...target.querySelectorAll('input, details, [role="tooltip"], [data-result], svg')];
       currentNodes.forEach((node, index) => assert.equal(node, nodes[index]));
       assert.equal(input.value, 'Edited input');
@@ -257,6 +269,18 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
 
     const screen = mountHarness(Harness, target, { showApp: true });
     settle();
+    const screenBackdrop = target.querySelector('.site-starfield');
+    const screenStars = [...screenBackdrop.children];
+    const staticScene = screenBackdrop.outerHTML;
+    function assertStaticBackground() {
+      assert.equal(target.querySelectorAll('.site-starfield').length, 1);
+      assert.equal(target.querySelector('.site-starfield'), screenBackdrop);
+      assert.deepEqual([...screenBackdrop.children], screenStars);
+      assert.equal(screenBackdrop.outerHTML, staticScene);
+    }
+    window.dispatchEvent(new window.MouseEvent('pointermove', { clientX: 100, clientY: 100 }));
+    await new Promise(resolve => window.requestAnimationFrame(resolve));
+    assertStaticBackground();
     assert.equal(target.querySelectorAll('[role="tab"]').length, 2);
     assert.equal(target.querySelector('#tab-channels').disabled, true);
     assert.equal(target.querySelector('#result-settings'), null);
@@ -316,6 +340,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     settle();
     assert.equal(target.querySelector('#tab-channels').disabled, false);
     assert.equal(target.querySelector('.entry-hero').hidden, true);
+    assertStaticBackground();
     assert.equal(target.querySelector('.matrix'), null);
     assert.equal(target.querySelector('.channel-detail').hidden, true);
     assertChartValues(response.calculation.result.base.calculation);
@@ -330,12 +355,14 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.notEqual(toggle.innerHTML, purpleIcon);
     assert.equal(document.documentElement.dataset.theme, 'light');
     assert.equal(document.activeElement, toggle);
+    assertStaticBackground();
     assert.equal(chartSession.response, response);
     assert.equal(chartSession.selectedObjectId, 'Mars');
     toggle.click();
     settle();
     assert.equal(toggle.getAttribute('aria-label'), 'Переключить на тему «Редди»');
     selectTab('channels');
+    assertStaticBackground();
     assert.equal(chartSession.selectedObjectId, 'Mars');
     window.dispatchEvent(new Event('resize'));
     settle();
@@ -343,6 +370,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.deepEqual(scrollCalls.at(-1), { top: 0, behavior: 'instant' });
     assert.equal(target.querySelector('#result-settings').hidden, true);
     openSettings();
+    assertStaticBackground();
     const help = target.querySelector('button[aria-controls="reception-help-steps"]');
     assert.equal(target.querySelector('#reception-steps-toggle').disabled, true);
     help.click();
@@ -401,6 +429,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     settle();
     assert.equal(target.querySelector('.channel-detail').hidden, true);
     editBirth();
+    assertStaticBackground();
     target.querySelector('#clear-form').click();
     settle();
     assert.equal(target.querySelector('#results'), null);
@@ -851,8 +880,59 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(diagnostics.length, beforeStale);
     calculationControl.defer = false;
 
-    assert.ok(spriteRequests.length > 0);
-    assert.ok(spriteRequests.every(url => url === '/astro-icons/astro-icons.svg'));
+    assert.deepEqual(spriteRequests, []);
+    await t.test('activates the reference renderer only for Entry and cleans up on transitions', async () => {
+      history.replaceState(null, '', '/');
+      const browser = installEntryZodiacBrowser(window, { reduced: true, fine: false });
+      const lifecycle = mountHarness(Harness, target, { showApp: true });
+      const drain = async () => { await new Promise(setImmediate); settle(); };
+      try {
+        settle();
+        const backdrop = target.querySelector('.site-starfield');
+        const stars = [...backdrop.children];
+        const session = lifecycle.snapshot().session;
+        assert.equal(target.querySelector('canvas'), null);
+        browser.motion.setMatches(false); settle(); await drain();
+        const canvas = target.querySelector('canvas');
+        assert.ok(canvas);
+        assert.equal(browser.frames.size, 1);
+        assert.ok(backdrop.classList.contains('stars-hidden'));
+        lifecycle.setTheme('light'); settle();
+        assert.equal(target.querySelector('canvas'), canvas);
+        session.begin(); settle();
+        assert.equal(target.querySelector('canvas'), canvas);
+        session.fail('Synthetic failure'); settle();
+        assert.equal(target.querySelector('canvas'), canvas);
+        const url = window.location.href;
+        session.complete(response); settle();
+        assert.equal(window.location.href, url);
+        assert.equal(target.querySelector('canvas'), null);
+        assert.equal(browser.frames.size, 0);
+        selectTab('channels'); openSettings();
+        assert.equal(target.querySelector('canvas'), null);
+        editBirth(); await drain();
+        assert.equal(browser.frames.size, 1);
+        for (let i=0;i<3;i++) {
+          browser.motion.setMatches(true); settle();
+          assert.equal(target.querySelector('canvas'), null);
+          assert.equal(browser.frames.size, 0);
+          assert.equal(backdrop.classList.contains('stars-hidden'), false);
+          browser.motion.setMatches(false); settle(); await drain();
+          assert.equal(browser.frames.size, 1);
+        }
+        assert.equal(target.querySelector('.site-starfield'), backdrop);
+        assert.deepEqual([...backdrop.children], stars);
+        assert.equal(browser.requests.length, 0);
+      } finally {
+        await destroyHarness(lifecycle);
+        assert.equal(browser.frames.size, 0);
+        assert.equal(browser.motion.listeners.size, 0);
+        assert.equal(browser.media.listeners.size, 0);
+        assert.equal(browser.listeners.size, 0);
+        assert.equal(browser.documentListeners.size, 0);
+        browser.restore();
+      }
+    });
     assert.deepEqual(browserErrors, []);
   } finally {
     console.error = originalConsoleError;

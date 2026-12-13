@@ -29,16 +29,15 @@ This section owns the theme implementation structure for [part 1 FR-25](../specs
 - The written spec supports independently specified work. Inspect the prototype before implementing reference-dependent geometry or graphics. No browser review was performed for this documentation task.
 - Font assets and accompanying license texts are present under `static/fonts/`; part 1 FR-02 owns the source/licensing limitations and missing-glyph policy. `@font-face` references are bundled by Vite for base-path compatibility.
 - Place approved distributable fonts under `static/fonts/` if required. Follow existing `static/astro-icons/` assets and `static/NOTICE.html` attribution. Do not copy prototype remote imports into production.
-- The pointer effect uses local CSS/JS with no third-party dependency. Parallax.js is not installed. Static graphics remain when motion APIs are unavailable.
-- If that library is approved, reference options are relative input off, scalar X/Y 3, friction X/Y 0.12 and limits X/Y 24 px; verify visual equivalence rather than binding the specification to library APIs.
+- The shared backdrop uses server-rendered fixed stars with no third-party dependency or motion APIs. See the [static background plan](08-shared-static-background.md) for the replacement and the [isolated Entry renderer](09-entry-zodiac-animation.md) for its separately approved scope. Production activation follows the [lifecycle plan](10-entry-animation-lifecycle.md).
 
 ## Current presentation routing and proposed changes
 
 These are implementation locations, not additional requirements. Confirm the actual consumers before each approved task.
 
 - `src/styles.css`: theme tokens, typography, full-width responsive layout, component states, graphics and reduced-motion styles; legacy competing definitions were replaced.
-- `src/lib/components/SiteNavigation.svelte`, `BrandWheel.svelte`, `SiteStarfield.svelte`: workspace navigation, shared brand geometry and the active decorative scene.
-- `src/lib/components/zodiac-sky.js`: active background motion and lifecycle cleanup.
+- `src/lib/components/SiteNavigation.svelte`, `BrandWheel.svelte`: workspace navigation and shared brand geometry.
+- `src/lib/components/SiteStarfield.svelte`: deterministic static backdrop markup and styles; shared palette roles remain in `src/styles.css`.
 - `src/lib/presentation/asset-path.js`: base-aware public asset paths, using the same build configuration value as the framework.
 - `src/lib/components/channels/ChannelsApp.svelte`: calculator shell, header, section arrangement and footer. Move current footer inline presentation into shared styles when integrating it.
 - `src/lib/presentation/patterns/compact-patterns.css`: shared compact-control sizes, surfaces, focus and cut chrome used by news, theme and form settings controls. The transparent theme control keeps its SVG outline.
@@ -85,7 +84,7 @@ The user approved all remaining steps. Source changes cover the items below; aut
 3. **Input and feedback components:** part 2 FR-07–FR-11; verify AS-05–AS-07/AS-10 across current house-system/cosmogram states.
 4. **Existing feature presentation:** part 2 FR-12–FR-15/FR-24; verify AS-08–AS-13/AS-24, including Personality Core and all existing boundary/reception views.
 5. **Brand and static graphics:** part 3 FR-16–FR-17; verify AS-14/AS-15 and asset resolution.
-6. **Motion and pointer background:** part 3 FR-18/FR-20; verify AS-16–AS-19, including dynamic reduced motion, coarse pointers, disposal and fallback. Resolve a dependency only if needed.
+6. **Static background and motion policy:** part 3 FR-18/FR-20; verify AS-16–AS-19. The shared scene stays static under every pointer and motion preference; control/brand motion still honors reduced motion. Entry activation follows the [lifecycle plan](10-entry-animation-lifecycle.md).
 7. **Reference-inspired treatments:** part 3 FR-19 at the user-approved heading, panel and settings placements. Recheck contrast and responsive behavior.
 8. **Deployment paths and integrated review:** part 4 UC-07 and applicable prior acceptance scenarios. Verify both root and explicitly configured subpath output.
 
@@ -115,7 +114,7 @@ All eight source steps are complete. A navigation theme switch provides the temp
 - Both production build modes pass. `BASE_PATH=/astro-check npm run build:static` also passes; output checks verify the notice link, six font URLs, compiled icon base and absence of specs/test fixtures in the published files. Leave `BASE_PATH` unset for a root deployment.
 - The migration baseline test was integrated during this check and later archived when Feature 08 was suspended.
 - The active-screen test covers unavailable navigation before results, six matrix rows, Personality Core, separate option help while disabled, Escape dismissal, mode/dependency toggles, clearing results and theme changes without result-node replacement.
-- Historical pointer tests covered the retired workspace decoration. That unused component, its isolated helper/test and CSS were removed; the active zodiac background is separate.
+- Historical pointer tests covered retired decoration. The later zodiac renderer has also been replaced by the shared static backdrop; current verification belongs to the [static background plan](08-shared-static-background.md#verification).
 - Visual review is delegated to the user. Check 1920/1440/850/390 widths, 200% zoom, navigation wrapping, local table scroll, long labels, fonts and missing-glyph/blocked-font fallback, contrast, keyboard help, reduced motion and decorative layering. No real-browser visual result is claimed.
 - Native date/time behavior, city lookup, Swiss WASM/CDN loading and deployment smoke tests remain manual checks. Production hosting is not verified by adapter-auto's local build.
 

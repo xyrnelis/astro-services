@@ -74,6 +74,9 @@ These named groups own the shared visual values. Names are semantic documentatio
 - `accent-secondary`: `#A06CD5`
 - `accent-tertiary`: `#FF7185`
 - `background`: `#10101A`
+- `sky-background`: `radial-gradient(ellipse at 68% 55%, #1d102c 0%, transparent 61%), #0d0915`; shared full-viewport backdrop, identical in both themes.
+- `sky-star`: `#e8e8ec`; `sky-star-bright`: `#fff`.
+- `sky-star-glow`: `radial-gradient(circle, rgb(255 255 255 / .54), rgb(215 221 239 / .24) 30%, rgb(215 221 239 / 0) 72%)`.
 - `surface`: `#1B1928`
 - `field`: `#242134`
 - `text`: `#F5F1FC`

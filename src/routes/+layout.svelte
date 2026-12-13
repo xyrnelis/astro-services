@@ -8,6 +8,9 @@
   import '#lib/presentation/patterns/chart-patterns.css';
   import '#lib/presentation/patterns/natal-detail-patterns.css';
   import SiteStarfield from '#lib/components/SiteStarfield.svelte';
+  import EntryZodiacAnimation from '#lib/components/EntryZodiacAnimation.svelte';
+  import { readEntryZodiacPalette, type EntryZodiacPalette } from '#lib/components/entry-zodiac-canvas.ts';
+  import { ENTRY_BACKGROUND_KEY, EntryBackgroundController } from '#lib/presentation/entry-background.svelte.ts';
   import { CHART_SESSION_KEY, ChartSession } from '#lib/application/chart-session.svelte.ts';
 
   let { children } = $props();
@@ -15,14 +18,43 @@
   setContext(CHART_SESSION_KEY, session);
   const theme = new ThemeController();
   setContext(THEME_CONTEXT_KEY, theme);
+  const background = new EntryBackgroundController();
+  setContext(ENTRY_BACKGROUND_KEY, background);
+  let motionAllowed = $state(false);
+  let palette = $state<EntryZodiacPalette>();
+  let activation = $state.raw<{ token: symbol; ready: boolean } | null>(null);
+  const animate = $derived(background.visible && motionAllowed);
 
   $effect(() => {
     document.documentElement.dataset.theme = theme.selected;
+    palette = readEntryZodiacPalette(document.documentElement);
+  });
+
+  $effect(() => {
+    if (!background.visible || !window.matchMedia) return;
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => { motionAllowed = !preference.matches; };
+    sync();
+    preference.addEventListener('change', sync);
+    return () => { preference.removeEventListener('change', sync); motionAllowed = false; };
+  });
+
+  $effect(() => {
+    if (animate) activation = { token: Symbol('entry-activation'), ready: false };
+    return () => { activation = null; };
   });
 </script>
 
 <div class="app-frame">
-  <SiteStarfield />
+  <SiteStarfield starsVisible={!(animate && activation?.ready)} />
+  {#if animate && activation}
+    {@const current = activation}
+    {#key current.token}
+      <EntryZodiacAnimation {palette} onReady={() => {
+        if (activation?.token === current.token) activation = { ...current, ready: true };
+      }} />
+    {/key}
+  {/if}
   {@render children()}
 </div>
 

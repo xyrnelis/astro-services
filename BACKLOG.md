@@ -2,6 +2,37 @@
 
 Process items in priority order, verifying the problem before implementation.
 
+## Features
+
+1. **Implemented; visual verification pending: shared static background.** Replace the existing animated
+   stars and zodiac background with a full-bleed app-layout background behind
+   all screens, outside the form card. Use
+   `radial-gradient(ellipse at 68% 55%, #1d102c 0%, transparent 61%), #0d0915`
+   and fixed stars. Preserve the existing UI, layout and theme controls. Chart,
+   Channels and Settings show this static background without moving glyphs,
+   lines, twinkle or pointer effects; Entry uses it when reduced motion is
+   enabled. Verify the gradient remains in place without flashing across screens.
+   SSR/hydration, screen continuity, theme preservation, type checking and static
+   build pass; [manual visual checks](docs/plans/08-shared-static-background.md#verification)
+   remain pending. The static fallback remains mounted during Entry animation.
+2. **Renderer implemented; visual verification pending.**
+   The Entry-only Canvas renderer uses the supplied v7 reference and follows
+   [FR-26 and its preset](docs/specs/04-design-system-part-3.md#functional-requirements).
+   See the [renderer plan](docs/plans/09-entry-zodiac-animation.md) for scope and
+   verification. Production activation follows feature 3. Review the
+   isolated renderer's distribution, transitions and counts visually.
+3. **Lifecycle implemented; visual verification pending.** Animate only while the
+   natal-data form is visible, including when results replace it without a URL
+   change. Cancel the animation frame and remove listeners when leaving Entry;
+   start exactly one instance when returning to editing. Honor reduced motion
+   with the static background. Verify Entry → calculate → Channels → Edit:
+   no background flash, motionless results and Channels, and one animation
+   loop on return. Cover cleanup and preference changes with focused tests.
+   See the [lifecycle implementation plan](docs/plans/10-entry-animation-lifecycle.md).
+
+All three background features and their specification reconciliation are
+implemented. The lifecycle plan owns the remaining manual visual checks.
+
 ## Refactor
 
 1. **Verify shared retry behavior in a real browser.** Check city/ephemeris
