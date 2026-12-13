@@ -8,6 +8,8 @@
   --accent-primary: var(--accent-fiola);
   --accent-secondary: #A06CD5;
   --accent-tertiary: var(--accent-reddi);
+  --radar-accent: #A06CD5;
+  --radar-wash: #241537;
   --background: #10101A;
   --sky-background: radial-gradient(ellipse at 68% 55%, #1d102c 0%, transparent 61%), #0d0915;
   --sky-star: #e8e8ec;
@@ -30,7 +32,8 @@
   --status-success: #83DFB4;
   --status-info: #A0C8FF;
   --score-reception: #83DFB4;
-  --score-boundary: #D4B5FF;
+  --highlight-element: #D4B5FF;
+  --score-boundary: var(--highlight-element);
   --on-primary: #fff;
   --on-secondary: #000;
   --on-tertiary: #fff;
@@ -49,7 +52,7 @@
   --popover-shadow: 0 5px 16px color-mix(in srgb, var(--background) 60%, transparent);
 }
 
-:root[data-theme='light'] { --accent-primary: var(--accent-reddi); --accent-tertiary: var(--accent-fiola); --on-primary: #000; }
+:root[data-theme='light'] { --accent-primary: var(--accent-reddi); --accent-tertiary: var(--accent-fiola); --on-primary: #000; --radar-accent: #FF7185; --radar-wash: #371625; }
 
 @font-face {
   font-family: Miratrix;

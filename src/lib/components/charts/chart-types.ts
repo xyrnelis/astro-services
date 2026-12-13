@@ -7,6 +7,7 @@ export interface ChartKey {
 
 export interface RadialDatum extends ChartKey {
   value: number;
+  iconCount?: number;
 }
 
 export interface StackedSegment {

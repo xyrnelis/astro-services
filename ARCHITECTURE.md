@@ -23,6 +23,9 @@ visual checks remain manual.
   chart components and a selection-driven award detail panel. The previous
   matrix/summary markup and renderer remain retained for a later decision.
   Score selection reads cached variants; it does not recalculate.
+- `ConstellationChart` renders the [channel radar](docs/specs/08-channel-radar-ui.md)
+  from display data. `ChannelsApp` supplies screen visibility through
+  `ChannelResults`; response identity scopes its entrance independently of settings.
 - `src/lib/presentation/icons.js` owns SVG strings and references to static
   assets, separated from domain and astronomy data.
 - `src/lib/presentation/share-url.js` preserves the existing URL parameters.

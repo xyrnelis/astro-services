@@ -88,7 +88,9 @@ These named groups own the shared visual values. Names are semantic documentatio
 - `status-success`: `#83DFB4`
 - `status-info`: `#A0C8FF`
 - `score-reception`: `#83DFB4`
-- `score-boundary`: `#D4B5FF`
+- `highlight-element`: `#D4B5FF`; shared lavender for highlighted elements.
+- Selected chart-label buttons use `text` for content and outline, with a `highlight-element` glow.
+- `score-boundary`: uses `highlight-element` for boundary-related scores.
 
 This palette is the shared base definition. For `light`, set `accent-primary` to `#FF7185` and `accent-tertiary` to `#6247AA`; derived roles follow them. Both themes retain dark native-control appearance. Separate semantic roles may resolve to the same color. Preserve role identity to allow independent future changes. The original 17-color exploratory palette remains in R1; it is not an additional active production palette.
 

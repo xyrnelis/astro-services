@@ -1,6 +1,8 @@
 /* Shared chart controls; chart geometry and icon dimensions stay local. */
 .chart-control { font-size: var(--chart-control-font-size); }
-.chart-control[aria-pressed='true'] { border-color: var(--accent-primary); }
+.chart-control[aria-pressed='true'] { color: var(--text); border-color: var(--text); box-shadow: 0 0 4px var(--highlight-element); }
+.chart-control[aria-pressed='true'] .button-outline { stroke: var(--text); stroke-width: 1.35; stroke-opacity: 1; filter: drop-shadow(0 0 4px var(--highlight-element)); }
+.chart-control[aria-pressed='true']:has(.button-outline) { box-shadow: none; }
 .chart-value { font-family: var(--font-technical); font-variant-numeric: tabular-nums; }
 
 .caption-medium { font: var(--caption-medium-font-size)/1.45 var(--font-technical); color: var(--text-muted); }

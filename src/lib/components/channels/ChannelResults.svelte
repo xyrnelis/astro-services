@@ -9,6 +9,7 @@
   import StackedBarChart from '#lib/components/charts/StackedBarChart.svelte';
   import type { StackSelection } from '#lib/components/charts/chart-types.ts';
 
+  let { visible = true }: { visible?: boolean } = $props();
   const session = getChartSession();
   const uid = $props.id();
   const panelId = `${uid}-steps`;
@@ -26,6 +27,7 @@
   const legacyMatrix = $derived(view ? renderMatrixParts(view.selected, view.composite) : null);
   const totals = $derived(view ? series.map((item, index) => ({
     ...item, value: view.selected.rowTotals[index].total,
+    iconCount: item.id === 'luminaries' ? 2 : 1,
   })) : []);
   const rows = $derived(view ? series.map((item, row) => ({
     ...item, segments: series.map((seriesItem, column) => ({
@@ -70,6 +72,16 @@
     else chartHeading?.focus();
     trigger = null;
   }
+
+  function selectRadar(id: string, button: HTMLButtonElement) {
+    if (selection?.rowId === id && selection.segmentId === null) {
+      picked = null;
+      trigger = null;
+      button.focus();
+    } else {
+      void showSteps({ rowId: id, segmentId: null }, button);
+    }
+  }
 </script>
 
 {#snippet channelIcon(id: string)}
@@ -91,12 +103,13 @@
     </section>
     -->
     <div class="channel-graphs">
-      <section class="result-section card--stellar">
+      <section class="result-section channel-radar">
         <h2 class="chart-heading" tabindex="-1" bind:this={chartHeading}>Созвездие</h2>
         <p class="chart-caption caption-medium">Нажми на символ, чтобы посмотреть шаги начисления.</p>
-        <ConstellationChart items={totals} accent="var(--accent-secondary)" label="Баллы по каналам" icon={channelIcon}
+        <ConstellationChart items={totals} accent="var(--radar-accent)" label="Баллы по каналам" icon={channelIcon}
+          resultKey={session.response} {visible}
           selectedId={selection?.rowId} controlsId={panelId}
-          onSelect={(id, button) => showSteps({ rowId: id, segmentId: null }, button)} />
+          onSelect={selectRadar} />
       </section>
       <section class="result-section card--stellar">
         <h2 class="chart-heading">Состав каналов</h2>
@@ -126,7 +139,9 @@
 {/if}
 
 <style>
+  .results { animation: none; }
   .channel-graphs { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.26fr); gap: 12px; align-items: start; }
+  .channel-radar { background: transparent; border: 0; box-shadow: none; overflow: visible; }
   .detail-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .channel-detail { width: calc((100% - 12px) * .572727); align-self: flex-end; }
   .channel-detail:not([hidden]) { animation: channel-panel-in 225ms cubic-bezier(.22, .75, .22, 1); }

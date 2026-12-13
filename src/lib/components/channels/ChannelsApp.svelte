@@ -59,7 +59,7 @@
         onclick={() => settingsOpen = !settingsOpen}><span aria-hidden="true">{settingsOpen ? '▾' : '▸'}</span> Настройки расчёта</button>
     </header>
     <ResultSettings open={settingsOpen} />
-    <ChannelResults />
+    <ChannelResults visible={active === 'channels'} />
   </div>
   <footer class="license-footer" aria-label="Информация о лицензиях">
     <a href="https://github.com/xyrnelis/astro-services" target="_blank" rel="noopener noreferrer">Исходный код (GNU AGPL v3)</a>

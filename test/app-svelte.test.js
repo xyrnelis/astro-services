@@ -23,6 +23,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     const entry = join(output, 'entry.js');
     await writeFile(entry, `
       import Harness from ${JSON.stringify(resolve('test/fixtures/ThemeHarness.svelte'))};
+      export { default as RadarHarness } from ${JSON.stringify(resolve('test/fixtures/RadarHarness.svelte'))};
       import { mount, hydrate, flushSync, unmount } from ${JSON.stringify(resolve('node_modules/svelte/src/index-client.js'))};
       export default Harness;
       export const mountHarness = (component, target, props = {}) => mount(component, { target, props });
@@ -128,7 +129,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     style.textContent = css;
     document.head.append(style);
     // Use the same bundled Svelte runtime as the compiled layout.
-    const { default: Harness, mountHarness, hydrateHarness, settle, destroyHarness, cityRequests, calculationCalls, calculationControl, ChartSession } = await import(pathToFileURL(join(output, 'theme.mjs')));
+    const { default: Harness, RadarHarness, mountHarness, hydrateHarness, settle, destroyHarness, cityRequests, calculationCalls, calculationControl, ChartSession } = await import(pathToFileURL(join(output, 'theme.mjs')));
     const target = document.getElementById('target');
     const serverInput = target.querySelector('input');
     const serverBackdrop = target.querySelector('.site-starfield');
@@ -205,6 +206,60 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(app.snapshot().selected, 'light');
     await destroyHarness(second);
     await destroyHarness(app);
+
+    await t.test('preserves radar values, tie semantics and response-scoped entrance lifecycle', async () => {
+      const browser = installEntryZodiacBrowser(window, { reduced: false });
+      const radar = mountHarness(RadarHarness, secondTarget);
+      const readRadii = () => [...secondTarget.querySelectorAll('.node')].map(node =>
+        Math.hypot(Number(node.getAttribute('cx')) - 240, Number(node.getAttribute('cy')) - 205));
+      const assertRadii = expected => {
+        const actual = readRadii();
+        assert.equal(actual.length, expected.length);
+        actual.forEach((value, index) => assert.ok(Math.abs(value - expected[index]) < 1e-8));
+      };
+      try {
+        settle();
+        radar.setValues([12, 6, 3, 0, 9, 12], true); settle();
+        assert.equal(browser.frames.size, 0, 'hidden results do not start an entrance');
+        radar.setVisible(true); settle();
+        assert.equal(browser.frames.size, 1);
+        browser.tick(0); browser.tick(400); settle();
+        assert.equal(browser.frames.size, 1, 'entrance still running');
+        radar.setVisible(false); settle();
+        assert.equal(browser.frames.size, 0, 'leaving cancels entrance');
+        radar.setVisible(true); settle();
+        assert.equal(browser.frames.size, 0, 'returning does not replay');
+        assertRadii([139, 69.5, 34.75, 0, 104.25, 139]);
+        assert.equal(secondTarget.querySelector('.center-content .chart-value'), null);
+        assert.equal(secondTarget.querySelector('.center-mark').getAttribute('aria-label'), 'Channel 0, Channel 5: 12');
+        radar.setValues([12, 6, 3, 0, 9, 12], true); settle();
+        assert.equal(browser.frames.size, 1, 'identical scores in a new response get an entrance');
+        radar.setValues([20, 10, 0, 5, 15, 0]); settle();
+        assert.equal(browser.frames.size, 0, 'settings interrupt entrance');
+        assertRadii([139, 69.5, 0, 34.75, 104.25, 0]);
+        assert.equal(secondTarget.querySelector('.center-content .chart-value').textContent, '20');
+        radar.setValues([0, 0, 0, 0, 0, 0]); settle();
+        assert.equal(secondTarget.querySelector('.profile'), null);
+        assert.equal(secondTarget.querySelector('.node'), null);
+        assert.equal(secondTarget.querySelector('.center-content .chart-value'), null);
+        assert.equal(secondTarget.querySelectorAll('.marker-control').length, 6);
+        assert.equal(secondTarget.querySelector('.center-mark').getAttribute('aria-label'), 'Channel 0, Channel 1, Channel 2, Channel 3, Channel 4, Channel 5: 0');
+        radar.setValues([20, 10, 0, 5, 15, 0], true); settle();
+        assert.equal(browser.frames.size, 1);
+        browser.motion.setMatches(true); settle();
+        assert.equal(browser.frames.size, 0);
+        assertRadii([139, 69.5, 0, 34.75, 104.25, 0]);
+        browser.motion.setMatches(false); settle();
+        assert.equal(browser.frames.size, 0, 'disabling reduced motion does not replay');
+        radar.setValues([20, 10, 0, 5, 15, 0], true); settle();
+        assert.equal(browser.frames.size, 1);
+      } finally {
+        await destroyHarness(radar);
+        assert.equal(browser.frames.size, 0, 'unmount cancels pending frames');
+        assert.equal(browser.motion.listeners.size, 0);
+        browser.restore();
+      }
+    });
 
     function selectTab(id) {
       target.querySelector(`#tab-${id}`).click();
@@ -385,9 +440,17 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     settle();
     assertDetail(response, chartSession, 0);
     const detail = target.querySelector('.channel-detail');
-    const heading = detail.querySelector('.chart-heading');
+    let heading = detail.querySelector('.chart-heading');
     assert.equal(document.activeElement, heading);
     assert.equal(detail.querySelectorAll('.step').length, 8);
+    const maximumLabel = target.querySelector('.center-mark').getAttribute('aria-label');
+    marker.click(); settle();
+    assert.equal(detail.hidden, true);
+    assert.equal(document.activeElement, marker);
+    marker.click(); await new Promise(setImmediate); settle();
+    assertDetail(response, chartSession, 0);
+    heading = detail.querySelector('.chart-heading');
+    assert.equal(target.querySelector('.center-mark').getAttribute('aria-label'), maximumLabel);
     const mainSwitch = target.querySelector('#reception-toggle');
     mainSwitch.click();
     settle();
@@ -417,6 +480,10 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     await new Promise(setImmediate);
     settle();
     assertDetail(response, chartSession, 0, column);
+    assert.equal(marker.getAttribute('aria-pressed'), 'true');
+    marker.click(); await new Promise(setImmediate); settle();
+    assertDetail(response, chartSession, 0);
+    cell.click(); await new Promise(setImmediate); settle();
     target.querySelector('.channel-detail .detail-heading button').click();
     settle();
     assert.equal(target.querySelector('.channel-detail').hidden, true);

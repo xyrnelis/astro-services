@@ -1,6 +1,9 @@
 # Channel charts and compact entry
 
-Status: new feature implemented; keyboard, responsive and visual review pending.
+Status: channel charts and radar replacement implemented; focused behavior
+verification passes. User visual review completed; keyboard and responsive review remain pending.
+
+Radar appearance and entrance: [radar UI requirements](08-channel-radar-ui.md).
 
 ## Scope
 
@@ -75,13 +78,29 @@ display data and do not implement calculation rules.
   for the selected settings, without changing calculation logic or data.
 - The Channels page includes a calculation settings toggle. Settings are collapsed initially and retain their selections when
   opened or closed.
-- Chart panels and the selection-driven calculation detail panel use the shared stellar frame, Miratrix headings and 14 px medium captions. The constellation uses the secondary accent. The stacked legend colors its glyphs.
+- The stacked chart and calculation detail panel retain the shared stellar
+  frame, Miratrix headings and 14 px medium captions. The unframed radar is owned by
+  [radar UI requirements](08-channel-radar-ui.md). The stacked legend colors its glyphs.
 - Use a common scale for all stacked rows. Preserve channel order, names,
   values and glyphs; do not rely on color alone to identify a channel.
 - Selecting a constellation marker or stacked row opens a detail panel for
   that source channel. Selecting a stacked segment opens the same panel for
   that source and target. Display the corresponding total and contributing
   entries, including applicable reception and boundary contributions.
+- Radar interaction: activating a channel opens the same source-total
+  breakdown. Activating its already-selected source-total control clears the
+  selection and closes the panel. A source-target selection from the stacked
+  chart switches to source-total detail when that radar channel is activated.
+  Stacked row/segment behavior and the existing close action remain unchanged.
+  Radar selection never changes totals or the maximum indicator. Settings
+  update the supplied values and open detail consistently; a new calculation
+  clears the response-scoped selection as before.
+- Radar selection states: with no detail or another source selected,
+  activation opens that channel's source-total detail; with its source-total
+  detail selected, activation clears it; with its source-target detail selected,
+  activation switches to source-total detail. Highlight and pressed state track
+  the selected source in either detail mode. Settings preserve source/target
+  selection and focus while updating totals and entries immediately.
 - The panel is a new presentation of the existing step-by-step calculation:
   retain the existing step order, headings, reasons, repeated entries and
   applicable empty-step messages. Filtering to a source-target pair must not
