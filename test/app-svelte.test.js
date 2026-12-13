@@ -161,9 +161,18 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       const roles = Array.from(styles).filter((role) => role.startsWith('--'));
       return Object.fromEntries([...roles, 'color-scheme'].map((role) => [role, styles.getPropertyValue(role)]));
     };
+    const luminance = (hex) => {
+      const channels = hex.slice(1).match(/.{2}/g).map((value) => parseInt(value, 16) / 255)
+        .map((value) => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4);
+      return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
+    };
+    const contrastRatio = (foreground, background) => {
+      const values = [luminance(foreground), luminance(background)].sort((a, b) => b - a);
+      return (values[0] + 0.05) / (values[1] + 0.05);
+    };
     const darkColors = rootColors();
-    assert.equal(darkColors['--background'].toUpperCase(), '#10101A');
-    assert.equal(darkColors['--sky-background'].replace(/,\s*/g, ','), 'radial-gradient(ellipse at 68% 55%,#1d102c 0%,transparent 61%),#0d0915');
+    assert.equal(darkColors['--background'].toUpperCase(), '#100C19');
+    assert.equal(darkColors['--sky-background'].replace(/,\s*/g, ','), 'radial-gradient(ellipse at 68% 55%,var(--theme-wash) 0%,transparent 61%),var(--background)');
     assert.equal(darkColors['color-scheme'], 'dark');
     assert.ok(Object.keys(darkColors).length >= 25);
     for (const id of ['light', 'dark', 'light']) {
@@ -173,8 +182,21 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.equal(document.documentElement.dataset.theme, id);
       const currentColors = rootColors();
       assert.equal(currentColors['--accent-primary'], `var(--accent-${id === 'light' ? 'reddi' : 'fiola'})`);
-      for (const role of ['--background', '--sky-background', '--sky-star', '--sky-star-bright', '--sky-star-glow', '--surface', '--field', '--text', '--text-muted', '--border', 'color-scheme']) {
+      for (const role of ['--sky-background', '--sky-star', '--sky-star-bright', '--sky-star-glow', '--text', '--text-muted', '--border', '--nav-track-surface', '--selection-glow', 'color-scheme']) {
         assert.equal(currentColors[role], darkColors[role], role);
+      }
+      const palette = id === 'light'
+        ? ['#170C12', '#371625', '#23141C', '#2C1A24', '#FFB1C2', '#E65D5D', '#6247AA']
+        : ['#100C19', '#241537', '#1B1525', '#241C31', '#DCB4FF', '#6247AA', '#E65D5D'];
+      const roles = ['--background', '--theme-wash', '--surface', '--field', '--accent-secondary', '--nav-gradient-start', '--nav-gradient-end'];
+      roles.forEach((role, index) => assert.equal(currentColors[role].toUpperCase(), palette[index], role));
+      assert.equal(currentColors['--on-primary'], currentColors['--background']);
+      const primary = currentColors[id === 'light' ? '--accent-reddi' : '--accent-fiola'];
+      assert.ok(contrastRatio(currentColors['--on-primary'], primary) >= 4.5, `${id} primary contrast`);
+      for (const surface of ['--background', '--surface', '--field']) {
+        for (const text of ['--text', '--text-muted']) {
+          assert.ok(contrastRatio(currentColors[text], currentColors[surface]) >= 4.5, `${id} ${text}/${surface} contrast`);
+        }
       }
       assert.equal(target.querySelector('.site-starfield'), serverBackdrop);
       assert.deepEqual([...serverBackdrop.children], serverStars);
@@ -193,7 +215,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(window.getComputedStyle(document.documentElement).getPropertyValue('--field'), '#010203');
     app.setTheme('dark');
     settle();
-    assert.equal(window.getComputedStyle(document.documentElement).getPropertyValue('--field').toUpperCase(), '#242134');
+    assert.equal(window.getComputedStyle(document.documentElement).getPropertyValue('--field').toUpperCase(), '#241C31');
     app.setTheme('light');
     settle();
     contrast.remove();

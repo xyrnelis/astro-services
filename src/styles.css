@@ -1,28 +1,32 @@
-/* Shared dark surfaces; the light identity has a test red accent below. */
+/* Fiola and Reddi use distinct dark palettes; theme IDs remain compatible. */
 :root,
 :root[data-theme='dark'],
 :root[data-theme='light'] {
   color-scheme: dark;
-  --accent-fiola: #6247AA;
-  --accent-reddi: #e65d5d;
+  --accent-fiola: #A06CD5;
+  --accent-reddi: #FF7185;
   --accent-primary: var(--accent-fiola);
-  --accent-secondary: #A06CD5;
+  --accent-secondary: #DCB4FF;
   --accent-tertiary: var(--accent-reddi);
   --radar-accent: #A06CD5;
   --radar-wash: #241537;
-  --background: #10101A;
-  --sky-background: radial-gradient(ellipse at 68% 55%, #1d102c 0%, transparent 61%), #0d0915;
+  --background: #100C19;
+  --theme-wash: #241537;
+  --nav-track-surface: #10101A;
+  --nav-gradient-start: #6247AA;
+  --nav-gradient-end: #E65D5D;
+  --sky-background: radial-gradient(ellipse at 68% 55%, var(--theme-wash) 0%, transparent 61%), var(--background);
   --sky-star: #e8e8ec;
   --sky-star-bright: #fff;
   --sky-star-glow: radial-gradient(circle, rgb(255 255 255 / .54), rgb(215 221 239 / .24) 30%, rgb(215 221 239 / 0) 72%);
-  --surface: #1B1928;
-  --field: #242134;
+  --surface: #1B1525;
+  --field: #241C31;
   --text: #F5F1FC;
   --text-muted: #BDB5D0;
   --border: #827895;
   --page-gutter: clamp(16px, 2.5vw, 48px);
   --page-section-gap: clamp(20px, 2.5vw, 32px);
-  --details-grid-color: rgb(150 109 193 / .05);
+  --details-grid-color: rgb(150 109 193 / .03);
   --details-wash-color: rgb(57 37 77 / .2);
   --details-divider-color: rgb(120 91 159 / .56);
   --details-divider-color-narrow: rgb(120 91 159 / .48);
@@ -41,7 +45,7 @@
   --selection-glow-radius: 4px;
   --selection-shadow: 0 0 calc(2 * var(--selection-glow-radius)) var(--selection-glow);
   --score-boundary: var(--highlight-element);
-  --on-primary: #fff;
+  --on-primary: #100C19;
   --on-secondary: #000;
   --on-tertiary: #fff;
   --matrix-highest: var(--accent-primary);
@@ -59,7 +63,20 @@
   --popover-shadow: 0 5px 16px color-mix(in srgb, var(--background) 60%, transparent);
 }
 
-:root[data-theme='light'] { --accent-primary: var(--accent-reddi); --accent-tertiary: var(--accent-fiola); --on-primary: #000; --radar-accent: #FF7185; --radar-wash: #371625; }
+:root[data-theme='light'] {
+  --accent-primary: var(--accent-reddi);
+  --accent-secondary: #FFB1C2;
+  --accent-tertiary: var(--accent-fiola);
+  --background: #170C12;
+  --theme-wash: #371625;
+  --surface: #23141C;
+  --field: #2C1A24;
+  --on-primary: #170C12;
+  --nav-gradient-start: #E65D5D;
+  --nav-gradient-end: #6247AA;
+  --radar-accent: #FF7185;
+  --radar-wash: #371625;
+}
 
 @font-face {
   font-family: Miratrix;
@@ -303,8 +320,8 @@ button, a, input, select, summary { transition: color 150ms, background-color 15
 .natal-details .receptions + .receptions { margin-top: 18px; }
 
 :root[data-theme='light'] {
-  --details-grid-color: color-mix(in srgb, var(--accent-primary) 16%, transparent);
-  --details-wash-color: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  --details-grid-color: color-mix(in srgb, var(--accent-primary) 4%, transparent);
+  --details-wash-color: color-mix(in srgb, var(--accent-primary) 1%, transparent);
   --details-divider-color: color-mix(in srgb, var(--accent-primary) 56%, transparent);
   --details-divider-color-narrow: color-mix(in srgb, var(--accent-primary) 48%, transparent);
 }

@@ -5,7 +5,7 @@
 
 ## Purpose and references
 
-Apply the approved Astro Editorial design with switchable purple and red accents over its dark palette to the existing channel calculator and establish reusable presentation foundations for future Astro Services tools. Preserve the existing calculation capabilities and Russian UI language. This feature covers visual presentation; the laboratory's editing and review tools are not production features.
+Apply the approved Astro Editorial design with switchable Fiola purple and Reddi red dark palettes to the existing channel calculator and establish reusable presentation foundations for future Astro Services tools. Preserve the existing calculation capabilities and Russian UI language. This feature covers visual presentation; the laboratory's editing and review tools are not production features.
 
 - **[R1]** [Visual Laboratory v4](references/astro-ui-prototype-v4.html): approved visual reference; use its fresh default state for reproducible inspection. Its delivered default application preview defines the visual reference. A browser's saved review can override that state.
 - **[R2]** [Existing channel calculation](00-channel-calculation.md): baseline result and ranking semantics.
@@ -38,7 +38,7 @@ Apply the approved Astro Editorial design with switchable purple and red accents
 - **AS-01:** Given a 1920 px desktop viewport, the workspace spans the viewport without an 1180 px cap; content and decorative edges follow the shared boundaries in [channel charts](06-channel-charts-and-compact-entry.md#natal-results-layout).
 - **AS-02:** Given the default dark theme, when inspecting rendered controls and panels, their roles resolve to DT-01 and DT-02; typography resolves to DT-03 (FR-01–FR-02).
 - **AS-03:** Given 390 px and 850 px viewports, when the same screen is opened, content reflows and long labels remain readable; a wide table can scroll inside its own container (FR-06).
-- **AS-25:** Given a theme is selected, its accent follows DT-01 and the remaining semantic colors and native-control appearance retain the dark palette. Changing theme preserves the visible product information, selections, disclosures and focus (FR-25).
+- **AS-25:** Given a theme is selected, its semantic colors follow DT-01 and native controls retain a dark appearance. Changing theme preserves the visible product information, selections, disclosures and focus (FR-25).
 - **AS-04:** Given missing display fonts, when the page loads, labels and controls remain visible, usable and within their containers (FR-02).
 
 ## Requirements *(mandatory)*
@@ -48,7 +48,7 @@ Apply the approved Astro Editorial design with switchable purple and red accents
 The design-rule category replaces Business Rules for this presentation-only feature. These requirements describe presentation for every existing feature. Current application content and interactions provide the preservation baseline; feature documents provide context. Any disagreement is recorded in the implementation plan for separate resolution.
 
 - **DR-01:** Preserve existing information and interactions, including Russian labels, input modes, help and empty states, except where an approved feature explicitly changes their presentation. Current code determines this content baseline; this specification determines its visual treatment and semantic HTML. Presentation components display supplied information and expose user actions without knowing calculation algorithms, providers, caches or internal data structures. Do not replace real content with prototype examples.
-- **DR-02:** Support `dark` and `light` theme identities under FR-25. The `dark` identity uses the approved purple accent and `light` uses a temporary red accent for comparison; both retain dark surfaces. A fully distinct light palette, saved preferences and automatic system-theme selection require a separately approved task. Visual laboratory controls, review checkboxes, JSON import/export and font-upload controls remain outside production scope.
+- **DR-02:** Support `dark` and `light` theme identities under FR-25. The `dark` identity uses the Fiola palette and `light` uses the Reddi palette; both retain dark surfaces. A fully distinct light palette, saved preferences and automatic system-theme selection require a separately approved task. Visual laboratory controls, review checkboxes, JSON import/export and font-upload controls remain outside production scope.
 - **DR-03:** Use one shared source of semantic design tokens; components consume role tokens, not independent copies of palette values.
 - **DR-04:** Maintain legibility on every rendered surface. Proposed measurable accessibility gate: at least 4.5:1 for ordinary text, 3:1 for large text and meaningful control boundaries; verify state and accent foregrounds against their actual backgrounds. Use text/symbols in addition to color for meaning.
 - **DR-05:** The user's private browser review/export is unavailable. Use the delivered v4 defaults where no explicit choice is recorded; do not treat unselected laboratory variants as individually approved production requirements. A future supplied review JSON requires reconciliation as a separate design change.
@@ -65,7 +65,7 @@ The design-rule category replaces Business Rules for this presentation-only feat
   centered tabs. Keep theme and updates controls available on mobile. At wider
   widths, place the actions beside the tabs without overlap.
 
-- **FR-25:** The presentation layer MUST support changing between `dark` and `light` without reloading the page or changing displayed product data, form selections, expanded content or focus. Start in `dark`. Provide an accessible top-navigation switch with a distinct icon and current theme name: `Фиола` when off selects `dark`; `Редди` when on selects `light`. The initial selection is `dark`. The `light` theme overrides the primary and tertiary accents as specified in DT-01; other base roles remain shared and derived roles update accordingly. Theme changes apply consistently to controls, native fields, tables, feedback, icons and decorative graphics. Typography, layout and motion preferences remain common to both themes. Future palettes must use the same semantic roles and pass the same accessibility checks.
+- **FR-25:** The presentation layer MUST support changing between `dark` and `light` without reloading the page or changing displayed product data, form selections, expanded content or focus. Start in `dark`. Provide an accessible top-navigation switch with a distinct icon and current theme name: `Фиола` when off selects `dark`; `Редди` when on selects `light`. The initial selection is `dark`. The `light` theme overrides the roles specified in DT-01; shared roles remain available and derived roles update accordingly. Theme changes apply consistently to controls, native fields, tables, feedback, icons and decorative graphics. Typography, layout and motion preferences remain common to both themes. Future palettes must use the same semantic roles and pass the same accessibility checks.
 
 ### Design Tokens
 
@@ -73,15 +73,16 @@ These named groups own the shared visual values. Names are semantic documentatio
 
 #### DT-01: Semantic palette
 
-- `accent-primary`: `#6247AA`
-- `accent-secondary`: `#A06CD5`
-- `accent-tertiary`: `#FF7185`
-- `background`: `#10101A`
-- `sky-background`: `radial-gradient(ellipse at 68% 55%, #1d102c 0%, transparent 61%), #0d0915`; shared full-viewport backdrop, identical in both themes.
+- `accent-fiola`: `#A06CD5`; `accent-reddi`: `#FF7185`.
+- `accent-primary`: `accent-fiola`
+- `accent-secondary`: `#DCB4FF`
+- `accent-tertiary`: `accent-reddi`
+- `background`: `#100C19`; `theme-wash`: `#241537`.
+- `sky-background`: `radial-gradient(ellipse at 68% 55%, var(--theme-wash) 0%, transparent 61%), var(--background)`; persistent full-viewport backdrop whose colors follow the theme.
 - `sky-star`: `#e8e8ec`; `sky-star-bright`: `#fff`.
 - `sky-star-glow`: `radial-gradient(circle, rgb(255 255 255 / .54), rgb(215 221 239 / .24) 30%, rgb(215 221 239 / 0) 72%)`.
-- `surface`: `#1B1928`
-- `field`: `#242134`
+- `surface`: `#1B1525`
+- `field`: `#241C31`
 - `text`: `#F5F1FC`
 - `text-muted`: `#BDB5D0`
 - Use `text` for headings and birth-form labels; use `text-muted` for less
@@ -116,19 +117,25 @@ These named groups own the shared visual values. Names are semantic documentatio
   the bright border and glow as their focus indicator without a second outline.
 - `score-boundary`: uses `highlight-element` for boundary-related scores.
 
-This palette is the shared base definition. For `light`, set `accent-primary` to `#FF7185` and `accent-tertiary` to `#6247AA`; derived roles follow them. Both themes retain dark native-control appearance. Separate semantic roles may resolve to the same color. Preserve role identity to allow independent future changes. The original 17-color exploratory palette remains in R1; it is not an additional active production palette.
+Fiola (`dark`) uses the base definition above. Reddi (`light`) overrides:
+
+- `accent-primary`: `accent-reddi`; `accent-secondary`: `#FFB1C2`; `accent-tertiary`: `accent-fiola`.
+- `background`: `#170C12`; `theme-wash`: `#371625`; `surface`: `#23141C`; `field`: `#2C1A24`.
+- `nav-gradient-start` / `nav-gradient-end`: `#6247AA` / `#E65D5D` in Fiola, reversed in Reddi.
+
+Both themes use `on-primary: background`, `on-secondary: #000` and `on-tertiary: #fff`. Both use `nav-track-surface: #10101A` for the navigation track and tab interiors. Radar colors remain `#A06CD5` / `#241537` in Fiola and `#FF7185` / `#371625` in Reddi for accent/wash. Selection glow, text, borders, status, scores, chart series and fixed-star colors stay shared. Entry animation reference colors remain fixed under [GT-04](04-design-system-part-3.md#gt-04-entry-zodiac-reference). Derived roles follow their inputs; preserve each role's identity. Both themes retain dark native controls.
 
 #### DT-02: Derived color roles
 
-- Primary action and selected navigation fill: `accent-primary`; secondary navigation hover: `accent-secondary`.
+- Primary action fill: `accent-primary`; navigation outline/glow uses the theme navigation gradient.
 - Default surfaces: `surface`; fields and total cells: `field`; secondary controls use field fill and border.
 - Matrix highest fill: `accent-primary`; runner-up: 25% primary accent mixed into `surface` in sRGB.
-- On-accent text: choose the higher-contrast black or white foreground for each accent. Current values resolve to black on primary and white on secondary/tertiary.
+- On-accent text uses the explicit `on-primary`, `on-secondary` and `on-tertiary` roles in DT-01.
 - On-highlight score suffixes: derive contrast-safe variants of the respective score role against the fill. Retain origin text; do not force a low-contrast raw accent into a cell.
 - Focus indicator: `status-info`, 2 px outline with 3 px offset (R1).
 - Disabled text: `text-muted`; reduce control opacity to 55% where appropriate, keeping its label readable.
 
-Calculated checks for the fixed palette (sRGB relative luminance): text/background 16.98:1; text/surface 15.51:1; muted/field 7.96:1; border/field 3.78:1; error/surface 7.32:1; success/surface 10.84:1; info/surface 10.03:1. These checks do not replace testing composite or highlighted states.
+Primary action text must reach 4.5:1 against its fill in both themes. Verify text on solid surfaces and fields alongside this check. Calculated solid-color checks do not replace visual review of composite, focused or highlighted states.
 
 #### DT-03: Typography
 

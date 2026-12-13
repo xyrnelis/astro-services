@@ -84,8 +84,8 @@ display data and do not implement calculation rules.
   extra space between them; wrap within the available width. Boundary metadata
   remains on its own line below the pair.
 - A single decoration-only wash and 18 px grid fade independently along both
-  axes. The violet theme uses the supplied prototype colors; the red theme
-  derives colors from semantic accents. Mask only the pseudo-element and
+  axes. Fiola uses the prototype violet grid color at 3% opacity;
+  Reddi uses its primary accent at 4% for the grid and 1% for the wash. Mask only the pseudo-element and
   use a radial wash fallback when intersecting masks are unsupported.
 - Retain the approximate-time warning for cosmograms. Do not display example
   data or derive new calculation outcomes for the presentation.
