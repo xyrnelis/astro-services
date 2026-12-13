@@ -96,10 +96,13 @@ These named groups own the shared visual values. Names are semantic documentatio
 - `status-info`: `#A0C8FF`
 - `score-reception`: `#83DFB4`
 - `highlight-element`: `#D4B5FF`; shared lavender for highlighted elements.
-- Selected chart-label and compact buttons use `text` for content
-  and outline, with a `highlight-element` glow. Compact disclosure buttons,
-  including “Что нового”, use this treatment while expanded. Hover and keyboard
-  focus remain independent states; disabled controls do not receive selection glow.
+- Primary buttons use `theme-wash` fill, muted text and a bright outline.
+  Button glow uses `highlight-element`: 4 px blur at 25% opacity by default;
+  hover (where supported), pressed, selected/expanded and keyboard focus use
+  `text` and an 8 px glow at 50%. Submit buttons have no persistent selection.
+  This covers chart labels, compact disclosures such as “Что нового”, and
+  calculation settings. Disabled buttons have muted text, 55% opacity and no glow.
+- All checkboxes and small help buttons use reusable components and shared small-control defaults, including Personality Core and birth-form controls. Center checkbox labels and help buttons vertically. Checkbox hover uses the checked border/glow without changing its value.
 - Navigation tabs retain their separate accent-gradient outline and glow.
 - Selection glow follows the component outline without casting shadows from text.
 - Do not clip open popovers or their entrance animation to a rectangular box;
@@ -112,10 +115,10 @@ These named groups own the shared visual values. Names are semantic documentatio
   dropdown/help/news surfaces use the shared selection treatment. Selected list
   options use its outline; keyboard/pointer-active options have an independent
   dashed indicator. Disabled controls retain their disabled appearance.
-- Match glow spread across rectangular and cut-corner controls: a 4 px
-  drop-shadow blur corresponds to an 8 px box-shadow blur. Focused fields use
-  the bright border and glow as their focus indicator without a second outline.
-- `score-boundary`: uses `highlight-element` for boundary-related scores.
+- Match glow spread across rectangular, cut-corner and SVG controls: a 4 px
+  drop-shadow blur corresponds to an 8 px box-shadow blur. Apply glow only to
+  visible chrome. Keyboard focus uses selection styling without a separate outline.
+- `score-boundary`: uses `highlight-element` for boundary-related scores. Personality Core supplemental counts use `accent-secondary` to follow the active theme.
 
 Fiola (`dark`) uses the base definition above. Reddi (`light`) overrides:
 
@@ -127,15 +130,15 @@ Both themes use `on-primary: background`, `on-secondary: #000` and `on-tertiary:
 
 #### DT-02: Derived color roles
 
-- Primary action fill: `accent-primary`; navigation outline/glow uses the theme navigation gradient.
+- Primary action fill: `theme-wash`; navigation outline/glow uses the theme navigation gradient.
 - Default surfaces: `surface`; fields and total cells: `field`; secondary controls use field fill and border.
 - Matrix highest fill: `accent-primary`; runner-up: 25% primary accent mixed into `surface` in sRGB.
 - On-accent text uses the explicit `on-primary`, `on-secondary` and `on-tertiary` roles in DT-01.
 - On-highlight score suffixes: derive contrast-safe variants of the respective score role against the fill. Retain origin text; do not force a low-contrast raw accent into a cell.
-- Focus indicator: `status-info`, 2 px outline with 3 px offset (R1).
+- Focus indicator: shared selection glow and the applicable selected-control border; no additional focus outline.
 - Disabled text: `text-muted`; reduce control opacity to 55% where appropriate, keeping its label readable.
 
-Primary action text must reach 4.5:1 against its fill in both themes. Verify text on solid surfaces and fields alongside this check. Calculated solid-color checks do not replace visual review of composite, focused or highlighted states.
+Primary action text (`text-muted` at rest, `text` during interaction) must reach 4.5:1 against `theme-wash` in both themes. Verify text on solid surfaces and fields alongside this check. Calculated solid-color checks do not replace visual review of composite, focused or highlighted states.
 
 #### DT-03: Typography
 
@@ -143,13 +146,13 @@ Primary action text must reach 4.5:1 against its fill in both themes. Verify tex
 
 - Display and navigation family: Miratrix. Angry is an earlier explored family, inactive in the approved application composition.
 - Shared result headings use three Miratrix styles: level 1 at 42 px / 1.13,
-  with 0.04em letter spacing; level 2 at 26 px / 1.25 and level 3 at 20 px / 1.3,
+  with 0.04em letter spacing; level 2 at 28 px / 1.25 and level 3 at 20 px / 1.3,
   both with 0.1em letter spacing. Each level owns size, line height and tracking.
-  Bottom margins are 24 px, 20 px and 16 px for levels 1, 2 and 3 respectively.
-  Apply these across
-  natal and channel results. The entry-card title and form labels retain their
-  separate compact-entry typography.
-- Body family: Manrope; base 14 px / 1.5; longer paragraphs may use 1.55–1.6.
+  Heading bottom margins follow the responsive spacing roles in DT-04.
+  Apply these across natal and channel results. The Entry title “Натальная карта”
+  uses a semantic H2 and the shared level-two style. Form labels retain their
+  compact-entry typography.
+- Body family: Manrope; default informational text is 16 px / 1.5 (24 px lines). Planet and sign symbols share a 22 px square box, centered vertically beside text with 4 px clearance. Compact labels/captions and chart geometry retain their own sizing.
 - Technical family: IBM Plex Mono for numbers, dates, times, coordinates, degrees, scores, technical labels and captions.
 - Large page heading: Miratrix, fluid `clamp(34px, 5.3vw, 76px)`, line-height 1.13 in the display treatment; mobile 34 px. Verify font rendering with the delivered font.
 - Card heading: 24 px / 1.25; secondary card titles may use 20 px / 1.3.
@@ -164,11 +167,14 @@ Primary action text must reach 4.5:1 against its fill in both themes. Verify tex
 
 #### DT-04: Layout and geometry
 
-- All-page horizontal content and navigation inset: `clamp(16px, 2.5vw, 48px)`. Desktop application section gap: 16 px.
-- Default v4 density: 12 px; panel padding: density + 6 px (18 px); table vertical cell padding: density × 0.65; horizontal cell padding: 7 px.
+- All-page horizontal content and navigation inset: `clamp(16px, 2.5vw, 48px)`.
+- Vertical spacing uses a configurable base unit and shared page, card, heading and navigation roles. Cards use the same `panel-padding-block`; `inner-section-gap` separates content within cards, and the larger `section-gap` separates outer sections/cards. No per-card overrides.
+- Both gaps and card padding are centrally configurable for narrow, desktop, short desktop (up to 760 px tall) and extra-short desktop (up to 640 px tall). Header top padding, logo-to-navigation gap and page vertical padding all use `section-gap` directly, so they remain equal in every viewport preset and workspace screen.
+- Heading margins for levels 1/2/3 are 6/5/4 units, reduced to 5/4/3 on short desktop windows. Control heights, small controls, validation space and chart geometry retain their own sizing.
+- Table cell vertical padding is 7.8 px on desktop and 5.2 px on mobile; horizontal padding is 7 px.
 - Default bordered UI radius: `radius-base`, 8 px. Cut-1 rounds all four corners.
-- Small checkbox controls use `radius-small-control`, 2 px, independently of
-  the radius of larger fields and buttons.
+- Checkboxes and help buttons use the shared small-control radius settings,
+  independently of larger fields and buttons.
   Cut-2 cuts top-left and bottom-right diagonally and rounds only the remaining
   two corners to 8 px; diagonal transitions are softened by approximately 6 px.
   Use cut-2 for “Что нового” and its panel. The house-system dropdown and list use cut-1.
@@ -177,8 +183,9 @@ Primary action text must reach 4.5:1 against its fill in both themes. Verify tex
   contour with their border thickness subtracted. Chart geometry, stars and
   loading indicators retain their semantic shapes.
 - Panel outline: 1 px solid `border`; entry control sizing follows [compact entry](06-channel-charts-and-compact-entry.md).
-- Desktop navigation: 12 px vertical padding and min-height 110 px, allowing wrapping; horizontal padding follows the content inset.
-- Mobile v4 reference: 12 px content/navigation inset, 8 px density, one-column form and summaries; compact logo per part 3.
+- Navigation uses the shared outer section gap above the logo and between the logo and controls; height follows wrapped content. Horizontal padding follows the shared inset.
+- Separate the theme/updates controls from the workspace tabs using the configurable navigation tools gap horizontally, capped at 32 px when stacked. The updates panel opens 8 px below its trigger, left-aligned; constrain its width to the remaining viewport space. Category labels use a translucent primary-accent background.
+- Mobile layout uses one-column form and summaries, the shared horizontal inset and the compact logo from part 3.
 - Tablet reference: single-column top area and summaries; retain comfortable text sizes. No simulated-device width cap is used in production.
 
 ### Key Entities

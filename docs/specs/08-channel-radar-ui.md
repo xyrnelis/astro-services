@@ -26,8 +26,8 @@ unavailable. No demo appearance, behavior, or timing has been independently veri
   gradient, tie display and score replace those treatments.
 - Repeated activation previously kept detail open. The requested clear action
   is an explicit functional change recorded in the channel-charts owner.
-- The stellar frame and secondary-accent requirement has a radar exception.
-  The channel-charts owner links here; other panels retain their existing styling.
+- The radar uses the shared stellar grid card. Its plotted accent and wash
+  remain radar-specific; the channel-charts owner defines card/header placement.
 - Shared colors, typography, cut-corner controls and accessibility already have
   owners in the [design system](04-design-system.md). Reuse those rules; local
   geometry, state differences and timing belong here. Background ownership
@@ -44,9 +44,8 @@ unavailable. No demo appearance, behavior, or timing has been independently veri
 
 ## Layout and local wash
 
-- Remove the radar's outer border, opaque surface and card shadow. Retain a
-  transparent alignment/spacing wrapper and the existing heading and caption.
-  Allow outline glows to extend beyond the wrapper without clipping.
+- Render the radar inside a shared stellar grid card, with “Баланс каналов”
+  and the existing caption inside the card above the chart.
 - Keep stationary page stars visible. Do not mount the animated Entry scene.
 - Place one decorative, pointer-transparent radial wash behind the chart,
   outside the data fill. Its oval has inset -1% and 50% corner radius.
@@ -103,16 +102,14 @@ unavailable. No demo appearance, behavior, or timing has been independently veri
 - Glyph size: 20 reference units; score: 15, with 5-unit glyph/score gap.
   Scores use IBM Plex Mono at normal weight. No visible planet names in buttons;
   accessible names contain the channel name and current score.
-- Rest: transparent, glyph and score use `--text-muted` (#BDB5D0), 1 px outline
-  using `--border` at 43% opacity.
-- Hover, only where supported: transparent, glyph and score use `--text`,
-  border at 88% opacity.
-- Pressed: briefly dim to 88% brightness; no movement, resizing or fill.
-- Selected: transparent, with the shared selected chart-label button treatment
-  in the [design system](04-design-system.md); solid 1.35 px outline, no gradient.
-- Keyboard focus: independent 1.25 px dashed outline about 3 reference units
-  outside the shape. Preserve focus and selection independently. Expose pressed
-  state and the controlled detail panel. Enter and Space activate like click.
+- Rest: transparent, glyph and score use `--text-muted`, with the shared default
+  button glow and the existing 1 px outline.
+- Hover (where supported), pressed, selected and keyboard focus use the shared
+  [button interaction treatment](04-design-system.md#dt-01-semantic-palette):
+  bright text, solid 1.35 px outline and emphasized glow; no movement or fill.
+- Keyboard focus uses the same visible treatment as selection without an extra
+  dashed frame. Focus and selection remain independent interaction states.
+  Expose pressed state and the controlled panel; Enter and Space activate like click.
 - Keep the existing detail-heading focus on opening and trigger restoration on
   close. Clearing via the radar keeps focus on its activated control.
 - Highlight and `aria-pressed` identify the selected source, including when a

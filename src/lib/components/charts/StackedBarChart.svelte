@@ -98,15 +98,16 @@
 </div>
 
 <style>
-  .stack { container: stack / inline-size; min-width: 0; }
-  .scale, .row { display: grid; grid-template-columns: minmax(112px, 26%) minmax(0, 1fr); gap: 2px 8px; align-items: center; }
-  .scale { color: var(--text-muted); font: .875rem var(--font-technical); grid-template-columns: minmax(112px, 26%) auto minmax(0, 1fr); }
+  .stack { --row-label-min-width: 150px; container: stack / inline-size; min-width: 0; }
+  .scale, .row { display: grid; grid-template-columns: minmax(var(--row-label-min-width), 26%) minmax(0, 1fr); gap: 2px 8px; align-items: center; }
+  .scale { color: var(--text-muted); font: .875rem var(--font-technical); grid-template-columns: minmax(var(--row-label-min-width), 26%) auto minmax(0, 1fr); }
   .scale::before { content: ''; }
   .scale span:last-child { text-align: right; }
   .row + .row { margin-top: 5px; }
   .row-label { display: flex; align-items: center; justify-content: space-between; gap: .25rem; min-width: 0; padding-inline: 6px; text-align: start; }
+  .row-label > .chart-value { flex: none; }
   .active .row-label { border-color: var(--accent-primary); }
-  .identity { display: flex; min-width: 0; align-items: center; gap: 3px; overflow-wrap: anywhere; }
+  .identity { display: flex; min-width: 0; align-items: center; gap: 3px; white-space: nowrap; overflow-wrap: normal; }
   .glyph { display: inline-flex; flex: none; }
   .glyph :global(.astro-symbol) { --astro-symbol-height: 15px; }
   .track { display: flex; isolation: isolate; min-width: 0; min-height: 44px; align-items: stretch; background-color: var(--field);
@@ -117,7 +118,14 @@
     background-size: calc(100% / var(--segment-units)) 100%; }
   .segment:first-child::before { border-start-start-radius: 4px; border-end-start-radius: 4px; }
   .segment:last-child::before { border-start-end-radius: 4px; border-end-end-radius: 4px; border-inline-end: 0; }
-  button.segment:hover::before, .segment[aria-pressed='true']::before { outline: 2px solid currentColor; outline-offset: -2px; }
+  button.segment::before { box-shadow: var(--control-shadow); transition: box-shadow 150ms ease; }
+  button.segment:is([aria-pressed='true'], :active, :focus-visible):not(:disabled)::before {
+    box-shadow: inset 0 0 0 1px var(--selection-outline), var(--selection-shadow);
+  }
+  @media (hover: hover) {
+    button.segment:hover:not(:disabled)::before { box-shadow: inset 0 0 0 1px var(--selection-outline), var(--selection-shadow); }
+  }
+  button.segment:focus-visible { box-shadow: none; }
   .segment:focus-visible { z-index: 1; }
   .segment-value { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 3px; overflow: hidden; max-width: 100%; font-size: 16px; }
   .empty { align-self: center; padding-inline: 8px; color: var(--text-muted); font-size: .875rem; }
@@ -126,7 +134,7 @@
   .legend .glyph { color: var(--segment-color); }
   @container segment (max-width: 48px) { .segment-value .glyph { display: none; } }
   @container segment (max-width: 20px) { .segment-value { visibility: hidden; } }
-  @container stack (max-width: 390px) {
+  @container stack (max-width: 560px) {
     .row { grid-template-columns: minmax(0, 1fr); }
     .scale { grid-template-columns: auto minmax(0, 1fr); }
     .scale::before { display: none; }

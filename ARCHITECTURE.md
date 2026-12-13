@@ -20,7 +20,8 @@ visual checks remain manual.
   from the calculation status held by `ChartSession`.
 - `src/lib/presentation/render.js` owns view-only matrix, award and position
   markup helpers. `ChannelResults` adapts cached results to two data-driven
-  chart components and a selection-driven award detail panel. The previous
+  chart components and a selection-driven award detail panel in one responsive
+  row. It observes available content width to stack complete rows when needed. The previous
   matrix/summary markup and renderer remain retained for a later decision.
   Score selection reads cached variants; it does not recalculate.
 - `ConstellationChart` renders the [channel radar](docs/specs/08-channel-radar-ui.md)
@@ -35,11 +36,12 @@ visual checks remain manual.
   not yet connected to a wheel component; layout and interaction remain planned.
 - `src/styles.css` and `static/` own theme tokens, local fonts, CSS, symbols and third-party notices.
 - Shared presentation components own non-sticky workspace navigation, brand
-  geometry, `SelectField`, `FieldFeedback` and `OptionGroup`. They consume
+  geometry, `Checkbox`, `HelpButton`, `SelectField`, `FieldFeedback` and `OptionGroup`. They consume
   presentation props; feature components retain session access and rules.
-- `presentation/patterns/` owns shared control sizes, field/panel surfaces,
-  compact controls and chart typography/selection treatments. Chart geometry
+- `presentation/patterns/` owns shared control sizes, responsive vertical spacing, field/panel surfaces,
+  compact controls, default small-control styling, informational text/symbol sizing and chart selection treatments. Chart geometry
   and icon dimensions remain local to the reusable chart components.
+  [`vertical-spacing.css`](src/lib/presentation/patterns/vertical-spacing.css) groups editable spacing roles and viewport presets; `--spacing-mode` identifies the active preset in DevTools.
 - `SiteStarfield` renders the persistent fixed-star backdrop during SSR and
   hydration. The root layout hides its stars after the active Entry Canvas's
   first paint and restores them on stop; its gradient remains mounted.

@@ -171,6 +171,10 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       return (values[0] + 0.05) / (values[1] + 0.05);
     };
     const darkColors = rootColors();
+    assert.ok(darkColors['--panel-padding-inline']?.trim(), 'Shared card padding must be configured');
+    assert.equal(darkColors['--information-font-size'], '16px');
+    assert.equal(darkColors['--information-line-height'], '1.5');
+    assert.equal(darkColors['--information-symbol-size'], '22px');
     assert.equal(darkColors['--background'].toUpperCase(), '#100C19');
     assert.equal(darkColors['--sky-background'].replace(/,\s*/g, ','), 'radial-gradient(ellipse at 68% 55%,var(--theme-wash) 0%,transparent 61%),var(--background)');
     assert.equal(darkColors['color-scheme'], 'dark');
@@ -193,6 +197,9 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.equal(currentColors['--on-primary'], currentColors['--background']);
       const primary = currentColors[id === 'light' ? '--accent-reddi' : '--accent-fiola'];
       assert.ok(contrastRatio(currentColors['--on-primary'], primary) >= 4.5, `${id} primary contrast`);
+      for (const text of ['--text-muted', '--text']) {
+        assert.ok(contrastRatio(currentColors[text], currentColors['--theme-wash']) >= 4.5, `${id} primary button ${text} contrast`);
+      }
       for (const surface of ['--background', '--surface', '--field']) {
         for (const text of ['--text', '--text-muted']) {
           assert.ok(contrastRatio(currentColors[text], currentColors[surface]) >= 4.5, `${id} ${text}/${surface} contrast`);
@@ -346,6 +353,47 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
 
     const screen = mountHarness(Harness, target, { showApp: true });
     settle();
+    await t.test('uses shared glow for primary focus and expanded compact controls', () => {
+      const primary = target.querySelector('.primary-button');
+      assert.equal(primary.hasAttribute('aria-pressed'), false);
+      assert.equal(primary.hasAttribute('aria-selected'), false);
+      assert.equal(window.getComputedStyle(primary).boxShadow, 'var(--control-shadow)');
+      primary.focus();
+      // JSDOM caches computed styles across focus changes until a DOM mutation.
+      primary.dataset.styleProbe = 'focused';
+      assert.equal(primary.matches(':focus-visible'), true);
+      assert.equal(window.getComputedStyle(primary).boxShadow, 'var(--selection-shadow)');
+      assert.equal(window.getComputedStyle(primary).outlineStyle, 'none');
+      primary.blur();
+      primary.disabled = true;
+      assert.equal(window.getComputedStyle(primary).boxShadow, 'none');
+      primary.disabled = false;
+      const news = target.querySelector('.bp-nav-news-button');
+      news.focus();
+      news.dataset.styleProbe = 'focused';
+      const focusedGlow = window.getComputedStyle(news).getPropertyValue('--control-state-glow');
+      news.blur();
+      const originalRect = news.getBoundingClientRect;
+      const originalWidth = window.innerWidth;
+      const left = originalWidth - 160;
+      news.getBoundingClientRect = () => ({ left });
+      news.click();
+      settle();
+      const newsPanel = target.querySelector('#header-news');
+      assert.equal(newsPanel.parentElement, news.parentElement);
+      assert.equal(newsPanel.style.maxWidth, '146px');
+      window.innerWidth = originalWidth + 100;
+      window.dispatchEvent(new Event('resize'));
+      settle();
+      assert.equal(newsPanel.style.maxWidth, '246px');
+      window.innerWidth = originalWidth;
+      news.getBoundingClientRect = originalRect;
+      assert.equal(news.getAttribute('aria-expanded'), 'true');
+      assert.equal(window.getComputedStyle(news).getPropertyValue('--control-state-glow'), focusedGlow);
+      assert.equal(window.getComputedStyle(news).boxShadow, 'none', 'shaped chrome owns the glow');
+      news.click();
+      settle();
+    });
     const screenBackdrop = target.querySelector('.site-starfield');
     const screenStars = [...screenBackdrop.children];
     const staticScene = screenBackdrop.outerHTML;
@@ -366,6 +414,72 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       { source: 'Synthetic', async calculate() { return { source: 'Synthetic', angles: null, positions: Object.fromEntries(PLANETS.map((planet, i) => [planet, { longitude: 5 + i * 30 }])) }; } },
     );
     const chartSession = screen.snapshot().session;
+    await t.test('keeps calculation loading in the submit button and omits entry-only metadata', async () => {
+      assert.doesNotMatch(target.querySelector('.birth-form-content').textContent, /Данные рождения/);
+      assert.equal(target.querySelector('#location-output'), null);
+      const settings = target.querySelector('.birth-settings-button');
+      settings.click();
+      await new Promise(setImmediate);
+      settle();
+      const heading = target.querySelector('#birth-data-title');
+      assert.equal(heading.textContent, 'Настройки карты');
+      assert.equal(document.activeElement, heading);
+      target.querySelector('.settings-done').click();
+      await new Promise(setImmediate);
+      settle();
+      assert.equal(target.querySelector('#birth-data-title'), null);
+      assert.equal(document.activeElement, settings);
+      const mode = target.querySelector('input[name="cosmogram"]');
+      assert.equal(mode.closest('label').textContent.trim(), 'Космограмма');
+      assert.equal(mode.closest('.time-input-field'), target.querySelector('.time-input-field'));
+      assert.equal(mode.closest('.birth-city-section'), null);
+      assert.equal(window.getComputedStyle(mode.closest('label')).position, 'absolute');
+      assert.equal(target.querySelector('input[name="city"]').labels[0].textContent.trim(), 'Город');
+      const mainPane = mode.closest('.birth-pane');
+      assert.equal(mainPane.querySelector('.field-feedback'), null);
+      target.querySelector('#birth-form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await new Promise(setImmediate);
+      settle();
+      assert.ok(target.querySelector('#date-feedback'));
+      assert.ok(target.querySelector('#time-feedback'));
+      const date = target.querySelector('input[name="date"]');
+      date.value = '1997-01-11';
+      date.dispatchEvent(new Event('input', { bubbles: true }));
+      target.querySelector('input[name="cosmogram"]').click();
+      settle();
+      assert.equal(mainPane.querySelector('.field-feedback'), null);
+      assert.equal(target.querySelector('#date-feedback'), null);
+      assert.equal(target.querySelector('#time-feedback'), null);
+      calculationControl.defer = true;
+      try {
+        const form = target.querySelector('#birth-form');
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        settle();
+        const button = form.querySelector('button[type="submit"]');
+        assert.equal(chartSession.loading, true);
+        assert.equal(button.disabled, true);
+        assert.equal(button.getAttribute('aria-busy'), 'true');
+        assert.equal(button.textContent.trim(), 'Рассчитываем…');
+        assert.ok(button.querySelector('.calculation-loader'));
+        assert.equal(target.querySelector('#status').textContent.trim(), '');
+        const calls = calculationCalls.length;
+        form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+        settle();
+        assert.equal(calculationCalls.length, calls);
+        calculationControl.pending.at(-1).resolve(response);
+        await new Promise(setImmediate);
+        settle();
+        assert.equal(button.disabled, false);
+        assert.equal(button.getAttribute('aria-busy'), 'false');
+        assert.equal(button.querySelector('.calculation-loader'), null);
+        assert.equal(button.textContent.trim(), 'Построить космограмму');
+        assert.ok(target.querySelector('#positions'));
+      } finally {
+        calculationControl.defer = false;
+        target.querySelector('#clear-form').click();
+        settle();
+      }
+    });
     await t.test('keeps canonical natal selection local to each session without changing calculation data', () => {
       const selectedSession = new ChartSession();
       const otherSession = new ChartSession();
@@ -415,6 +529,84 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(chartSession.selectedObjectId, null);
     chartSession.selectObject('Mars');
     settle();
+    assert.equal(target.querySelector('#panel-natal > .heading-1').hidden, true);
+    assert.equal(target.querySelector('.chart-placeholder').hidden, true);
+    const visibleNatalColumns = [...target.querySelector('.natal-overview').children].filter((node) => !node.hidden);
+    assert.equal(visibleNatalColumns.length, 2);
+    assert.ok(visibleNatalColumns[0].matches('.position-column'));
+    assert.ok(visibleNatalColumns[1].matches('.cusp-column'));
+    await t.test('keeps chart cards together and stacks the complete row below its minimum width', async () => {
+      const cards = target.querySelector('.channel-graphs');
+      let width = 1100;
+      Object.defineProperty(cards, 'clientWidth', { configurable: true, get: () => width });
+      const resize = (next) => {
+        width = next;
+        window.dispatchEvent(new Event('resize'));
+        settle();
+      };
+      try {
+        resize(1100);
+        assert.equal(cards.classList.contains('stacked'), false);
+        assert.equal(window.getComputedStyle(cards).alignItems, 'start');
+        selectTab('channels');
+        cards.querySelector('.marker-control').click();
+        await new Promise(setImmediate);
+        settle();
+        const detail = target.querySelector('.channel-detail');
+        assert.equal(detail.parentElement, cards);
+        const close = detail.querySelector('.detail-close-button');
+        assert.equal(close.getAttribute('aria-label'), 'Закрыть');
+        assert.equal(close.textContent.trim(), '');
+        assert.ok(close.querySelector('svg'));
+        assert.equal(close.closest('.detail-heading'), null);
+        assert.equal(close.parentElement, detail);
+        assert.equal(window.getComputedStyle(close).position, 'absolute');
+        assert.equal(cards.classList.contains('has-detail'), true);
+        assert.equal(cards.classList.contains('stacked'), false);
+        const shown = [...cards.children].filter((card) => !card.hidden);
+        assert.equal(shown.length, 3);
+        assert.ok(shown[0].matches('.channel-radar'));
+        assert.ok(shown[1].matches('.channel-composition'));
+        assert.ok(shown[2].matches('.channel-detail'));
+        resize(1023);
+        assert.equal(cards.classList.contains('stacked'), true);
+        resize(1024);
+        assert.equal(cards.classList.contains('stacked'), false);
+        detail.querySelector('.detail-close-button').click();
+        settle();
+        assert.equal(detail.hidden, true);
+        assert.equal(cards.classList.contains('has-detail'), false);
+        resize(651);
+        assert.equal(cards.classList.contains('stacked'), true);
+        resize(652);
+        assert.equal(cards.classList.contains('stacked'), false);
+      } finally {
+        delete cards.clientWidth;
+        window.dispatchEvent(new Event('resize'));
+        selectTab('natal');
+        settle();
+      }
+    });
+    await t.test('shares checkbox defaults and preserves Personality Core bindings', () => {
+      const checkboxes = [...target.querySelectorAll('input[type="checkbox"]')];
+      assert.ok(checkboxes.length > 3);
+      assert.ok(checkboxes.every((input) => input.classList.contains('small-checkbox')));
+      const coreInputs = [...target.querySelectorAll('.core-settings input')];
+      for (const [index, key] of ['dual', 'boundaries', 'receptions'].entries()) {
+        const initial = chartSession.coreOptions[key];
+        coreInputs[index].click();
+        settle();
+        assert.equal(chartSession.coreOptions[key], !initial);
+        assert.equal(coreInputs[index].checked, !initial);
+        const expected = document.createElement('div');
+        expected.innerHTML = renderPersonalityCoreSummary(response.calculation.core.variants[chartSession.coreKey]);
+        assert.equal(target.querySelector('[data-core-summary]').textContent, expected.textContent);
+        coreInputs[index].click();
+        settle();
+        assert.equal(chartSession.coreOptions[key], initial);
+      }
+      assert.ok(target.querySelectorAll('.small-help-button.option-group-help').length > 0);
+    });
     assert.equal(target.querySelector('#tab-channels').disabled, false);
     assert.equal(target.querySelector('.entry-hero').hidden, true);
     assertStaticBackground();
@@ -461,6 +653,9 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     await new Promise(setImmediate);
     settle();
     assertDetail(response, chartSession, 0);
+    assert.equal(window.getComputedStyle(marker).boxShadow, 'none', 'radar glow follows its SVG outline');
+    assert.equal(window.getComputedStyle(marker).getPropertyValue('--control-state-glow'), 'var(--selection-glow-color)');
+    assert.equal(marker.querySelector('.focus-outline'), null);
     const detail = target.querySelector('.channel-detail');
     let heading = detail.querySelector('.chart-heading');
     assert.equal(document.activeElement, heading);
@@ -506,7 +701,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     marker.click(); await new Promise(setImmediate); settle();
     assertDetail(response, chartSession, 0);
     cell.click(); await new Promise(setImmediate); settle();
-    target.querySelector('.channel-detail .detail-heading button').click();
+    target.querySelector('.channel-detail .detail-close-button').click();
     settle();
     assert.equal(target.querySelector('.channel-detail').hidden, true);
     assert.equal(document.activeElement, cell);
@@ -610,7 +805,8 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     await new Promise(setImmediate);
     settle();
     assert.equal(chartSession.status, 'Synthetic calculation error');
-    assert.match(target.querySelector('#location-output').textContent, /UTC/);
+    assert.equal(target.querySelector('#location-output'), null);
+    assert.doesNotMatch(target.querySelector('.birth-form-content').textContent, /UTC · 0\.0000, 0\.0000/);
     assert.equal(target.querySelector('#city-results').textContent.trim(), '');
     assert.equal(cityInput.getAttribute('aria-invalid'), 'false');
     const staleSearch = searchCity('Stale test city');

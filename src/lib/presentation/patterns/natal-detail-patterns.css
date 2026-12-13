@@ -1,12 +1,11 @@
 /* Typography and spacing for real natal details inside ContentColumns. */
-.natal-details { color: var(--text-muted); font-size: 16px; line-height: 23px; }
+.natal-details { color: var(--text-muted); font-size: var(--information-font-size); line-height: var(--information-line-height); }
 .natal-details .heading-3 { color: var(--text); }
 .natal-details .core-settings { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin-bottom: 20px; }
-.natal-details .core-settings label { font-size: 16px; line-height: 23px; min-height: 28px; gap: 8px; }
-.natal-details .core-settings input { width: 16px; height: 16px; }
+.natal-details .core-settings label { min-height: 28px; }
 .natal-details [data-core-summary] > p { margin: 0; }
 .natal-details .core-count, .natal-details .core-supplement,
-.natal-details .empty-receptions, .natal-details .pair-metadata { font-size: 14px; line-height: 20px; }
+.natal-details .empty-receptions, .natal-details .pair-metadata { font-size: var(--information-font-size); line-height: var(--information-line-height); }
 .natal-details .receptions ul { margin: 0; padding: 0; list-style: none; gap: 12px; }
 .natal-details .boundary-memberships { container: boundary-memberships / inline-size; }
 .natal-details .boundary-memberships ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 16px; }
@@ -17,19 +16,18 @@
   .natal-details .boundary-memberships ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 .natal-details .boundary-object { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; align-items: start; }
-.natal-details .boundary-object .astro-symbol { --astro-symbol-height: 1em; }
-.natal-details .boundary-symbol { display: flex; align-items: center; justify-content: center; height: 23px; font-size: 16px; color: var(--text-muted); }
+.natal-details .boundary-symbol { display: flex; align-items: center; justify-content: center; min-height: calc(var(--information-font-size) * var(--information-line-height)); font-size: var(--information-font-size); color: var(--text-muted); }
 .natal-details .boundary-symbol > .astro-symbol { display: block; flex: none; }
 .natal-details .boundary-content { min-width: 0; }
-.natal-details .boundary-name { font-size: 16px; line-height: 23px; }
-.natal-details .boundary-metadata { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--text-muted); font-size: 14px; line-height: 20px; }
+.natal-details .boundary-name { font-size: var(--information-font-size); line-height: var(--information-line-height); }
+.natal-details .boundary-metadata { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; color: var(--text-muted); font-size: var(--information-font-size); line-height: var(--information-line-height); }
 .natal-details .boundary-metadata > span { min-width: 0; overflow-wrap: anywhere; }
-.natal-details .reception-pair { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.natal-details .reception-pair { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; }
 .natal-details .reception-pair > span { min-width: 0; white-space: normal; overflow-wrap: anywhere; }
 .natal-details .pair-metadata { flex-basis: 100%; color: var(--text-muted); }
 @container content-columns (width < 960px) {
   .natal-details .core-settings label { min-height: 44px; }
 }
 
-.natal-details .core-entry { display: inline-flex; align-items: center; gap: 2px; margin-inline-end: 20px; white-space: nowrap; }
+.natal-details .core-entry { display: inline-flex; align-items: center; gap: var(--information-symbol-gap); margin-inline-end: 20px; white-space: nowrap; }
 .natal-details .core-supplement-label { display: inline-block; margin-top: 8px; }

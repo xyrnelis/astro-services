@@ -58,6 +58,30 @@
     };
   });
 
+  // Minimum outer card widths while the cards share a row. Stacked cards use available width.
+  const CHART_CARD_MIN_WIDTH = 320;
+  const DETAIL_CARD_MIN_WIDTH = 360;
+  const CARD_COLUMN_GAP = 12;
+  let cardContainer = $state<HTMLDivElement>();
+  let availableWidth = $state(0);
+  const requiredWidth = $derived(CHART_CARD_MIN_WIDTH * 2 + CARD_COLUMN_GAP
+    + (detail ? DETAIL_CARD_MIN_WIDTH + CARD_COLUMN_GAP : 0));
+  const stacked = $derived(availableWidth < requiredWidth);
+
+  $effect(() => {
+    if (!cardContainer) return;
+    const container = cardContainer;
+    const measure = () => { availableWidth = container.clientWidth; };
+    measure();
+    if (typeof ResizeObserver !== 'undefined') {
+      const observer = new ResizeObserver(measure);
+      observer.observe(container);
+      return () => observer.disconnect();
+    }
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  });
+
   async function showSteps(next: StackSelection, button: HTMLButtonElement) {
     if (!session.response) return;
     picked = { selection: next, response: session.response };
@@ -102,56 +126,71 @@
       {@html legacyMatrix.summary}
     </section>
     -->
-    <div class="channel-graphs">
-      <section class="result-section channel-radar">
-        <h2 class="heading-2 chart-heading" tabindex="-1" bind:this={chartHeading}>Созвездие</h2>
+    <div class="channel-graphs" class:has-detail={Boolean(detail)} class:stacked bind:this={cardContainer}
+      style:--chart-card-min-width={`${CHART_CARD_MIN_WIDTH}px`}
+      style:--detail-card-min-width={`${DETAIL_CARD_MIN_WIDTH}px`}
+      style:--card-column-gap={`${CARD_COLUMN_GAP}px`}>
+      <section class="result-section card--stellar channel-radar">
+        <h2 class="heading-2 chart-heading" tabindex="-1" bind:this={chartHeading}>Баланс каналов</h2>
         <p class="chart-caption caption-medium">Нажми на символ, чтобы посмотреть шаги начисления.</p>
-        <ConstellationChart items={totals} accent="var(--radar-accent)" label="Баллы по каналам" icon={channelIcon}
+        <ConstellationChart items={totals} accent="var(--radar-accent)" label="Баланс каналов" icon={channelIcon}
           resultKey={session.response} {visible}
           selectedId={selection?.rowId} controlsId={panelId}
           onSelect={selectRadar} />
       </section>
-      <section class="channel-composition">
+      <section class="result-section card--stellar channel-composition">
         <h2 class="heading-2 chart-heading">Состав каналов</h2>
         <p class="chart-caption caption-medium">Строка показывает все начисления, цветной сегмент — только выбранную пару.</p>
-        <div class="result-section card--stellar">
-          <StackedBarChart {rows} {series} label="Состав каналов" icon={channelIcon}
-            {selection} controlsId={panelId} onSelect={showSteps} />
-        </div>
+        <StackedBarChart {rows} {series} label="Состав каналов" icon={channelIcon}
+          {selection} controlsId={panelId} onSelect={showSteps} />
+      </section>
+      <section id={panelId} class="result-section card--stellar channel-detail" hidden={!detail} aria-labelledby={headingId}>
+        {#if detail}
+          <button type="button" class="detail-close-button bp-compact-cut bp-compact-control bp-pad-icon-sm bp-surface-quiet"
+            aria-label="Закрыть" title="Закрыть" onclick={closeSteps}>
+            <span class="cut-selection-outline" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+          </button>
+          <header class="detail-heading">
+            <div>
+              <h2 id={headingId} class="heading-2 chart-heading" tabindex="-1" bind:this={detailHeading}>{detail.title}</h2>
+              <p class="chart-caption caption-medium" class:detail-total={!selection?.segmentId}>Баллы: {detail.total}</p>
+            </div>
+          </header>
+          {#if detail.html}
+            <div class="channel-body">{@html detail.html}</div>
+          {:else}
+            <p class="chart-caption caption-medium">При этих настройках начислений нет.</p>
+          {/if}
+        {/if}
       </section>
     </div>
 
-    <section id={panelId} class="result-section card--stellar channel-detail" hidden={!detail} aria-labelledby={headingId}>
-      {#if detail}
-        <header class="detail-heading">
-          <div>
-            <h2 id={headingId} class="heading-2 chart-heading" tabindex="-1" bind:this={detailHeading}>{detail.title}</h2>
-            <p class="chart-caption caption-medium">Баллы: {detail.total}</p>
-          </div>
-          <button type="button" class="secondary-button" onclick={closeSteps}>Закрыть</button>
-        </header>
-        {#if detail.html}
-          <div class="channel-body">{@html detail.html}</div>
-        {:else}
-          <p class="chart-caption caption-medium">При этих настройках начислений нет.</p>
-        {/if}
-      {/if}
-    </section>
   </section>
 {/if}
 
 <style>
   .results { animation: none; }
-  .channel-graphs { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.26fr); gap: 12px; align-items: start; }
-  .channel-radar { padding: 0; background: transparent; border: 0; box-shadow: none; overflow: visible; }
+  .detail-total { font-family: var(--font-body); font-size: 18px; }
+  .channel-graphs {
+    --card-header-inset: max(var(--panel-padding-block), calc(var(--compact-icon-sm-size) + var(--small-row-gap) * 2));
+    --radar-share: 1.2fr;
+    --bars-share: 1.5fr;
+    --detail-share: 1fr;
+    display: grid;
+    grid-template-columns: minmax(var(--chart-card-min-width), var(--radar-share)) minmax(var(--chart-card-min-width), var(--bars-share));
+    column-gap: var(--card-column-gap); row-gap: var(--section-gap); align-items: start;
+  }
+  .channel-graphs > .result-section { padding-top: var(--card-header-inset); }
+  .channel-graphs.has-detail { grid-template-columns: minmax(var(--chart-card-min-width), var(--radar-share)) minmax(var(--chart-card-min-width), var(--bars-share)) minmax(var(--detail-card-min-width), var(--detail-share)); }
+  .channel-graphs.stacked { grid-template-columns: minmax(0, 1fr); justify-items: stretch; }
   .channel-composition { min-width: 0; }
-  .detail-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
-  .channel-detail { width: calc((100% - 12px) * .572727); align-self: flex-end; }
+  .channel-detail > .detail-close-button {
+    position: absolute;
+    top: calc(var(--card-header-inset) - var(--compact-icon-sm-size) - var(--small-row-gap));
+    right: var(--panel-padding-inline);
+  }
   .channel-detail:not([hidden]) { animation: channel-panel-in 225ms cubic-bezier(.22, .75, .22, 1); }
   @keyframes channel-panel-in { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: none; } }
-  @media (max-width: 800px) {
-    .channel-graphs { grid-template-columns: minmax(0, 1fr); }
-    .channel-detail { width: 100%; }
-  }
   @media (prefers-reduced-motion: reduce) { .channel-detail:not([hidden]) { animation: none; } }
 </style>

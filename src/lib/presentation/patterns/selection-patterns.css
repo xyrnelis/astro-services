@@ -1,28 +1,56 @@
-/* Shared persistent selection/open state for label and compact buttons. */
-:is(.chart-control, .bp-compact-control, .field-surface, .option-group-help, .channels-settings-toggle):is([aria-pressed='true'], [aria-expanded='true'], [aria-selected='true']):not(:disabled) {
+/* Button glow follows the visible chrome, including shaped and SVG outlines. */
+:is(.primary-button, .secondary-button, button.chart-control, .bp-compact-control, .channels-settings-toggle) {
+  --control-state-glow: var(--control-glow-color);
+  --control-state-blur: 2px;
+  color: var(--text-muted);
+  box-shadow: var(--control-shadow);
+  transition: color 150ms ease, box-shadow 150ms ease;
+}
+:is(.primary-button, .secondary-button, button.chart-control, .bp-compact-control, .channels-settings-toggle):is(:active, :focus-visible):not(:disabled),
+:is(.chart-control, .bp-compact-control, .field-surface, .channels-settings-toggle):is([aria-pressed='true'], [aria-expanded='true'], [aria-selected='true']):not(:disabled) {
+  --control-state-glow: var(--selection-glow-color);
+  --control-state-blur: var(--selection-glow-radius);
   --bp-chrome-border: var(--selection-outline);
-  --bp-chrome-fill: var(--selection-surface);
   color: var(--selection-foreground);
   border-color: var(--selection-outline);
   box-shadow: var(--selection-shadow);
 }
-.chart-control[aria-pressed='true'] .button-outline {
-  stroke: var(--selection-outline); stroke-width: 1.35; stroke-opacity: 1;
-  filter: drop-shadow(0 0 var(--selection-glow-radius) var(--selection-glow));
+@media (hover: hover) {
+  :is(.primary-button, .secondary-button, button.chart-control, .bp-compact-control, .channels-settings-toggle):hover:not(:disabled) {
+    --control-state-glow: var(--selection-glow-color);
+    --control-state-blur: var(--selection-glow-radius);
+    --bp-chrome-border: var(--selection-outline);
+    color: var(--selection-foreground);
+    border-color: var(--selection-outline);
+    box-shadow: var(--selection-shadow);
+  }
 }
-.chart-control[aria-pressed='true']:has(.button-outline) { box-shadow: none; }
-.bp-compact-control:is([aria-pressed='true'], [aria-expanded='true']):not(:disabled) {
+.chart-control .button-outline {
+  filter: drop-shadow(0 0 var(--control-state-blur) var(--control-state-glow));
+}
+.chart-control:is([aria-pressed='true'], :active, :focus-visible):not(:disabled) .button-outline {
+  stroke: var(--selection-outline); stroke-width: 1.35; stroke-opacity: 1;
+}
+@media (hover: hover) {
+  button.chart-control:hover:not(:disabled) .button-outline {
+    stroke: var(--selection-outline); stroke-width: 1.35; stroke-opacity: 1;
+  }
+}
+button.chart-control:has(.button-outline):not(:disabled),
+button.bp-compact-control:has(> .cut-selection-outline):not(:disabled) { box-shadow: none; }
+:is(.primary-button, .secondary-button, button.chart-control, .bp-compact-control, .channels-settings-toggle):disabled {
+  --control-state-glow: transparent;
+  color: var(--text-muted);
   box-shadow: none;
+  cursor: not-allowed;
 }
 
-/* Input focus, checked controls and open surfaces share the same theme roles. */
-:is(input:not([type='hidden']), select, textarea, .field-surface):focus:not(:disabled),
-input[type='checkbox']:checked:not(:disabled) {
+/* Input focus and open surfaces share the same theme roles. */
+:is(input:not([type='hidden'], [type='checkbox']), select, textarea, .field-surface):focus:not(:disabled) {
   color: var(--selection-foreground);
   border-color: var(--selection-outline);
   box-shadow: var(--selection-shadow);
 }
-input[type='checkbox']:checked { background: var(--selection-foreground); }
 :is(input, select, textarea, .field-surface):focus-visible:not(:disabled) {
   outline: none;
 }
@@ -38,29 +66,31 @@ input[type='checkbox']:checked { background: var(--selection-foreground); }
 }
 .cut-selection-outline {
   position: absolute; inset: 0; pointer-events: none; z-index: -1;
-  opacity: 0; filter: drop-shadow(0 0 var(--selection-glow-radius) var(--selection-glow));
+  opacity: 0; filter: drop-shadow(0 0 var(--control-state-blur, var(--selection-glow-radius)) var(--control-state-glow, var(--selection-glow-color)));
+  transition: filter 150ms ease;
   border-radius: inherit;
 }
 .cut-selection-outline::before, .cut-selection-outline::after {
   content: ''; position: absolute; border-radius: inherit;
   clip-path: var(--bp-cut-shape);
 }
-.cut-selection-outline::before { --c: var(--bp-cut); inset: 0; background: var(--selection-outline); }
+.cut-selection-outline::before { --c: var(--bp-cut); inset: 0; background: var(--bp-chrome-border, var(--selection-outline)); }
 .cut-selection-outline::after {
-  --c: var(--bp-cut-inset); inset: 1px; background: var(--selection-surface);
+  --c: var(--bp-cut-inset); inset: 1px; background: var(--bp-chrome-fill, var(--selection-surface));
   border-radius: 0 calc(var(--radius-base) - 1px) 0 calc(var(--radius-base) - 1px);
 }
 .bp-compact-cut:is(.bp-pad-icon-sm, .bp-pad-icon-md) > .cut-selection-outline::before,
 .bp-compact-cut:is(.bp-pad-icon-sm, .bp-pad-icon-md) > .cut-selection-outline::after { clip-path: none; }
 .bp-compact-cut:is(.bp-pad-icon-sm, .bp-pad-icon-md) > .cut-selection-outline::after { border-radius: calc(var(--radius-base) - 1px); }
-.bp-compact-cut:is([aria-pressed='true'], [aria-expanded='true'], :focus):not(:disabled) > .cut-selection-outline,
+.bp-compact-control:not(:disabled) > .cut-selection-outline,
+.bp-compact-cut.field-surface:focus:not(:disabled) > .cut-selection-outline,
 .selection-surface.bp-compact-cut:not([hidden]) > .cut-selection-outline { opacity: 1; }
 .bp-compact-cut.field-surface:focus:not(:disabled) { box-shadow: none; }
 
 [role='listbox'] [role='option'] { border-radius: var(--radius-base); }
 [role='listbox'] [role='option'][aria-selected='true'] {
   color: var(--selection-foreground); background: var(--selection-surface);
-  box-shadow: inset 0 0 0 1px var(--selection-outline), inset 0 0 calc(2 * var(--selection-glow-radius)) var(--selection-glow);
+  box-shadow: inset 0 0 0 1px var(--selection-outline), inset 0 0 calc(2 * var(--selection-glow-radius)) var(--selection-glow-color);
 }
 [role='listbox'] [role='option'].active {
   color: var(--selection-foreground); background: var(--selection-surface);

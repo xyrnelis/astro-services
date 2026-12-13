@@ -33,17 +33,8 @@
 .bp-pad-icon-md > svg:not(.bp-control-outline) { width: var(--compact-icon-md-glyph-size); height: var(--compact-icon-md-glyph-size); }
 
 .bp-surface-soft { --bp-chrome-border: var(--border-prominent); color: var(--text); }
-.bp-surface-soft:hover:not(:disabled) {
-  --bp-chrome-border: var(--accent-primary);
-  --bp-chrome-fill: var(--surface);
-}
 .bp-surface-quiet { color: var(--text-muted); }
-.bp-surface-quiet:hover:not(:disabled) {
-  --bp-chrome-border: var(--accent-primary);
-  color: var(--text);
-}
 .bp-surface-target { color: var(--accent-tertiary); --bp-chrome-border: currentColor; --bp-chrome-fill: var(--background); }
-.bp-compact-cut:focus-visible { outline: 2px solid var(--status-info); outline-offset: 3px; }
 .bp-compact-cut:disabled { opacity: .55; }
 
 .bp-caption-button{font: var(--caption-font-size)/1.35 var(--font-technical)}

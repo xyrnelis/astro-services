@@ -30,7 +30,7 @@
       <p class="approximation">{COSMOGRAM_WARNING}</p>
     {/if}
     <div class="natal-overview">
-      <div class="chart-placeholder" aria-hidden="true"></div>
+      <div class="chart-placeholder" hidden aria-hidden="true"></div>
       <section class="position-column">
         <h3 class="heading-3">Положения объектов</h3>
         <table class="natal-table" aria-label="Положения объектов"><tbody>
@@ -74,7 +74,7 @@
 {/if}
 
 <style>
-  .natal-overview { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(16px, 3vw, 48px); align-items: start; }
+  .natal-overview { display: grid; grid-template-columns: max-content max-content; justify-content: start; gap: clamp(16px, 3vw, 48px); row-gap: var(--inner-section-gap); align-items: start; }
   .position-column, .cusp-column { min-width: 0; }
   .natal-table { width: auto; white-space: nowrap; }
   .natal-table tr { height: var(--natal-table-row-height); }
@@ -85,9 +85,7 @@
   .natal-table .degree-cell { text-align: right; padding-left: 20px; font-variant-numeric: tabular-nums; }
   .natal-table :is(td, th):last-child { padding-right: 0; }
   .natal-table :is(td, th):first-child { padding-left: 0; }
-  .natal-details { width: 100%; margin-top: 16px; }
-  @media (max-width: 720px) { .natal-details { margin-top: 14px; } }
+  .natal-details { width: 100%; margin-top: var(--section-gap); }
   .approximation { color: var(--text-muted); }
-  @media (max-width: 1000px) { .natal-overview { grid-template-columns: minmax(0, 1fr) auto; } .chart-placeholder { display: none; } }
   @media (max-width: 700px) { .natal-overview { grid-template-columns: minmax(0, 1fr); } .natal-table { max-width: 100%; } .position-column { overflow-x: auto; } }
 </style>

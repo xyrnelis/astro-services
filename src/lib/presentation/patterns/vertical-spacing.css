@@ -1,0 +1,62 @@
+/* Vertical spacing configuration. Edit multipliers here; Vite updates the page.
+ * All cards share --panel-padding-block, --inner-section-gap and --section-gap.
+ * --section-gap also sets header top padding, logo-to-navigation gap and page padding.
+ * --inner-section-gap separates content within cards.
+ * Visual checks: 390x844, 1440x900, 1366x700 and 1280x600 (CSS pixels).
+ * --spacing-mode identifies the active preset in DevTools on the root element.
+ * Control heights, small controls, chart geometry and validation space are separate.
+ */
+:root {
+  --spacing: 8px;
+  --spacing-mode: narrow;
+
+  /* Main rhythm: narrow layouts, up to 720px wide. */
+  --section-gap: calc(var(--spacing) * 4);
+  --inner-section-gap: calc(var(--spacing) * 2);
+  --panel-padding-block: calc(var(--spacing) * 4);
+  --panel-padding-inline: 18px; /* Required by shared card padding and close-button alignment. */
+
+  /* Headings and page regions. */
+  --heading-1-gap: calc(var(--spacing) * 6);
+  --heading-2-gap: calc(var(--spacing) * 5);
+  --heading-3-gap: calc(var(--spacing) * 4);
+  --tab-padding-bottom: var(--section-gap);
+  --footer-padding-top: calc(var(--spacing) * 2);
+
+  /* Navigation: separation between the tabs and theme/updates controls. */
+  --nav-padding-bottom: 0px;
+  --nav-tools-gap: 100px;
+}
+
+/* Regular desktop. */
+@media (min-width: 721px) {
+  :root {
+    --spacing-mode: desktop;
+    --section-gap: calc(var(--spacing) * 6);
+    --inner-section-gap: calc(var(--spacing) * 4);
+    --panel-padding-block: calc(var(--spacing) * 6);
+  }
+}
+
+/* Short desktop: reduce outer whitespace while preserving control sizing rules. */
+@media (min-width: 721px) and (max-height: 760px) {
+  :root {
+    --spacing-mode: short-desktop;
+    --section-gap: calc(var(--spacing) * 3);
+    --inner-section-gap: calc(var(--spacing) * 1.5);
+    --panel-padding-block: calc(var(--spacing) * 2);
+    --heading-1-gap: calc(var(--spacing) * 5);
+    --heading-2-gap: calc(var(--spacing) * 4);
+    --heading-3-gap: calc(var(--spacing) * 3);
+  }
+}
+
+/* Extra-short desktop: the existing 640px height boundary. */
+@media (min-width: 721px) and (max-height: 640px) {
+  :root {
+    --spacing-mode: very-short-desktop;
+    --section-gap: calc(var(--spacing) * 2);
+    --inner-section-gap: var(--spacing);
+    --panel-padding-block: calc(var(--spacing) * 1.5);
+  }
+}

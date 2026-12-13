@@ -55,16 +55,16 @@
 </div>
 
 <style>
-  .content-columns { position: relative; display: flex; flex-wrap: wrap; gap: var(--column-gap); align-items: stretch; }
+  .content-columns { position: relative; display: flex; flex-wrap: wrap; column-gap: var(--column-gap); row-gap: var(--inner-section-gap); align-items: stretch; }
   .content-column { position: relative; flex-shrink: 1; min-width: min(100%, var(--column-min-width)); max-width: 100%; overflow-wrap: anywhere; }
   .content-column::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(var(--column-gap) / -2); border-inline-start: 1px solid var(--border-subtle); pointer-events: none; }
   .content-column:first-child::before, .content-column[data-row-start]::before { display: none; }
   .columns-container { container: content-columns / inline-size; }
   .page-background { margin-inline: calc(-1 * var(--page-content-inset, 0px)); }
   .columns-background { position: relative; }
-  .weighted { display: grid; grid-template-columns: var(--column-tracks); gap: 64px; }
+  .weighted { display: grid; grid-template-columns: var(--column-tracks); column-gap: 64px; row-gap: var(--inner-section-gap); }
   .weighted > .content-column { min-width: 0; }
-  .grid-background { isolation: isolate; padding: 40px 36px; }
+  .grid-background { isolation: isolate; padding: var(--panel-padding-block) 36px; }
   .grid-background > .content-columns { margin-inline: 96px; }
   .page-background > .grid-background { padding-inline: 0; }
   .page-background > .grid-background > .content-columns { margin-inline: var(--page-content-inset, 132px); }
@@ -89,11 +89,11 @@
     .grid-background::before { background: radial-gradient(ellipse at center, var(--details-wash-color), transparent 78%); }
   }
   @container content-columns (width < 960px) {
-    .grid-background { --details-fade-x: 32px; --details-fade-y: 28px; --details-divider-color: var(--details-divider-color-narrow); padding: 36px 28px; }
+    .grid-background { --details-fade-x: 32px; --details-fade-y: 28px; --details-divider-color: var(--details-divider-color-narrow); padding-inline: 28px; }
     .grid-background > .content-columns { margin-inline: clamp(16px, 4vw, 32px); }
-    .weighted { grid-template-columns: minmax(0, 1fr); gap: 56px; }
+    .weighted { grid-template-columns: minmax(0, 1fr); }
     .weighted > .content-column:not(:first-child)::before {
-      display: block; inset: -28px 0 auto; width: auto; height: 1px;
+      display: block; inset: calc(var(--inner-section-gap) / -2) 0 auto; width: auto; height: 1px;
       background: linear-gradient(to right, transparent, var(--details-divider-color) 24px, var(--details-divider-color) calc(100% - 24px), transparent);
     }
   }

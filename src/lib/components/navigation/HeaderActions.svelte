@@ -5,18 +5,24 @@
   const target = $derived(theme.selected === 'dark' ? 'light' : 'dark');
   const label = $derived(`Переключить на тему «${target === 'light' ? 'Редди' : 'Фиола'}»`);
   let open = $state(false);
+  let availableWidth = $state(260);
   let news: HTMLDivElement;
   let trigger: HTMLButtonElement;
   const updates = [
-    { date: '12.12.26', iso: '2026-12-12', entries: [
-      { planet: 'neptune', title: 'ui\\ux', text: 'Теперь можно переключаться между фиолетовой и красной.' },
-      { planet: 'uranus', title: 'feature', text: 'Можно посмотреть последние обновления сервиса в «Что нового»' },
-    ] },
-    { date: '11.12.26', iso: '2026-12-11', entries: [
-      { planet: 'venus', title: 'ui\\ux', text: 'Новый дизайн. Обновление 1-го экрана и навигации' },
-      { planet: 'saturn', title: 'arch', text: 'Обновлена архитектура сервиса' },
+    { date: '13.12.26', iso: '2026-12-13', entries: [
+      { planet: 'venus', title: 'Дизайн', text: 'Новый дизайн с двумя темами — «Фиола» и «Редди».' },
+      { planet: 'saturn', title: 'Архитектура', text: 'Обновлена архитектура приложения.' },
+      { planet: 'uranus', title: 'Каналы', text: 'Данные каналов представлены на двух графиках: радаре и столбчатой диаграмме.' },
     ] },
   ];
+  function updatePanelWidth() {
+    const viewportWidth = document.documentElement.clientWidth || window.innerWidth;
+    availableWidth = Math.max(0, viewportWidth - trigger.getBoundingClientRect().left - 14);
+  }
+  function toggle() {
+    if (!open) updatePanelWidth();
+    open = !open;
+  }
   function close(restore = false) {
     open = false;
     if (restore) trigger?.focus();
@@ -26,19 +32,19 @@
   }
 </script>
 
-<svelte:window onclick={outside} onkeydown={(event) => {
+<svelte:window onclick={outside} onresize={() => { if (open) updatePanelWidth(); }} onkeydown={(event) => {
   if (open && event.key === 'Escape') { event.preventDefault(); close(true); }
 }} />
 
 <div class="bp-nav-actions">
   <div class="bp-nav-news" bind:this={news}>
     <button class="bp-nav-cut bp-compact-cut bp-compact-control bp-pad-label bp-surface-soft bp-caption-button bp-nav-news-button" type="button" bind:this={trigger}
-      aria-expanded={open} aria-controls="header-news" onclick={() => { open = !open; }}>
+      aria-expanded={open} aria-controls="header-news" onclick={toggle}>
       <span class="cut-selection-outline" aria-hidden="true"></span>
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none" /></svg>
       Что нового
     </button>
-    <section class="bp-nav-digest bp-compact-cut selection-surface" id="header-news" aria-label="Что нового" hidden={!open}>
+    <section class="bp-nav-digest bp-compact-cut selection-surface" id="header-news" aria-label="Что нового" hidden={!open} style:max-width={`${availableWidth}px`}>
       <span class="cut-selection-outline" aria-hidden="true"></span>
       {#each updates as group (group.iso)}
         <div class="bp-nav-update-group">

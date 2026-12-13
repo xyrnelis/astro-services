@@ -10,8 +10,6 @@
   --action-padding-inline: 14px;
   --action-font-size: 16px;
   --form-action-gap: 12px;
-  --checkbox-size: 14px;
-  --help-control-size: 24px;
   --chart-control-font-size: 16px;
 
   /* Compact news, theme and settings controls. */
@@ -26,11 +24,10 @@
 
   /* Entry-screen overrides and dimensions. */
   --entry-card-width: 510px;
-  --entry-heading-size: 28px;
   --heading-1-size: 42px;
   --heading-1-line-height: 1.13;
   --heading-1-letter-spacing: var(--mira-tracking);
-  --heading-2-size: 26px;
+  --heading-2-size: 28px;
   --heading-2-line-height: 1.25;
   --heading-2-letter-spacing: 0.1em;
   --heading-3-size: 20px;
@@ -43,44 +40,37 @@
   --entry-label-font-size: 14px;
   --entry-action-font-size: 16px;
   --entry-form-action-gap: 8px;
+  --entry-control-height: 44px;
   --entry-short-control-height: 40px;
-  --entry-short-control-padding-block: 6px;
+  --entry-control-padding-block: 6px;
   --entry-settings-label-gap: 9px;
 }
 
 .birth-form-content {
+  --field-height: var(--entry-control-height);
+  --action-height: var(--entry-control-height);
+  --field-padding-block: var(--entry-control-padding-block);
+  --action-padding-block: var(--entry-control-padding-block);
   --action-font-size: var(--entry-action-font-size);
   --form-action-gap: var(--entry-form-action-gap);
   width: 100%;
-  padding: 13px clamp(12px, 3vw, 22px) 15px;
+  padding-inline: clamp(12px, 3vw, 22px);
 }
+.birth-form-content :is(input:not([type='checkbox']), .field-surface, .primary-button, .secondary-button, .city-option) { line-height: 1.4; }
 .birth-heading { margin-bottom: 6px; }
 .birth-heading h2 { font-size: 16px;  }
-.birth-form-content label:not(.checkbox-label) { gap: var(--entry-label-gap); font-size: var(--entry-label-font-size);  line-height: 1.4; }
-.birth-date-time .cosmogram-control { min-height: 18px; font-size: var(--entry-label-font-size); }
-.birth-pane .form-row { margin-top: 0; }
-.birth-pane .form-actions { margin-top: 9px; }
-.entry-hero { --entry-padding-top: 25px; --entry-padding-inline: clamp(12px, 3.2vw, 36px); gap: 20px; padding: var(--entry-padding-top) var(--entry-padding-inline) 28px; }
-.entry-heading { font-size: var(--entry-heading-size); line-height: 1.14; }
+.birth-form-content label:not(:has(input[type='checkbox'])) { gap: var(--entry-label-gap); font-size: var(--entry-label-font-size);  line-height: 1.4; }
+.entry-hero { --entry-padding-inline: clamp(12px, 3.2vw, 36px); gap: var(--inner-section-gap); padding: var(--panel-padding-block) var(--entry-padding-inline); }
 .heading-1, .heading-2, .heading-3 { font-family: var(--font-display); font-weight: normal; font-synthesis: none; }
-.heading-1 { font-size: var(--heading-1-size); line-height: var(--heading-1-line-height); letter-spacing: var(--heading-1-letter-spacing); margin: 0 0 24px; }
-.heading-2 { font-size: var(--heading-2-size); line-height: var(--heading-2-line-height); letter-spacing: var(--heading-2-letter-spacing); margin: 0 0 20px; }
-.heading-3 { font-size: var(--heading-3-size); line-height: var(--heading-3-line-height); letter-spacing: var(--heading-3-letter-spacing); margin: 0 0 16px; }
+.heading-1 { font-size: var(--heading-1-size); line-height: var(--heading-1-line-height); letter-spacing: var(--heading-1-letter-spacing); margin: 0 0 var(--heading-1-gap); }
+.heading-2 { font-size: var(--heading-2-size); line-height: var(--heading-2-line-height); letter-spacing: var(--heading-2-letter-spacing); margin: 0 0 var(--heading-2-gap); }
+.heading-3 { font-size: var(--heading-3-size); line-height: var(--heading-3-line-height); letter-spacing: var(--heading-3-letter-spacing); margin: 0 0 var(--heading-3-gap); }
 .entry-intro .entry-heading { margin-bottom: 0; }
 @media (min-width: 721px) and (max-height: 760px) {
-  .birth-pane input:not([type='checkbox']) {
-    --field-height: var(--entry-short-control-height);
-    --field-padding-block: var(--entry-short-control-padding-block);
-  }
-  .birth-pane :is(.primary-button, .secondary-button) {
-    --action-height: var(--entry-short-control-height);
-    --action-padding-block: var(--entry-short-control-padding-block);
-  }
-  .entry-hero { --entry-padding-top: 18px; padding-block: var(--entry-padding-top) 20px; }
+  .birth-form-content { --entry-control-height: var(--entry-short-control-height); }
 }
-@media (min-width: 721px) and (max-height: 640px) { .entry-hero { --entry-padding-top: 14px; padding-block: var(--entry-padding-top) 16px; } }
 @media (max-width: 600px) {
-  .birth-form-content { padding: 12px; }
-  .entry-hero { --entry-padding-top: 18px; --entry-padding-inline: 10px; padding: var(--entry-padding-top) var(--entry-padding-inline) 20px; }
+  .birth-form-content { padding-inline: 12px; }
+  .entry-hero { --entry-padding-inline: 10px; }
 }
 @media (max-width: 360px) { .birth-pane .form-actions { display: grid; grid-template-columns: minmax(0, 1fr); } }

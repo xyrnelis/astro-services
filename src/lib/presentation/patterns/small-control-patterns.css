@@ -1,0 +1,117 @@
+/* Default checkbox and help-button styles; edit these shared small-control values. */
+:root {
+  --small-checkbox-size: 16px;
+  --small-checkbox-radius: 4px;
+  --small-checkbox-mark-size: 12px;
+  --small-help-size: 18px;
+  --small-help-font-size: 12px;
+  --small-help-radius: 4px;
+  --small-control-border-width: 1px;
+  --small-control-disabled-opacity: .35;
+  --small-label-font-size: 14px;
+  --small-label-line-height: 1.55;
+  --small-label-gap: 8px;
+  --small-row-gap: 4px;
+  --small-help-gap: 8px;
+  --small-glow-default: 0 0 4px color-mix(in srgb, var(--selection-glow) 15%, transparent);
+  --small-glow-emphasis: 0 0 8px color-mix(in srgb, var(--selection-glow) 30%, transparent);
+}
+
+.option-group .option-group-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--small-row-gap);
+}
+.option-group .option-group-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--small-help-gap);
+  max-width: 100%;
+}
+label:has(> input[type='checkbox']) {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--small-label-gap);
+  font-size: var(--small-label-font-size);
+  line-height: var(--small-label-line-height);
+}
+.option-group .option-group-toggle {
+  align-items: center;
+  line-height: 1.4;
+}
+
+input[type='checkbox'] {
+  appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex: none;
+  width: var(--small-checkbox-size);
+  height: var(--small-checkbox-size);
+  margin: 0;
+  padding: 0;
+  border: var(--small-control-border-width) solid var(--border);
+  border-radius: var(--small-checkbox-radius);
+  background: transparent;
+  box-shadow: none;
+}
+input[type='checkbox']:checked {
+  background: var(--selection-foreground);
+}
+input[type='checkbox']:checked::after {
+  content: '✓';
+  font-size: var(--small-checkbox-mark-size);
+  line-height: 1;
+  color: var(--selection-on-fill);
+}
+input[type='checkbox']:is(:checked, :focus):not(:disabled) {
+  border-color: var(--selection-outline);
+  box-shadow: var(--small-glow-emphasis);
+  outline: none;
+}
+
+.small-help-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--small-help-size);
+  height: var(--small-help-size);
+  min-height: 0;
+  padding: 0;
+  font-size: var(--small-help-font-size);
+  line-height: 1;
+  border: var(--small-control-border-width) solid var(--border);
+  border-radius: var(--small-help-radius);
+  background: var(--field);
+  color: var(--text-muted);
+  box-shadow: var(--small-glow-default);
+  cursor: help;
+  transition: color 150ms ease, box-shadow 150ms ease;
+}
+.small-help-button:is([aria-expanded='true'], :active, :focus-visible):not(:disabled) {
+  color: var(--text);
+  border-color: var(--selection-outline);
+  box-shadow: var(--small-glow-emphasis);
+  outline: none;
+}
+@media (hover: hover) {
+  input[type='checkbox']:hover:not(:disabled) {
+    border-color: var(--selection-outline);
+    box-shadow: var(--small-glow-emphasis);
+  }
+  .small-help-button:hover:not(:disabled) {
+    color: var(--text);
+    border-color: var(--selection-outline);
+    box-shadow: var(--small-glow-emphasis);
+  }
+}
+input[type='checkbox']:disabled,
+.small-help-button:disabled {
+  opacity: var(--small-control-disabled-opacity);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+label:has(> input[type='checkbox']:disabled) {
+  color: var(--text-muted);
+}

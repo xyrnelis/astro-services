@@ -113,7 +113,6 @@
     <span class="button-face" style:--face-width={`${width}`}>
       <svg class="button-frame" viewBox={`-4 -4 ${width + 8} 34`} aria-hidden="true">
         <rect class="button-outline" width={width} height="26" style="rx: var(--radius-base)" vector-effect="non-scaling-stroke" />
-        <rect class="focus-outline" x="-3" y="-3" width={width + 6} height="32" style="rx: calc(var(--radius-base) + 3px)" vector-effect="non-scaling-stroke" />
       </svg>
       {@render itemContent(item, index)}
     </span>
@@ -213,18 +212,13 @@
   .marker-control { display: inline-flex; min-width: max(44px, calc(50 * var(--radar-unit))); min-height: max(44px, calc(42 * var(--radar-unit))); align-items: center; justify-content: center; padding: 0; border: 0; outline: none; background: transparent; box-shadow: none; color: var(--text-muted); transform: none; filter: none; }
   .button-face { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; width: calc(var(--face-width) * var(--radar-unit)); height: calc(26 * var(--radar-unit)); gap: calc(5 * var(--radar-unit)); }
   .button-frame { position: absolute; inset: calc(-4 * var(--radar-unit)); width: calc((var(--face-width) + 8) * var(--radar-unit)); height: calc(34 * var(--radar-unit)); overflow: visible; pointer-events: none; }
-  .button-outline, .focus-outline { fill: none; stroke: var(--border); stroke-width: 1; stroke-opacity: .88; transition: stroke 150ms cubic-bezier(.66, 0, .34, 1), stroke-opacity 150ms cubic-bezier(.66, 0, .34, 1), filter 110ms cubic-bezier(.66, 0, .34, 1); }
-  .focus-outline { stroke: var(--text); stroke-opacity: 1; stroke-width: 1.25; stroke-dasharray: 3 3; visibility: hidden; }
-  .marker-control:focus-visible .focus-outline { visibility: visible; }
+  .button-outline { fill: none; stroke: var(--border); stroke-width: 1; stroke-opacity: .88; transition: stroke 150ms cubic-bezier(.66, 0, .34, 1), stroke-opacity 150ms cubic-bezier(.66, 0, .34, 1), filter 110ms cubic-bezier(.66, 0, .34, 1); }
   .marker-control { transition: color 150ms cubic-bezier(.66, 0, .34, 1), filter 110ms cubic-bezier(.66, 0, .34, 1); }
-  .marker-control:active { filter: brightness(.88); transform: none; }
   .constellation:not(.radial) .marker-control { gap: 5px; padding: 5px; border: 1px solid var(--border); }
-  .constellation:not(.radial) .marker-control:focus-visible { outline: 1.25px dashed var(--text); outline-offset: 3px; }
   .glyph { display: inline-flex; align-items: center; gap: calc(1 * var(--radar-unit)); }
   .glyph :global(.astro-symbol) { --astro-symbol-height: calc(20 * var(--radar-unit)); }
   .chart-value { font-family: var(--font-technical); font-size: calc(15 * var(--radar-unit)); line-height: 1; font-weight: 400; font-variant-numeric: tabular-nums; }
   .key { display: flex; flex-wrap: wrap; column-gap: 1.8rem; row-gap: 4px; padding-inline-start: 1.5rem; color: var(--text-muted); font-size: .875rem; }
   .marker:focus-within { z-index: 1; }
-  @media (hover: hover) { .marker-control:hover { color: var(--text); } }
-  @media (prefers-reduced-motion: reduce) { .marker-control, .button-outline, .focus-outline { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .marker-control, .button-outline { transition: none; } }
 </style>

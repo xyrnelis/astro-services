@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, onMount, tick } from 'svelte';
+  import Checkbox from '../Checkbox.svelte';
   import FieldFeedback from '../FieldFeedback.svelte';
   import SelectField from '../SelectField.svelte';
   import type { BirthCity, CalculationRequest } from '#lib/application/contracts.ts';
@@ -26,10 +27,11 @@
   let offsetInput = $state<HTMLInputElement>();
   let settingsOpen = $state(false);
   let settingsButton: HTMLButtonElement;
-  let settingsHeading: HTMLHeadingElement;
-  function showSettings(open: boolean) {
+  let settingsHeading = $state<HTMLHeadingElement>();
+  async function showSettings(open: boolean) {
     settingsOpen = open;
-    queueMicrotask(() => (open ? settingsHeading : settingsButton)?.focus());
+    await tick();
+    (open ? settingsHeading : settingsButton)?.focus();
   }
   let searchRequest = 0;
   let searchController: AbortController | null = null;
@@ -41,10 +43,6 @@
     calculationEpoch += 1;
     calculationController?.abort();
   });
-
-  const locationText = $derived(selectedCity
-    ? `${selectedCity.timeZone} · ${selectedCity.latitude.toFixed(4)}, ${selectedCity.longitude.toFixed(4)}`
-    : '');
 
   function updateChartMode() {
     houseSystem = isCosmogram ? 'whole-sign-sun' : 'placidus';
@@ -223,46 +221,56 @@
   }
 }} />
 
-<section class="birth-form-content" aria-labelledby="birth-data-title">
-  <div class="birth-heading">
-    <h2 id="birth-data-title" tabindex="-1" bind:this={settingsHeading}>{settingsOpen ? 'Настройки карты' : 'Данные рождения'}</h2>
-    <button class="birth-settings-button bp-compact-cut bp-compact-control bp-pad-icon-sm bp-surface-quiet" type="button" bind:this={settingsButton}
-      aria-label="Настройки карты" title="Настройки карты" aria-controls="birth-settings" aria-expanded={settingsOpen}
-      onclick={() => showSettings(!settingsOpen)}>
-      <span class="cut-selection-outline" aria-hidden="true"></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.7 2.4a7 7 0 0 1 1.6.9l2.4-.6 2 3.5-1.7 1.8a7 7 0 0 1 0 2l1.7 1.8-2 3.5-2.4-.6a7 7 0 0 1-1.6.9L14 21h-4l-.7-2.4a7 7 0 0 1-1.6-.9l-2.4.6-2-3.5 1.7-1.8a7 7 0 0 1 0-2L3.3 9.2l2-3.5 2.4.6a7 7 0 0 1 1.6-.9L10 3Z"/><circle cx="12" cy="12" r="2.8"/></svg>
-    </button>
-  </div>
+<section class="birth-form-content" aria-label="Данные рождения">
+  {#if settingsOpen}
+    <div class="birth-heading">
+      <h2 id="birth-data-title" tabindex="-1" bind:this={settingsHeading}>Настройки карты</h2>
+    </div>
+  {/if}
+  <button class="birth-settings-button bp-compact-cut bp-compact-control bp-pad-icon-sm bp-surface-quiet" type="button" bind:this={settingsButton}
+    aria-label="Настройки карты" title="Настройки карты" aria-controls="birth-settings" aria-expanded={settingsOpen}
+    onclick={() => showSettings(!settingsOpen)}>
+    <span class="cut-selection-outline" aria-hidden="true"></span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.7 2.4a7 7 0 0 1 1.6.9l2.4-.6 2 3.5-1.7 1.8a7 7 0 0 1 0 2l1.7 1.8-2 3.5-2.4-.6a7 7 0 0 1-1.6.9L14 21h-4l-.7-2.4a7 7 0 0 1-1.6-.9l-2.4.6-2-3.5 1.7-1.8a7 7 0 0 1 0-2L3.3 9.2l2-3.5 2.4.6a7 7 0 0 1 1.6-.9L10 3Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+  </button>
   <form id="birth-form" novalidate onsubmit={(event) => { event.preventDefault(); if (!settingsOpen) void calculate(); }}>
-    <div class="birth-pane" class:inactive={settingsOpen} inert={settingsOpen}>
+    <div class="birth-pane birth-data-pane" class:inactive={settingsOpen} inert={settingsOpen}>
     <div class="form-grid birth-date-time">
       <div class="date-group"><label>Дата<input name="date" type="date" required bind:this={dateInput} bind:value={date} oninput={(event) => { date = event.currentTarget.value; revalidate('date'); }}
         aria-invalid={Boolean(errors.date)} aria-describedby={errors.date ? 'date-feedback' : undefined} /></label>
-        <FieldFeedback id="date-feedback" error={errors.date} reserve="Укажите дату рождения." /></div>
-      <div class="time-group"><label>Время<input name="time" type="time" required={!isCosmogram}
-        disabled={isCosmogram} bind:this={timeInput} bind:value={time} oninput={(event) => { time = event.currentTarget.value; revalidate('time'); }}
-        aria-invalid={Boolean(errors.time)} aria-describedby={errors.time ? 'time-feedback' : undefined} /></label>
-      <label class="checkbox-label cosmogram-control"><input name="cosmogram" type="checkbox" bind:checked={isCosmogram} onchange={(event) => { isCosmogram = event.currentTarget.checked; updateChartMode(); }} /><span>Время неизвестно</span></label>
-      <FieldFeedback id="time-feedback" error={errors.time} reserve="Укажите время в формате ЧЧ:ММ." /></div>
+        <FieldFeedback id="date-feedback" error={errors.date} /></div>
+      <div class="time-group">
+        <div class="time-input-field">
+          <label>Время<input name="time" type="time" required={!isCosmogram}
+            disabled={isCosmogram} bind:this={timeInput} bind:value={time} oninput={(event) => { time = event.currentTarget.value; revalidate('time'); }}
+            aria-invalid={Boolean(errors.time)} aria-describedby={errors.time ? 'time-feedback' : undefined} /></label>
+        <label class="cosmogram-control"><Checkbox name="cosmogram" bind:checked={isCosmogram} onchange={(event) => { isCosmogram = event.currentTarget.checked; updateChartMode(); }} /><span>Космограмма</span></label>
+        </div>
+        <FieldFeedback id="time-feedback" error={errors.time} />
+      </div>
     </div>
-    <div class="form-grid form-row">
-      <label class="city-field">Город<input name="city" type="search" autocomplete="off" placeholder="Например, Минск"
-        required={!isCosmogram} bind:this={cityInput} bind:value={cityLabel} oninput={() => { resetCitySelection(); revalidate('city'); }}
-        aria-invalid={Boolean(errors.city)} aria-describedby={errors.city || cityStatus ? 'city-feedback' : undefined}
-        onkeydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void search(); } }} /></label>
-      <button class="secondary-button" id="city-search" type="button" onclick={() => void search()}>Найти город</button>
+    <div class="birth-city-section">
+      <div class="form-grid">
+        <label class="city-field">Город<input id="birth-city-input" name="city" type="search" autocomplete="off" placeholder="Например, Минск"
+          required={!isCosmogram} bind:this={cityInput} bind:value={cityLabel} oninput={() => { resetCitySelection(); revalidate('city'); }}
+          aria-invalid={Boolean(errors.city)} aria-describedby={errors.city || cityStatus ? 'city-feedback' : undefined}
+          onkeydown={(event) => { if (event.key === 'Enter') { event.preventDefault(); void search(); } }} /></label>
+        <button class="secondary-button" id="city-search" type="button" onclick={() => void search()}>Найти город</button>
+      </div>
+      <div aria-live="polite"><FieldFeedback id="city-feedback" error={errors.city} hint={cityStatus} /></div>
+      <div id="city-results" class="city-results" aria-live="polite">
+        {#if cityMatches.length}
+          {#each cityMatches as match, index (index)}
+            <button type="button" class="city-option" onclick={() => selectCity(match)}>{match.label}</button>
+          {/each}
+        {/if}
+      </div>
     </div>
-    <div aria-live="polite"><FieldFeedback id="city-feedback" error={errors.city} hint={cityStatus} reserve="Выберите город из результатов поиска." /></div>
-    <div id="city-results" class="city-results" aria-live="polite">
-      {#if cityMatches.length}
-        {#each cityMatches as match, index (index)}
-          <button type="button" class="city-option" onclick={() => selectCity(match)}>{match.label}</button>
-        {/each}
-      {/if}
-    </div>
-    <output id="location-output">{locationText}</output>
     <div class="form-actions">
-      <button class="primary-button" type="submit" disabled={session.loading}>{isCosmogram ? 'Построить космограмму' : 'Построить карту'}</button>
+      <button class="primary-button" type="submit" disabled={session.loading} aria-busy={session.loading} aria-live="polite">
+        {#if session.loading}<span class="loader calculation-loader" aria-hidden="true"></span>{/if}
+        <span>{session.loading ? 'Рассчитываем…' : isCosmogram ? 'Построить космограмму' : 'Построить карту'}</span>
+      </button>
       <button class="secondary-button" id="clear-form" type="button" onclick={reset}>Очистить</button>
     </div>
     </div>
@@ -279,7 +287,7 @@
         <label for="utc-offset">Установить UTC</label>
         <input id="utc-offset" name="utcOffset" type="text" inputmode="text" placeholder="+03:00" disabled={isCosmogram} bind:this={offsetInput} bind:value={utcOffset} oninput={(event) => { utcOffset = event.currentTarget.value; revalidate('utcOffset'); }}
           aria-invalid={Boolean(errors.utcOffset)} aria-describedby="offset-feedback" />
-        <FieldFeedback id="offset-feedback" error={errors.utcOffset} hint="Оставьте пустым для автоматического определения" reserve="Оставьте пустым для автоматического определения" />
+        <FieldFeedback id="offset-feedback" error={errors.utcOffset} hint="Оставьте пустым для автоматического определения" />
       </div>
     </div>
       <button class="secondary-button settings-done" type="button" onclick={() => showSettings(false)}>Ок</button>
@@ -289,20 +297,23 @@
 
 <style>
   .birth-form-content { position: static; }
-  .birth-settings-button { position: absolute; top: var(--entry-padding-top); right: var(--entry-padding-inline); z-index: 2; }
+  .birth-settings-button { position: absolute; top: var(--panel-padding-block); right: var(--entry-padding-inline); z-index: 2; }
   .birth-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .birth-heading h2 { margin: 0; }
   #birth-form { display: grid; grid-template-columns: minmax(0, 1fr); }
   .birth-pane { grid-area: 1 / 1; min-width: 0; }
+  .birth-data-pane { display: grid; row-gap: var(--inner-section-gap); }
   .birth-pane.inactive, #birth-settings.inactive { display: none; }
-  .birth-date-time { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 5px 12px; }
-  .birth-pane .form-actions .primary-button { flex: 1; min-width: 0; }
+  .birth-date-time { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 12px; align-items: start; row-gap: var(--inner-section-gap); }
+  .time-input-field { position: relative; }
+  .time-input-field > .cosmogram-control { position: absolute; inset-block-start: calc(100% + var(--small-row-gap)); inset-inline-start: 0; }
+  .time-group :global(.field-feedback) { margin-top: calc(max(var(--small-checkbox-size), var(--small-label-font-size) * var(--small-label-line-height)) + var(--small-row-gap) * 2); }
+  .birth-pane .form-actions .primary-button { flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: .5em; }
+  .calculation-loader { width: 1em; height: 1em; flex: none; border-color: color-mix(in srgb, currentColor 25%, transparent); border-top-color: currentColor; }
   .birth-pane .form-actions .secondary-button { flex: 0 0 auto; }
-  .birth-pane output { padding-top: 4px; }
-  .birth-pane output:empty { display: none; }
   .birth-pane .city-results:empty { margin-top: 0; }
-  #birth-settings { display: flex; flex-direction: column; align-items: flex-start; }
-  .settings-fields { width: 100%; display: flex; align-items: flex-start; gap: 12px; }
+  #birth-settings { display: flex; flex-direction: column; align-items: flex-start; gap: var(--inner-section-gap); }
+  .settings-fields { width: 100%; display: flex; align-items: flex-start; column-gap: 12px; row-gap: var(--inner-section-gap); }
   .settings-field { flex: 1 1 0; min-width: 0; }
   .settings-field > label { margin-bottom: var(--entry-settings-label-gap); }
   .settings-field p { font-size: var(--caption-font-size); }
@@ -310,9 +321,10 @@
   @media(max-width: 600px) {
     .settings-fields { flex-wrap: wrap; }
     .settings-field { flex-basis: 100%; }
-    .birth-pane .form-grid { gap: 6px; }
+    .birth-pane .form-grid { column-gap: 6px; }
   }
   @media(max-width: 360px) {
     .birth-date-time { grid-template-columns: minmax(0, 1fr); }
+    .time-input-field > .cosmogram-control { inset-inline-start: auto; inset-inline-end: 0; }
   }
 </style>

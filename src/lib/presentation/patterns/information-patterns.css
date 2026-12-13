@@ -1,0 +1,33 @@
+/* Shared informational text and symbols. Chart controls retain their own sizing. */
+:root {
+  --information-font-size: 16px;
+  --information-line-height: 1.5;
+  --information-symbol-size: 22px;
+  --information-symbol-gap: 4px;
+}
+
+.astro-symbol {
+  --astro-symbol-height: var(--information-symbol-size);
+  display: inline-block;
+  width: var(--astro-symbol-height);
+  height: var(--astro-symbol-height);
+  flex: none;
+  color: currentColor;
+  vertical-align: middle;
+  overflow: visible;
+}
+.astro-symbol-house { --astro-symbol-height: 1em; width: auto; }
+.astro-symbol use { fill: currentColor; stroke: currentColor; }
+.natal-overview, .natal-details, .natal-table, .channel-body {
+  font-size: var(--information-font-size);
+  line-height: var(--information-line-height);
+}
+.step li, .empty-step, .reception-group li {
+  font-family: var(--font-technical);
+  font-size: var(--information-font-size);
+  line-height: var(--information-line-height);
+}
+
+.core-occurrence-group h4, .reception-group h5 {
+  font-size: var(--information-font-size);
+}

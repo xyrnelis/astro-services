@@ -40,17 +40,18 @@
   <div id="panel-natal" role="tabpanel" aria-labelledby="tab-natal" hidden={active !== 'natal'} tabindex="0">
     <div class="entry-hero card--stellar" hidden={!entryVisible}>
       <header class="entry-intro">
-        <h3 class="entry-heading">Натальная карта</h3>
+        <h2 class="heading-2 entry-heading">Натальная карта</h2>
       </header>
       <BirthForm />
     </div>
-    <div id="status" class={`status ${session.statusKind}`} class:idle={!session.status && !session.loading} aria-live="polite" aria-busy={session.loading}>
-      {#if session.loading}<span class="loader" aria-hidden="true"></span>{/if}
-      {#if session.status}<span>{session.status}</span>{/if}
+    <div id="status" class={`status ${session.statusKind}`} class:idle={session.loading || !session.status} aria-live="polite">
+      {#if !session.loading && session.status}<span>{session.status}</span>{/if}
     </div>
     {#if hasResults && !editingBirth}
-      <button class="birth-summary-button" type="button" onclick={() => editingBirth = true}>{birthSummary}</button>
-      <h1 class="heading-1">Натальная карта</h1>
+      <div class="birth-summary-row">
+        <button class="birth-summary-button" type="button" onclick={() => editingBirth = true}>{birthSummary}</button>
+      </div>
+      <h1 class="heading-1" hidden>Натальная карта</h1>
       <PositionsView />
     {/if}
   </div>
@@ -76,7 +77,7 @@
   .page-shell { display: flex; flex: 1; flex-direction: column; min-width: 0; }
   [role='tabpanel'][hidden] { display: none; }
   .license-footer { margin-top: auto; }
-  [role='tabpanel'] { padding-bottom: 24px; }
+  [role='tabpanel'] { padding-bottom: var(--tab-padding-bottom); }
   .entry-hero {
     min-width: 0;
     display: grid; justify-items: center; align-content: start;
@@ -85,5 +86,6 @@
   }
   .entry-intro { text-align: center; }
   .entry-hero[hidden] { display: none; }
-  .birth-summary-button { border: 0; padding: 0; background: transparent; color: var(--text-muted); font: inherit; text-align: left; }
+  .birth-summary-row { display: flex; margin-bottom: var(--section-gap); }
+  .birth-summary-button { max-width: 100%; overflow-wrap: anywhere; border: 0; padding: 0; background: transparent; color: var(--text-muted); font: inherit; text-align: left; }
 </style>
