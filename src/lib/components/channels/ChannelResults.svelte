@@ -104,18 +104,20 @@
     -->
     <div class="channel-graphs">
       <section class="result-section channel-radar">
-        <h2 class="chart-heading" tabindex="-1" bind:this={chartHeading}>Созвездие</h2>
+        <h2 class="heading-2 chart-heading" tabindex="-1" bind:this={chartHeading}>Созвездие</h2>
         <p class="chart-caption caption-medium">Нажми на символ, чтобы посмотреть шаги начисления.</p>
         <ConstellationChart items={totals} accent="var(--radar-accent)" label="Баллы по каналам" icon={channelIcon}
           resultKey={session.response} {visible}
           selectedId={selection?.rowId} controlsId={panelId}
           onSelect={selectRadar} />
       </section>
-      <section class="result-section card--stellar">
-        <h2 class="chart-heading">Состав каналов</h2>
+      <section class="channel-composition">
+        <h2 class="heading-2 chart-heading">Состав каналов</h2>
         <p class="chart-caption caption-medium">Строка показывает все начисления, цветной сегмент — только выбранную пару.</p>
-        <StackedBarChart {rows} {series} label="Состав каналов" icon={channelIcon}
-          {selection} controlsId={panelId} onSelect={showSteps} />
+        <div class="result-section card--stellar">
+          <StackedBarChart {rows} {series} label="Состав каналов" icon={channelIcon}
+            {selection} controlsId={panelId} onSelect={showSteps} />
+        </div>
       </section>
     </div>
 
@@ -123,7 +125,7 @@
       {#if detail}
         <header class="detail-heading">
           <div>
-            <h2 id={headingId} class="chart-heading" tabindex="-1" bind:this={detailHeading}>{detail.title}</h2>
+            <h2 id={headingId} class="heading-2 chart-heading" tabindex="-1" bind:this={detailHeading}>{detail.title}</h2>
             <p class="chart-caption caption-medium">Баллы: {detail.total}</p>
           </div>
           <button type="button" class="secondary-button" onclick={closeSteps}>Закрыть</button>
@@ -141,7 +143,8 @@
 <style>
   .results { animation: none; }
   .channel-graphs { display: grid; grid-template-columns: minmax(0, .94fr) minmax(0, 1.26fr); gap: 12px; align-items: start; }
-  .channel-radar { background: transparent; border: 0; box-shadow: none; overflow: visible; }
+  .channel-radar { padding: 0; background: transparent; border: 0; box-shadow: none; overflow: visible; }
+  .channel-composition { min-width: 0; }
   .detail-heading { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 8px; }
   .channel-detail { width: calc((100% - 12px) * .572727); align-self: flex-end; }
   .channel-detail:not([hidden]) { animation: channel-panel-in 225ms cubic-bezier(.22, .75, .22, 1); }

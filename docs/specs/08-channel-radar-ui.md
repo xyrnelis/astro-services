@@ -78,7 +78,7 @@ unavailable. No demo appearance, behavior, or timing has been independently veri
 - Polygon outline: 1.9 px. One vertical same-hue fill gradient: 50% opacity
   at top to 8% at bottom. Outline glow: 6 px plus softer 12 px halo at 38%.
 - Data-point markers: radius 3.5 reference units, 1.7 px stroke. The selected
-  marker uses `--text` fill and `--highlight-element` outline and 4 px glow;
+  marker uses `--selection-foreground` fill and `--selection-glow` outline/glow (4 px);
   never add a selection spoke or extra line.
 - Inner hexagon radius: minimum 34.75 reference units. Enlarge only enough to
   contain the center content with 8 reference units of clearance on each side,
@@ -96,7 +96,7 @@ unavailable. No demo appearance, behavior, or timing has been independently veri
 
 ## Channel controls
 
-- Retain opposite cut corners: top left and bottom right, 6 reference units.
+- Use the shared 8 px corner radius for channel controls instead of cut corners.
   Visible size: 50 × 26 for one glyph; 78 × 26 for Sun + Moon.
   Minimum reference hit area: 50 × 42. Every rendered hit area is at least
   44 × 44 CSS pixels, contains its visible control and never overlaps neighbors.

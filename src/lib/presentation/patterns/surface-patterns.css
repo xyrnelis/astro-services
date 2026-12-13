@@ -3,14 +3,17 @@ input:not([type='checkbox']), select, textarea, .field-surface {
   color: var(--text);
   background: var(--field);
   border: 1px solid var(--border);
-  border-radius: var(--surface-radius, 0);
+  border-radius: var(--surface-radius, var(--radius-base));
 }
 input:disabled, select:disabled, .field-surface:disabled { opacity: .55; }
+input[type='checkbox'] { appearance: none; display: inline-grid; place-content: center; border: 1px solid var(--border); border-radius: var(--radius-small-control); background: transparent; }
+input[type='checkbox']:checked::after { content: '✓'; font-size: 13px; line-height: 1; color: var(--selection-on-fill); }
 
 .panel-surface, .result-section, .result-settings, .option-group {
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--surface-radius, 0);
+  border-radius: var(--surface-radius, var(--radius-base));
 }
 .surface-rounded { --surface-radius: var(--radius-base); }
+.option-group-popover { border-radius: var(--radius-base); }

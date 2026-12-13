@@ -1,12 +1,13 @@
 <script lang="ts">
   import { onMount, tick, type Snippet } from 'svelte';
 
-  let { columns, minWidth = '16rem', gap = '20px', background = 'none', layout = 'flex' }: {
+  let { columns, minWidth = '16rem', gap = '20px', background = 'none', layout = 'flex', pageBackground = false }: {
     columns: readonly { id: string; content: Snippet; grow?: number; basis?: string }[];
     minWidth?: string;
     gap?: string;
     background?: 'none' | 'grid';
     layout?: 'flex' | 'weighted';
+    pageBackground?: boolean;
   } = $props();
   let container: HTMLDivElement;
   let observer: ResizeObserver | undefined;
@@ -41,13 +42,15 @@
   });
 </script>
 
-<div class="columns-container">
-<div class="content-columns" class:weighted={layout === 'weighted'} style:--column-tracks={columns.map(column => `${column.grow ?? 1}fr`).join(' ')} class:grid-background={background === 'grid'} bind:this={container} style:--column-min-width={minWidth} style:--column-gap={gap}>
+<div class="columns-container" class:page-background={pageBackground}>
+<div class="columns-background" class:grid-background={background === 'grid'}>
+<div class="content-columns" class:weighted={layout === 'weighted'} style:--column-tracks={columns.map(column => `${column.grow ?? 1}fr`).join(' ')} bind:this={container} style:--column-min-width={minWidth} style:--column-gap={gap}>
   {#each columns as column, index (column.id)}
     <div class="content-column" data-row-start={index === 0 ? '' : undefined} style:flex-grow={column.grow ?? 1} style:flex-basis={column.basis ?? 'min-content'}>
       {@render column.content()}
     </div>
   {/each}
+</div>
 </div>
 </div>
 
@@ -57,9 +60,14 @@
   .content-column::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(var(--column-gap) / -2); border-inline-start: 1px solid var(--border-subtle); pointer-events: none; }
   .content-column:first-child::before, .content-column[data-row-start]::before { display: none; }
   .columns-container { container: content-columns / inline-size; }
-  .weighted { display: grid; grid-template-columns: var(--column-tracks); gap: 48px; }
+  .page-background { margin-inline: calc(-1 * var(--page-content-inset, 0px)); }
+  .columns-background { position: relative; }
+  .weighted { display: grid; grid-template-columns: var(--column-tracks); gap: 64px; }
   .weighted > .content-column { min-width: 0; }
-  .grid-background { isolation: isolate; padding: 28px 24px; }
+  .grid-background { isolation: isolate; padding: 40px 36px; }
+  .grid-background > .content-columns { margin-inline: 96px; }
+  .page-background > .grid-background { padding-inline: 0; }
+  .page-background > .grid-background > .content-columns { margin-inline: var(--page-content-inset, 132px); }
   .grid-background::before {
     content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
     background:
@@ -68,7 +76,7 @@
       var(--details-wash-color);
   }
   .weighted > .content-column::before {
-    border: 0; width: 1px; inset-inline-start: -24px;
+    border: 0; width: 1px; inset-inline-start: -32px;
     background: linear-gradient(transparent, var(--details-divider-color) 24px, var(--details-divider-color) calc(100% - 24px), transparent);
   }
   @supports (mask-composite: intersect) {
@@ -81,10 +89,11 @@
     .grid-background::before { background: radial-gradient(ellipse at center, var(--details-wash-color), transparent 78%); }
   }
   @container content-columns (width < 960px) {
-    .grid-background { --details-fade-x: 32px; --details-fade-y: 28px; --details-divider-color: var(--details-divider-color-narrow); padding: 24px 20px; }
-    .weighted { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+    .grid-background { --details-fade-x: 32px; --details-fade-y: 28px; --details-divider-color: var(--details-divider-color-narrow); padding: 36px 28px; }
+    .grid-background > .content-columns { margin-inline: clamp(16px, 4vw, 32px); }
+    .weighted { grid-template-columns: minmax(0, 1fr); gap: 56px; }
     .weighted > .content-column:not(:first-child)::before {
-      display: block; inset: -20px 0 auto; width: auto; height: 1px;
+      display: block; inset: -28px 0 auto; width: auto; height: 1px;
       background: linear-gradient(to right, transparent, var(--details-divider-color) 24px, var(--details-divider-color) calc(100% - 24px), transparent);
     }
   }

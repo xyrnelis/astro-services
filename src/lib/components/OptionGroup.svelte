@@ -35,7 +35,7 @@
           onclick={() => activeHelp = activeHelp === helpId ? '' : helpId}
           onkeydown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); activeHelp = helpId; } }}>i</button>
         {#if activeHelp === helpId}
-          <p id={helpId} class="option-group-popover" role="tooltip">{option.help}</p>
+          <p id={helpId} class="option-group-popover selection-surface" role="tooltip">{option.help}</p>
         {/if}
       </div>
     {/each}

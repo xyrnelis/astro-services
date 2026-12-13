@@ -48,12 +48,14 @@
     <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
   </button>
   {#if open}
-    <div class="options panel-surface surface-rounded" id={`${id}-options`} role="listbox" aria-labelledby={id}>
+    <div class="options panel-surface surface-rounded selection-surface" id={`${id}-options`} role="listbox" aria-labelledby={id}>
+      <div class="option-list">
       {#each options as option, index (option.value)}
         <div id={`${id}-option-${index}`} role="option" tabindex="-1" aria-selected={value === option.value} class:active={active === index}
           onpointermove={() => active = index} onmousedown={(event) => event.preventDefault()} onclick={() => choose(index)}
           onkeydown={(event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); choose(index); } }}>{option.label}</div>
       {/each}
+      </div>
     </div>
   {/if}
 </div>
@@ -63,8 +65,7 @@
   button { width: 100%; min-height: var(--field-height); display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: var(--field-padding-block) var(--field-padding-inline); text-align: left; font: inherit; font-size: var(--action-font-size); }
   button span { min-width: 0; overflow-wrap: anywhere; }
   svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; }
-  .options { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 10; max-height: 240px; overflow-y: auto; padding: 4px; box-shadow: var(--popover-shadow); }
+  .options { position: absolute; top: calc(100% + 4px); inset-inline: 0; z-index: 10; padding: 8px; }
+  .option-list { max-height: 240px; overflow-y: auto; }
   [role='option'] { padding: 8px; overflow-wrap: anywhere; }
-  [role='option'].active { background: var(--field); color: var(--text); }
-  [role='option'][aria-selected='true'] { color: var(--accent-primary); }
 </style>

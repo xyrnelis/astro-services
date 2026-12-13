@@ -5,7 +5,9 @@
   import '../styles.css';
   import '#lib/presentation/patterns/control-sizes.css';
   import '#lib/presentation/patterns/compact-patterns.css';
+  import '#lib/presentation/patterns/navigation-patterns.css';
   import '#lib/presentation/patterns/chart-patterns.css';
+  import '#lib/presentation/patterns/selection-patterns.css';
   import '#lib/presentation/patterns/natal-detail-patterns.css';
   import SiteStarfield from '#lib/components/SiteStarfield.svelte';
   import EntryZodiacAnimation from '#lib/components/EntryZodiacAnimation.svelte';

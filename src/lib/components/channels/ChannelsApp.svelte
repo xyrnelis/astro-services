@@ -36,10 +36,11 @@
 <SiteNavigation {active} {hasResults} onSelect={selectView} />
 <div class="workspace">
 <main class="page-shell">
+<div class="page-content">
   <div id="panel-natal" role="tabpanel" aria-labelledby="tab-natal" hidden={active !== 'natal'} tabindex="0">
     <div class="entry-hero card--stellar" hidden={!entryVisible}>
       <header class="entry-intro">
-        <h3 class="type-heading-3">Натальная карта</h3>
+        <h3 class="entry-heading">Натальная карта</h3>
       </header>
       <BirthForm />
     </div>
@@ -49,7 +50,7 @@
     </div>
     {#if hasResults && !editingBirth}
       <button class="birth-summary-button" type="button" onclick={() => editingBirth = true}>{birthSummary}</button>
-      <h1 class="natal-title">Натальная карта</h1>
+      <h1 class="heading-1">Натальная карта</h1>
       <PositionsView />
     {/if}
   </div>
@@ -66,6 +67,7 @@
     <span aria-hidden="true"> · </span>
     <a href={publicAsset('NOTICE.html')}>Лицензии компонентов</a>
   </footer>
+</div>
 </main>
 </div>
 
@@ -84,5 +86,4 @@
   .entry-intro { text-align: center; }
   .entry-hero[hidden] { display: none; }
   .birth-summary-button { border: 0; padding: 0; background: transparent; color: var(--text-muted); font: inherit; text-align: left; }
-  .natal-title { font-family: var(--font-display); font-size: var(--natal-heading-1-size); margin: 8px 0 20px; }
 </style>

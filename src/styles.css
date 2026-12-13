@@ -33,6 +33,13 @@
   --status-info: #A0C8FF;
   --score-reception: #83DFB4;
   --highlight-element: #D4B5FF;
+  --selection-foreground: var(--text);
+  --selection-outline: var(--text);
+  --selection-glow: var(--highlight-element);
+  --selection-surface: var(--field);
+  --selection-on-fill: var(--background);
+  --selection-glow-radius: 4px;
+  --selection-shadow: 0 0 calc(2 * var(--selection-glow-radius)) var(--selection-glow);
   --score-boundary: var(--highlight-element);
   --on-primary: #fff;
   --on-secondary: #000;
@@ -99,6 +106,7 @@
 
 :root {
   --radius-base: 8px;
+  --radius-small-control: 2px;
   --font-display: Miratrix, 'Arial Black', 'DejaVu Sans', sans-serif;
   --font-body: Manrope, Arial, sans-serif;
   --font-technical: 'IBM Plex Mono', monospace;
@@ -132,6 +140,8 @@ h3 { font-size: 18px; line-height: 1.4; }
 .brand-wordmark > span { display: block; font-size: 16px; line-height: 1.4; margin-top: 3px; letter-spacing: var(--mira-tracking-small); }
 .workspace { position: relative; isolation: isolate; }
 .page-shell { position: relative; width: 100%; padding: var(--page-section-gap) var(--page-gutter) 12px; }
+.page-shell { container: page-shell / inline-size; }
+.page-content { --page-content-inset: clamp(0px, calc((100vw - 1040px) * .1375), 132px); margin-inline: var(--page-content-inset); min-width: 0; flex: 1; display: flex; flex-direction: column; }
 .page-header { position: relative; padding: 16px 0 32px; isolation: isolate; }
 .channels-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
 .channels-settings-toggle { padding: 12px 18px; border: 1px solid var(--border); border-radius: var(--radius-base); background: var(--surface); color: var(--accent-secondary);  }
@@ -142,7 +152,7 @@ h3 { font-size: 18px; line-height: 1.4; }
 .card--stellar {
   position: relative; isolation: isolate; overflow: hidden;
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-base, 8px);
+  border-radius: var(--radius-base);
 }
 .card--stellar::before {
   content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -173,9 +183,9 @@ input[type='checkbox'] { width: var(--checkbox-size); height: var(--checkbox-siz
 input[type='date'], input[type='time'], input[type='number'], input[name='time'], input[name='utcOffset'] { font-family: var(--font-technical); }
 input[type='date']::-webkit-calendar-picker-indicator,
 input[type='time']::-webkit-calendar-picker-indicator { display: none; }
-.primary-button, .secondary-button, .city-option { min-height: var(--action-height); padding: var(--action-padding-block) var(--action-padding-inline); border: 1px solid var(--border); border-radius: 0; font-size: var(--action-font-size); line-height: 1.4;  }
+.primary-button, .secondary-button, .city-option { min-height: var(--action-height); padding: var(--action-padding-block) var(--action-padding-inline); border: 1px solid var(--border); border-radius: var(--radius-base); font-size: var(--action-font-size); line-height: 1.4;  }
 .birth-form-content { min-width: 0; font-family: var(--font-technical); }
-.birth-pane button { border-radius: var(--radius-base); }
+.birth-pane button:not(.bp-compact-cut) { border-radius: var(--radius-base); }
 .primary-button { color: var(--on-primary); background: var(--accent-primary); border-color: var(--accent-primary); }
 .secondary-button { color: var(--text); background: var(--field); }
 .primary-button:hover:not(:disabled) { filter: brightness(1.1); }
@@ -200,7 +210,7 @@ output { display: block; padding: 12px 0 0; overflow-wrap: anywhere; color: var(
 .option-group-row { position: relative; display: flex; align-items: start; gap: 8px; max-width: 100%; }
 .option-group-row label { align-items: start; }
 .option-group-row input { margin-top: 4px; }
-.option-group-help { display: inline-grid; place-items: center; flex: none; width: var(--help-control-size); height: var(--help-control-size); padding: 0; border: 1px solid var(--border); border-radius: 50%; background: var(--field); color: var(--text); cursor: help; font-size: var(--action-font-size); }
+.option-group-help { display: inline-grid; place-items: center; flex: none; width: var(--help-control-size); height: var(--help-control-size); padding: 0; border: 1px solid var(--border); border-radius: var(--radius-base); background: var(--field); color: var(--text); cursor: help; font-size: var(--action-font-size); }
 .option-group-popover { position: absolute; z-index: 10; top: calc(100% + 6px); left: 0; width: min(420px, 100%); min-width: min(240px, 100%); padding: 12px; margin: 0; color: var(--text); background: var(--field); border: 1px solid var(--border); box-shadow: var(--popover-shadow); overflow-wrap: anywhere; animation: appear 150ms; }
 .results { display: flex; flex-direction: column; gap: 16px; }
 .table-scroll { max-width: 100%; overflow-x: auto; }
@@ -238,7 +248,7 @@ th:first-child, td:first-child { text-align: left; }
 .step li span, .reception-group li span { min-width: 0; }
 .empty-step, .empty-receptions, .birth-summary, .leader-line { color: var(--text-muted); }
 .receptions, .personality-core { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--border); }
-.receptions h3 { margin-bottom: 10px; }
+.receptions h3:not(.heading-3) { margin-bottom: 10px; }
 .receptions ul { display: flex; flex-direction: column; gap: 8px; padding-left: 20px; }
 .receptions li { overflow-wrap: anywhere; }
 .reception-group + .reception-group { margin-top: 16px; }
@@ -288,8 +298,7 @@ button, a, input, select, summary { transition: color 150ms, background-color 15
 .symbol-text > .astro-symbol { display: block; flex: none; }
 
 /* Natal result heading hierarchy. */
-.natal-heading-2 { font-family: var(--font-display); font-size: var(--natal-heading-2-size); font-synthesis: none; }
-.natal-details h3 { font-family: var(--font-display); font-size: var(--natal-heading-3-size); font-synthesis: none; }
+
 .natal-details .personality-core, .natal-details .receptions { margin-top: 0; padding-top: 0; border-top: 0; }
 .natal-details .receptions + .receptions { margin-top: 18px; }
 

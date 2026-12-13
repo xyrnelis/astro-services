@@ -26,6 +26,8 @@ display data and do not implement calculation rules.
 - Place the birth form directly inside the outer card without an inner card
   surface or border. Size it to the available content width and preserve the
   responsive form layout, scrolling, field feedback and existing controls.
+- Place the birth-form settings button at the outer card's top-right corner.
+  Keep the date/time and city blocks compact while retaining reserved feedback space.
 - Compact entry spacing, typography and controls as proposed: form labels and
   fields 14 px, buttons 16 px, and a 40 px minimum control height on desktop
   windows up to 760 px tall. Adjust shared styles, not component-local styles.
@@ -48,14 +50,23 @@ display data and do not implement calculation rules.
   weights and preferred widths, wraps when needed, and places vertical dividers
   between adjacent columns in the same row. Keep existing calculated entries,
   empty states, controls and explanations. Use Miratrix level-three headings;
-  object positions and cusp headings use level two. Reflow on narrow screens.
+  object positions and cusp headings also use level three. Reflow on narrow screens.
 - The detail panel fills the existing full-width results shell with no nested
-  width cap or centered container, using 28 px vertical and 24 px outer
+  width cap or centered container, using 40 px vertical and 36 px outer
   horizontal padding. Desktop column weights are
-  1.02 / .96 / 1.12 with 24 px clearance on each side of the dividers.
-- Below 960 px available component width, stack in reading order with 24 px
-  vertical and 20 px horizontal padding and 20 px clearance on either side
-  of horizontal dividers. All pages share horizontal gutters of `clamp(16px, 2.5vw, 48px)`.
+  1.02 / .96 / 1.12 with 32 px clearance on each side of the dividers.
+  The shared page content boundary uses an additional responsive inset from
+  the outer workspace. Headings, birth summary, positions, chart/settings
+  panels, detail groups and footer use this boundary on every workspace screen.
+  The natal grid extends to the outer workspace boundary; its content consumes
+  the shared inset once, preserving the approved text-to-grid distance.
+- Below 960 px available component width, stack in reading order with 36 px
+  vertical and 28 px horizontal padding and 28 px clearance on either side
+  of horizontal dividers. The shared content inset is zero up to 1040 px viewport
+  width, grows linearly to 132 px at 2000 px, and stays capped there:
+  `clamp(0px, (100vw - 1040px) * .1375, 132px)`. All pages retain the outer horizontal
+  gutters of `clamp(16px, 2.5vw, 48px)`. Component interiors keep their own spacing;
+  nested components must not apply the shared page inset again.
 - Titles use 20/26 px, body text 16/23 px and secondary text 14/20 px. Core
   controls stack with 16 px checkboxes, 8 px label gaps, 28 px row rhythm and
   20 px before glyphs; narrow layouts enlarge label hit areas. Titles have
@@ -63,7 +74,16 @@ display data and do not implement calculation rules.
   icons sized to the adjacent text (16 px planets, 14 px metadata symbols).
   Use 12–14 px between groups; receptions have 12 px between pairs and 18 px
   before the boundary-reception subsection.
-- A single decoration-only wash and 18 px grid fades independently along both
+- In the natal detail columns, headings use the primary text color; content,
+  including core option labels, counts, boundary entries and receptions, uses
+  the shared muted text color. Preserve separately colored scoring indicators.
+- Arrange boundary planet groups in one, two or three subcolumns based on the
+  boundary section's available width: two from 320 px and three from 480 px.
+  Keep each planet and its metadata together and retain their reading order.
+- Keep reception pair text and the connecting arrow together without distributing
+  extra space between them; wrap within the available width. Boundary metadata
+  remains on its own line below the pair.
+- A single decoration-only wash and 18 px grid fade independently along both
   axes. The violet theme uses the supplied prototype colors; the red theme
   derives colors from semantic accents. Mask only the pseudo-element and
   use a radial wash fallback when intersecting masks are unsupported.
@@ -78,9 +98,13 @@ display data and do not implement calculation rules.
   for the selected settings, without changing calculation logic or data.
 - The Channels page includes a calculation settings toggle. Settings are collapsed initially and retain their selections when
   opened or closed.
+- The calculation settings container uses the shared stellar outer card; inner
+  option groups retain their own styling and help popovers must not be clipped.
 - The stacked chart and calculation detail panel retain the shared stellar
   frame, Miratrix headings and 14 px medium captions. The unframed radar is owned by
   [radar UI requirements](08-channel-radar-ui.md). The stacked legend colors its glyphs.
+- Both chart headings and captions sit outside chart frames, aligned to their
+  layout column edges. The stacked chart retains internal card padding.
 - Use a common scale for all stacked rows. Preserve channel order, names,
   values and glyphs; do not rely on color alone to identify a channel.
 - Selecting a constellation marker or stacked row opens a detail panel for

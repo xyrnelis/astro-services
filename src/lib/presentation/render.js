@@ -179,11 +179,11 @@ function renderReceptions(receptions, positions, structured = false) {
     return `<li>${escapeHtml(receptionListTitle({ planets: [first, second] }, positions))}</li>`;
   }).join('');
   const content = items || '<p class="empty-receptions">Взаимные рецепции не обнаружены</p>';
-  return `<section class="receptions"><h3>Взаимные рецепции</h3>${items ? `<ul>${items}</ul>` : content}</section>`;
+  return `<section class="receptions"><h3 class="heading-3">Взаимные рецепции</h3>${items ? `<ul>${items}</ul>` : content}</section>`;
 }
 
 function renderBoundaryMemberships(memberships, grouped = false, positions = {}) {
-  if (!memberships.length) return '<section class="receptions"><h3>Пограничности</h3><p class="empty-receptions">Пограничные положения не обнаружены</p></section>';
+  if (!memberships.length) return '<section class="receptions"><h3 class="heading-3">Пограничности</h3><p class="empty-receptions">Пограничные положения не обнаружены</p></section>';
   const renderItem = (membership) => {
     const planet = PLANET_LABELS[membership.planetId] ?? escapeHtml(membership.planetId);
     if (membership.kind === 'sign') {
@@ -210,7 +210,7 @@ function renderBoundaryMemberships(memberships, grouped = false, positions = {})
     }).join('<span class="boundary-separator" aria-hidden="true">·</span>');
     return `<li class="boundary-object"><span class="boundary-symbol">${PLANET_LABELS[planetId] ?? escapeHtml(planetId)}</span><div class="boundary-content"><div class="boundary-name">${escapeHtml(PLANET_NAMES[planetId] ?? planetId)}</div><div class="boundary-metadata">${details}</div></div></li>`;
   }).join('') : memberships.map(renderItem).join('');
-  return `<section class="receptions"><h3>Пограничности</h3><ul>${items}</ul></section>`;
+  return `<section class="receptions${grouped ? ' boundary-memberships' : ''}"><h3 class="heading-3">Пограничности</h3><ul>${items}</ul></section>`;
 }
 
 function renderBoundaryReceptions(receptions, structured = false) {
@@ -228,7 +228,7 @@ function renderBoundaryReceptions(receptions, structured = false) {
     }
     return `<li>${escapeHtml(title)} (пограничность: ${triggers})</li>`;
   }).join('');
-  return `<section class="receptions"><h3>${structured ? 'С учётом пограничности' : 'Взаимные рецепции с пограничностью'}</h3><ul>${items}</ul></section>`;
+  return `<section class="receptions"><h3 class="heading-3">${structured ? 'С учётом пограничности' : 'Взаимные рецепции с пограничностью'}</h3><ul>${items}</ul></section>`;
 }
 
 function renderCoreReason(event) {

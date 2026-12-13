@@ -32,7 +32,7 @@
     <div class="natal-overview">
       <div class="chart-placeholder" aria-hidden="true"></div>
       <section class="position-column">
-        <h2 class="natal-heading-2">Положения объектов</h2>
+        <h3 class="heading-3">Положения объектов</h3>
         <table class="natal-table" aria-label="Положения объектов"><tbody>
           {#each DISPLAY_PLANETS as planet (planet)}
             {@const position = chart.positions[planet]}
@@ -47,7 +47,7 @@
         </tbody></table>
       </section>
       <section class="cusp-column">
-        <h2 class="natal-heading-2">Куспиды домов</h2>
+        <h3 class="heading-3">Куспиды домов</h3>
         <table class="natal-table" aria-label="Куспиды домов"><tbody>
           {#each chart.cusps as cusp, index (index)}
             {@const placement = cuspPosition(cusp)}
@@ -64,7 +64,7 @@
       {#snippet coreColumn()}<PersonalityCore />{/snippet}
       {#snippet boundaryColumn()}{@html parts.boundaries}{/snippet}
       {#snippet receptionColumn()}{@html parts.receptions}{@html parts.boundaryReceptions}{/snippet}
-      <ContentColumns layout="weighted" background="grid" columns={[
+      <ContentColumns layout="weighted" background="grid" pageBackground columns={[
         { id: 'core', content: coreColumn, grow: 1.02 },
         { id: 'boundaries', content: boundaryColumn, grow: .96 },
         { id: 'receptions', content: receptionColumn, grow: 1.12 },

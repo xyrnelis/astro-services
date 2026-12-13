@@ -98,9 +98,7 @@
   function polygon(getRadius: (value: number) => number) {
     return points.map((item, index) => point(index, getRadius(item.value)).join(',')).join(' ');
   }
-  function buttonPath(width: number, outset = 0) {
-    return `M${6 - outset},${-outset} H${width + outset} V${20 + outset} L${width - 6 + outset},${26 + outset} H${-outset} V${6 - outset} Z`;
-  }
+
 </script>
 
 {#snippet itemContent(item: RadialDatum, index: number)}
@@ -114,8 +112,8 @@
     {@const width = (item.iconCount ?? 1) > 1 ? 78 : 50}
     <span class="button-face" style:--face-width={`${width}`}>
       <svg class="button-frame" viewBox={`-4 -4 ${width + 8} 34`} aria-hidden="true">
-        <path class="button-outline" d={buttonPath(width)} vector-effect="non-scaling-stroke" />
-        <path class="focus-outline" d={buttonPath(width, 3)} vector-effect="non-scaling-stroke" />
+        <rect class="button-outline" width={width} height="26" style="rx: var(--radius-base)" vector-effect="non-scaling-stroke" />
+        <rect class="focus-outline" x="-3" y="-3" width={width + 6} height="32" style="rx: calc(var(--radius-base) + 3px)" vector-effect="non-scaling-stroke" />
       </svg>
       {@render itemContent(item, index)}
     </span>
@@ -205,7 +203,7 @@
   .profile { stroke: none; }
   .profile-outline { fill: none; stroke: var(--chart-accent); stroke-width: 1.9; stroke-linejoin: round; }
   .node { fill: var(--chart-accent); stroke: var(--chart-accent); stroke-width: 1.7; }
-  .node.picked { fill: var(--text); stroke: var(--highlight-element); filter: drop-shadow(0 0 4px var(--highlight-element)); }
+  .node.picked { fill: var(--selection-foreground); stroke: var(--selection-glow); filter: drop-shadow(0 0 4px var(--selection-glow)); }
   .center-ring { fill: none; stroke: var(--chart-accent); stroke-opacity: .72; stroke-width: 1.05; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--chart-accent) 62%, transparent)); }
   .radial .marker, .center-mark { --radar-unit: calc(100cqw / 480); position: absolute; transform: translate(-50%, -50%); }
   .center-mark { inset: 50% auto auto 50%; color: var(--text); pointer-events: none; }

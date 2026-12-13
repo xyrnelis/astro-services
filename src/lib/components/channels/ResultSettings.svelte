@@ -30,7 +30,7 @@
 <svelte:window onclick={closeHelpOnOutsideClick} onkeydown={closeHelpOnEscape} />
 
 {#if session.response}
-  <section id="result-settings" class="result-settings" aria-label="Настройки расчёта" hidden={!open}>
+  <section id="result-settings" class="result-settings card--stellar" aria-label="Настройки расчёта" hidden={!open}>
     <div class="settings-columns">
       <OptionGroup id="reception" title="Взаимные рецепции" toggleLabel="Учитывать при расчёте"
         checked={session.receptionEnabled} onChange={(checked) => session.receptionEnabled = checked}
@@ -41,3 +41,8 @@
     </div>
   </section>
 {/if}
+
+<style>
+  .result-settings { overflow: visible; }
+  .result-settings::before { border-radius: inherit; }
+</style>

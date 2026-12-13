@@ -226,9 +226,10 @@
 <section class="birth-form-content" aria-labelledby="birth-data-title">
   <div class="birth-heading">
     <h2 id="birth-data-title" tabindex="-1" bind:this={settingsHeading}>{settingsOpen ? 'Настройки карты' : 'Данные рождения'}</h2>
-    <button class="bp-compact-cut bp-compact-control bp-pad-icon-sm bp-surface-quiet" type="button" bind:this={settingsButton}
+    <button class="birth-settings-button bp-compact-cut bp-compact-control bp-pad-icon-sm bp-surface-quiet" type="button" bind:this={settingsButton}
       aria-label="Настройки карты" title="Настройки карты" aria-controls="birth-settings" aria-expanded={settingsOpen}
       onclick={() => showSettings(!settingsOpen)}>
+      <span class="cut-selection-outline" aria-hidden="true"></span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.7 2.4a7 7 0 0 1 1.6.9l2.4-.6 2 3.5-1.7 1.8a7 7 0 0 1 0 2l1.7 1.8-2 3.5-2.4-.6a7 7 0 0 1-1.6.9L14 21h-4l-.7-2.4a7 7 0 0 1-1.6-.9l-2.4.6-2-3.5 1.7-1.8a7 7 0 0 1 0-2L3.3 9.2l2-3.5 2.4.6a7 7 0 0 1 1.6-.9L10 3Z"/><circle cx="12" cy="12" r="2.8"/></svg>
     </button>
   </div>
@@ -287,6 +288,8 @@
 </section>
 
 <style>
+  .birth-form-content { position: static; }
+  .birth-settings-button { position: absolute; top: var(--entry-padding-top); right: var(--entry-padding-inline); z-index: 2; }
   .birth-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .birth-heading h2 { margin: 0; }
   #birth-form { display: grid; grid-template-columns: minmax(0, 1fr); }

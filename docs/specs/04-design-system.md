@@ -35,7 +35,7 @@ Apply the approved Astro Editorial design with switchable purple and red accents
 - **Ex-01:** A font is unavailable; fallback typography remains readable (FR-02).
 - **Ex-02:** A navigation destination has no calculated data yet; follow FR-05.
 **Acceptance Scenarios:**
-- **AS-01:** Given a 1920 px desktop viewport, when loaded, the header and workspace span the viewport; both content edges are inset 64 px and no 1180 px content cap remains (FR-03).
+- **AS-01:** Given a 1920 px desktop viewport, the workspace spans the viewport without an 1180 px cap; content and decorative edges follow the shared boundaries in [channel charts](06-channel-charts-and-compact-entry.md#natal-results-layout).
 - **AS-02:** Given the default dark theme, when inspecting rendered controls and panels, their roles resolve to DT-01 and DT-02; typography resolves to DT-03 (FR-01–FR-02).
 - **AS-03:** Given 390 px and 850 px viewports, when the same screen is opened, content reflows and long labels remain readable; a wide table can scroll inside its own container (FR-06).
 - **AS-25:** Given a theme is selected, its accent follows DT-01 and the remaining semantic colors and native-control appearance retain the dark palette. Changing theme preserves the visible product information, selections, disclosures and focus (FR-25).
@@ -61,6 +61,9 @@ The design-rule category replaces Business Rules for this presentation-only feat
 - **FR-04:** The natal workspace presents the entry form, positions and Personality Core; the channels workspace presents result settings and results. Preserve the semantic heading hierarchy and existing footer links. Channel result presentation follows [channel charts](06-channel-charts-and-compact-entry.md).
 - **FR-05:** Use the Zodiac Mechanics identity and two workspace tabs: `Натальная карта` and `Каналы`. Keep the active tab indicated and keyboard accessible; disable `Каналы` until results exist and return to `Натальная карта` when results are cleared. The header scrolls in normal document flow.
 - **FR-06:** The layout reflows when content cannot fit. Navigation and labels wrap, and wide data tables scroll locally. Use 720 px for compact navigation and mobile insets. Validate wrapping and zoom during user visual review.
+- At viewport widths up to 1200 px, stack the navigation actions below the
+  centered tabs. Keep theme and updates controls available on mobile. At wider
+  widths, place the actions beside the tabs without overlap.
 
 - **FR-25:** The presentation layer MUST support changing between `dark` and `light` without reloading the page or changing displayed product data, form selections, expanded content or focus. Start in `dark`. Provide an accessible top-navigation switch with a distinct icon and current theme name: `Фиола` when off selects `dark`; `Редди` when on selects `light`. The initial selection is `dark`. The `light` theme overrides the primary and tertiary accents as specified in DT-01; other base roles remain shared and derived roles update accordingly. Theme changes apply consistently to controls, native fields, tables, feedback, icons and decorative graphics. Typography, layout and motion preferences remain common to both themes. Future palettes must use the same semantic roles and pass the same accessibility checks.
 
@@ -81,6 +84,9 @@ These named groups own the shared visual values. Names are semantic documentatio
 - `field`: `#242134`
 - `text`: `#F5F1FC`
 - `text-muted`: `#BDB5D0`
+- Use `text` for headings and birth-form labels; use `text-muted` for less
+  prominent text, including natal-detail content as specified in
+  [channel charts](06-channel-charts-and-compact-entry.md#natal-results-layout).
 - `border`: `#827895`
 - `border-subtle`: 32% `border` mixed with transparency; used for the outer entry card.
 - `border-prominent`: 76% `border` mixed with `surface`; used for the compact navigation button border.
@@ -89,7 +95,25 @@ These named groups own the shared visual values. Names are semantic documentatio
 - `status-info`: `#A0C8FF`
 - `score-reception`: `#83DFB4`
 - `highlight-element`: `#D4B5FF`; shared lavender for highlighted elements.
-- Selected chart-label buttons use `text` for content and outline, with a `highlight-element` glow.
+- Selected chart-label and compact buttons use `text` for content
+  and outline, with a `highlight-element` glow. Compact disclosure buttons,
+  including “Что нового”, use this treatment while expanded. Hover and keyboard
+  focus remain independent states; disabled controls do not receive selection glow.
+- Navigation tabs retain their separate accent-gradient outline and glow.
+- Selection glow follows the component outline without casting shadows from text.
+- Do not clip open popovers or their entrance animation to a rectangular box;
+  the shaped border and its glow must remain visible beyond the panel bounds.
+- Shared selection roles: `selection-foreground` and `selection-outline` use
+  `text`; `selection-glow` uses `highlight-element`; `selection-surface` uses
+  `field`; `selection-on-fill` uses `background`. Change these theme roles to
+  update the common treatment for controls and open surfaces together.
+- Focused fields, checked checkboxes, expanded dropdown triggers and open
+  dropdown/help/news surfaces use the shared selection treatment. Selected list
+  options use its outline; keyboard/pointer-active options have an independent
+  dashed indicator. Disabled controls retain their disabled appearance.
+- Match glow spread across rectangular and cut-corner controls: a 4 px
+  drop-shadow blur corresponds to an 8 px box-shadow blur. Focused fields use
+  the bright border and glow as their focus indicator without a second outline.
 - `score-boundary`: uses `highlight-element` for boundary-related scores.
 
 This palette is the shared base definition. For `light`, set `accent-primary` to `#FF7185` and `accent-tertiary` to `#6247AA`; derived roles follow them. Both themes retain dark native-control appearance. Separate semantic roles may resolve to the same color. Preserve role identity to allow independent future changes. The original 17-color exploratory palette remains in R1; it is not an additional active production palette.
@@ -111,6 +135,13 @@ Calculated checks for the fixed palette (sRGB relative luminance): text/backgrou
 - Current presentation uses normal font weight throughout, including headings, controls and emphasized text. Font-face weight descriptors identify the available files and do not set displayed weight.
 
 - Display and navigation family: Miratrix. Angry is an earlier explored family, inactive in the approved application composition.
+- Shared result headings use three Miratrix styles: level 1 at 42 px / 1.13,
+  with 0.04em letter spacing; level 2 at 26 px / 1.25 and level 3 at 20 px / 1.3,
+  both with 0.1em letter spacing. Each level owns size, line height and tracking.
+  Bottom margins are 24 px, 20 px and 16 px for levels 1, 2 and 3 respectively.
+  Apply these across
+  natal and channel results. The entry-card title and form labels retain their
+  separate compact-entry typography.
 - Body family: Manrope; base 14 px / 1.5; longer paragraphs may use 1.55–1.6.
 - Technical family: IBM Plex Mono for numbers, dates, times, coordinates, degrees, scores, technical labels and captions.
 - Large page heading: Miratrix, fluid `clamp(34px, 5.3vw, 76px)`, line-height 1.13 in the display treatment; mobile 34 px. Verify font rendering with the delivered font.
@@ -128,7 +159,16 @@ Calculated checks for the fixed palette (sRGB relative luminance): text/backgrou
 
 - All-page horizontal content and navigation inset: `clamp(16px, 2.5vw, 48px)`. Desktop application section gap: 16 px.
 - Default v4 density: 12 px; panel padding: density + 6 px (18 px); table vertical cell padding: density × 0.65; horizontal cell padding: 7 px.
-- Rectangular card/control radius: 0 px in delivered v4 defaults; outline panel variant; filled matrix highlight. Semantic round switches, dots and circular help/brand graphics retain their own geometry.
+- Default bordered UI radius: `radius-base`, 8 px. Cut-1 rounds all four corners.
+- Small checkbox controls use `radius-small-control`, 2 px, independently of
+  the radius of larger fields and buttons.
+  Cut-2 cuts top-left and bottom-right diagonally and rounds only the remaining
+  two corners to 8 px; diagonal transitions are softened by approximately 6 px.
+  Use cut-2 for “Что нового” and its panel. The house-system dropdown and list use cut-1.
+  Icon-only controls, including theme and birth-form settings, use cut-1.
+  Other fields, buttons, popovers, cards and navigation use cut-1. Inset layers follow the outer
+  contour with their border thickness subtracted. Chart geometry, stars and
+  loading indicators retain their semantic shapes.
 - Panel outline: 1 px solid `border`; entry control sizing follows [compact entry](06-channel-charts-and-compact-entry.md).
 - Desktop navigation: 12 px vertical padding and min-height 110 px, allowing wrapping; horizontal padding follows the content inset.
 - Mobile v4 reference: 12 px content/navigation inset, 8 px density, one-column form and summaries; compact logo per part 3.
