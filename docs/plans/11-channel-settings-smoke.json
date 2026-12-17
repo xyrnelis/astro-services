@@ -1,0 +1,66 @@
+{
+  "date": "2026-12-14",
+  "status": "passed-with-observation",
+  "browser": "Chrome/159.0.8154.58",
+  "method": "headed Chrome DevTools Protocol",
+  "fixture": "dense-boundaries",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "devicePixelRatio": 1
+  },
+  "input": "Trusted CDP mouse and keyboard events; direct application access was read-only inspection and synthetic chart initialization.",
+  "checks": [
+    {
+      "name": "Real application opens all 26 settings and 15 approved help controls",
+      "passed": true
+    },
+    {
+      "name": "Tab reaches all 15 helps, including disabled settings; focus/Enter/Space open, Escape closes without changing inputs",
+      "passed": true
+    },
+    {
+      "name": "Mouse hover, click toggle, outside dismissal and single-popover behavior work for all 15 helps",
+      "passed": true,
+      "coverageNote": "All help icons were hovered individually. Switching to an adjacent help icon covered by the current popover requires dismissal first; see the help-overlay observation."
+    },
+    {
+      "name": "Dependencies retain gated values, clear same-sign conjunction flags only as specified, and Close discards drafts/restores focus",
+      "passed": true
+    },
+    {
+      "name": "Comma decimals, one-degree stepping, bounds and invalid-save protection work with real keyboard text input",
+      "passed": true
+    },
+    {
+      "name": "Reset is draft-only and unchanged keyboard Save closes without replacing the selected result",
+      "passed": true
+    },
+    {
+      "name": "Changed keyboard Save updates channel charts, preserves Core/response/detail selection and returns focus to the settings toggle",
+      "passed": true
+    },
+    {
+      "name": "Cancelled reset preserves the saved profile; saved reset restores school settings without changing Core",
+      "passed": true
+    }
+  ],
+  "observations": [
+    {
+      "id": "help-overlay",
+      "severity": "low",
+      "observation": "An open, mouse-focused base-help-step9 popover covers the adjacent base-help-step10 help target; outside click or Escape is required before that adjacent target is reachable.",
+      "hit": {
+        "help": null,
+        "popover": "base-help-step9"
+      }
+    }
+  ],
+  "limitations": [
+    "Mouse and keyboard only; no physical touch, responsive wrapping or user visual acceptance.",
+    "Clipboard integration was not exercised.",
+    "Selected-result identities checked for non-scoring actions; earlier benchmark covers exact scorer call counts."
+  ],
+  "completedAt": "2026-12-14T23:47:50.483513+03:00",
+  "reviewedOn": "2026-12-15"
+}

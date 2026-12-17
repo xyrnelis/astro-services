@@ -18,12 +18,12 @@ visual checks remain manual.
   positions panel, personality core and score results.
 - `BirthForm` owns city-search feedback and request invalidation separately
   from the calculation status held by `ChartSession`.
-- `src/lib/presentation/render.js` owns view-only matrix, award and position
-  markup helpers. `ChannelResults` adapts cached results to two data-driven
+- `src/lib/presentation/render.js` owns view-only award and position
+  markup helpers. `ChannelResults` adapts the selected result to two data-driven
   chart components and a selection-driven award detail panel in one responsive
-  row. It observes available content width to stack complete rows when needed. The previous
-  matrix/summary markup and renderer remain retained for a later decision.
-  Score selection reads cached variants; it does not recalculate.
+  row. It observes available content width to stack complete rows when needed. The obsolete
+  matrix/summary markup, rendering entry point and exclusive styles have been removed under [F-13](docs/specs/09-channel-presentation.md#retired-matrix-and-summaries-f-13).
+  Charts and details consume one selected result. Profile draft edits, chart selection and themes do not score; a changed active save invokes the scorer once.
 - `ConstellationChart` renders the [channel radar](docs/specs/08-channel-radar-ui.md)
   from display data. `ChannelsApp` supplies screen visibility through
   `ChannelResults`; response identity scopes its entrance independently of settings.
@@ -63,11 +63,12 @@ The headless calculation tree is `src/lib/calculation/`:
   positions and houses; `astronomy/time.js` resolves birth instants.
 - `use-cases/calculate-natal.js` coordinates the full calculation. It receives
   its ephemeris provider explicitly and imports no browser, Svelte, network or
-  SVG dependencies. It returns data serializable through JSON.
+  SVG dependencies. It returns JSON-serializable chart/birth data, fixed observations and Core,
+  without channel scores.
 - See [the provider contract](docs/models/EPHEMERIS-PROVIDER.md) for units,
   source attribution, error semantics and replacement rules.
 - Existing approved calculations remain specified by [specifications](docs/specs/)
-  and the [domain result model](docs/models/CHANNEL-CALCULATION-RESULT.md).
+  and the [selected-result model](docs/models/CHANNEL-SELECTED-RESULT.md).
 
 The core is not a microservice and has no separate deployment yet. It can be
 imported by another Node application and tested with mocked providers. A future
@@ -92,6 +93,8 @@ used by the UI. The calculation core does not import it. An HTTP gateway may be
 added later without changing the route-level contract; neither the network
 endpoint nor server compute is implemented in this version. All user data is
 currently calculated locally, except city lookup and Swiss resources.
+
+`ChartSession` also owns the [selected channel lifecycle](docs/models/CHANNEL-SELECTED-RESULT.md#lifecycle): a saved profile, chart revision and current selected result per layout. Active Channels visibility and profile saves invoke the local domain scorer without the gateway or provider. Scoring failures use the shared terminal reporter; stale chart/profile work is discarded. Charts and explanations consume the selected result. Natal calculation performs astronomy once and contains no channel scoring or variant maps; Core variants remain separate.
 
 `application/calculation-failure.js` handles active calculation failures for both
 manual and shared-input submissions. It owns field-error classification, the
@@ -132,8 +135,9 @@ owns the reporting contract. Provider/core validation stays at its existing boun
 
 ## Testing
 
-- Headless Node tests remain under `test/`; domain algorithms were moved without
-  changing their scoring rules, variant keys or ranking formulae.
+- Headless Node tests remain under `test/`. Selected-channel tests compare all
+  507 frozen configurations with approved differences; natal tests preserve
+  fixed observations and all eight Core options without a legacy calculator.
 - Entry renderer tests cover seeded geometry, graph evolution, pointer behavior,
   Canvas operations, local glyph loading and compiled-wrapper disposal. Fake
   Canvas calls do not verify painted appearance or browser frame timing.
@@ -157,3 +161,7 @@ owns the reporting contract. Provider/core validation stays at its existing boun
 `src/lib/presentation/theme.svelte.ts` owns a layout-scoped `ThemeController`, separate from `ChartSession`. The root layout provides it through context and synchronizes its selected ID to the document root. `src/app.html` supplies the initial dark selection. `src/styles.css` owns the shared initial palette and local font faces.
 
 The [design specification](docs/specs/04-design-system.md#functional-requirements) owns required behavior; the [theme architecture](docs/plans/07-design-system-implementation.md#theme-architecture) owns implementation details and verification limits. Both framework build modes pass. The compiled Svelte/JSDOM integration test verifies hydration, isolated theme selection and preservation of DOM/session state. Visual browser checks remain pending; see the plan for limits.
+
+## Planned channel migration
+
+[Feature-09](docs/plans/11-channel-calculation-implementation.md) implements selected-domain scoring, session lifecycle and profile-driven presentation under the [selected-result contract](docs/models/CHANNEL-SELECTED-RESULT.md). Its award traversal and ranking helpers keep profile-specific scoring separate from fixed observations/Core. Legacy channel calculators, variant maps, session options and render selectors are retired. Browser and performance acceptance remain later checks.

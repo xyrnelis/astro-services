@@ -52,6 +52,7 @@ display data and do not implement calculation rules.
 - Temporarily hide the natal page heading and empty chart placeholder.
   Place object positions and calculated house cusps together at the left edge
   in two content-sized columns. Stack the columns on narrow screens.
+  Display cusp longitudes within their calculated sign as `DD°MM′SS″`.
   Showing the chart area again requires a separately approved task.
 - Below, use a reusable content-column layout for Personality Core, boundary
   memberships, and both ordinary and boundary receptions. The layout accepts
@@ -154,15 +155,13 @@ display data and do not implement calculation rules.
   applicable empty-step messages. Filtering to a source-target pair must not
   change the meaning or wording of retained entries.
 - Place the panel beneath the composition chart on wide screens; on narrower
-  screens show charts and panel in reading order. Keep the existing matrix and
-  summary UI code and its calculations available but not displayed.
+  screens show charts and panel in reading order. Matrix/summary retirement
+  follows [F-13](09-channel-presentation.md#retired-matrix-and-summaries-f-13).
 - Reusable charts accept presentation data and callbacks; they must not know
   about channels, astrology, scoring or application state.
 
 ## Follow-up backlog
 
-- Decide whether to reuse or remove the retained matrix and summary UI, and
-  clean up any obsolete code only after that decision.
 - After the main implementation, establish and verify keyboard behavior,
   responsive layout, focus restoration and visual readability. User performs
   the visual check. These checks are pending, not completed acceptance.
@@ -172,3 +171,7 @@ display data and do not implement calculation rules.
 Verify chart values and displayed explanations against the selected calculation
 results, including reception and boundary options, and run focused checks and
 the applicable static check. Record the separate follow-up review as pending.
+
+## Channel calculation integration
+
+[Feature-09 presentation](09-channel-presentation.md) owns the implemented selected-profile data source and settings delta. Existing layout, radar, entry and detail interactions above remain authoritative; manual browser and visual acceptance are still pending.

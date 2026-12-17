@@ -2,7 +2,7 @@
   import { tick } from 'svelte';
   import { getChartSession } from '#lib/application/chart-session.svelte.ts';
   import type { CalculationResponse } from '#lib/application/contracts.ts';
-  import { renderChannelBody, renderMatrixParts, selectResultView } from '#lib/presentation/render.js';
+  import { renderSelectedChannelBody } from '#lib/presentation/render.js';
   import { PLANET_LABELS } from '#lib/presentation/icons.js';
   import { CHANNELS } from '#lib/calculation/domain/channels.js';
   import ConstellationChart from '#lib/components/charts/ConstellationChart.svelte';
@@ -17,21 +17,14 @@
   const number = new Intl.NumberFormat('ru-RU');
   const series = CHANNELS.map(({ id, label }) => ({ id, label }));
   const channelById = new Map(CHANNELS.map((channel, index) => [channel.id, { channel, index }]));
-  const view = $derived(session.response ? selectResultView(
-    session.response.calculation as Parameters<typeof selectResultView>[0],
-    session.receptionEnabled,
-    session.receptionKey,
-    { includeBoundaries: session.boundaryEnabled, boundaryOptionKey: session.boundaryKey },
-  ) : null);
-  // Retained for the matrix and summary follow-up decision.
-  const legacyMatrix = $derived(view ? renderMatrixParts(view.selected, view.composite) : null);
+  const view = $derived(session.selectedChannelResult);
   const totals = $derived(view ? series.map((item, index) => ({
-    ...item, value: view.selected.rowTotals[index].total,
+    ...item, value: view.rowTotals[index].total,
     iconCount: item.id === 'luminaries' ? 2 : 1,
   })) : []);
   const rows = $derived(view ? series.map((item, row) => ({
     ...item, segments: series.map((seriesItem, column) => ({
-      id: seriesItem.id, value: view.selected.matrix[row][column].total,
+      id: seriesItem.id, value: view.matrix[row][column].total,
     })),
   })) : []);
   let picked = $state.raw<{ selection: StackSelection; response: CalculationResponse } | null>(null);
@@ -45,12 +38,8 @@
     const source = channelById.get(selection.rowId);
     const target = selection.segmentId ? channelById.get(selection.segmentId) : undefined;
     if (!source) return null;
-    const score = target ? view.selected.matrix[source.index][target.index] : view.selected.rowTotals[source.index];
-    const html = renderChannelBody(
-      source.channel, view.selected, view.positions, view.pairs,
-      session.receptionEnabled, session.boundaryEnabled,
-      { targetIndex: target?.index ?? null },
-    );
+    const score = target ? view.matrix[source.index][target.index] : view.rowTotals[source.index];
+    const html = renderSelectedChannelBody(source.channel, view, { targetIndex: target?.index ?? null });
     return {
       title: target ? `${source.channel.label} → ${target.channel.label}` : `${source.channel.label} · все начисления`,
       total: number.format(score.total),
@@ -119,13 +108,6 @@
 
 {#if view}
   <section id="results" class="results">
-    <!-- Legacy matrix and summaries are retained for the follow-up decision.
-    <section id="matrix" class="result-section">
-      <h2>Матрица каналов</h2>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Матрица каналов">{@html legacyMatrix.table}</div>
-      {@html legacyMatrix.summary}
-    </section>
-    -->
     <div class="channel-graphs" class:has-detail={Boolean(detail)} class:stacked bind:this={cardContainer}
       style:--chart-card-min-width={`${CHART_CARD_MIN_WIDTH}px`}
       style:--detail-card-min-width={`${DETAIL_CARD_MIN_WIDTH}px`}

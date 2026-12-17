@@ -26,9 +26,11 @@
   position: relative;
   display: flex;
   align-items: center;
+  margin-inline-start: calc(var(--option-indent, 0) * 16px);
   gap: var(--small-help-gap);
   max-width: 100%;
 }
+.option-group .option-group-row.starts-block { margin-top: 8px; }
 label:has(> input[type='checkbox']) {
   display: flex;
   flex-direction: row;

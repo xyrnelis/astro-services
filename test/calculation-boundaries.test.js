@@ -19,8 +19,11 @@ it('runs the entire calculation headlessly with an interchangeable normalized ep
   assert.equal(output.chart.source, 'Test ephemeris');
   assert.equal(output.chart.positions.Sun.source, 'Test ephemeris');
   assert.equal(output.birthDetails.utc, '1997-01-11T10:00:00.000Z');
-  assert.equal(output.calculation.result.base.calculation.matrix.length, 6);
-  assert.ok(output.calculation.result.combinedVariants['0111:0111']);
+  assert.deepEqual(Object.keys(output.calculation).sort(), [
+    'positions', 'cusps', 'houseSystem', 'core', 'pairs', 'memberships', 'boundaryReceptions',
+  ].sort());
+  assert.strictEqual(output.calculation.positions, output.chart.positions);
+  assert.strictEqual(output.calculation.cusps, output.chart.cusps);
   assert.ok(output.calculation.core.variants['000']);
   const serialized = JSON.stringify(output);
   assert.ok(serialized.length > 1000);
@@ -103,6 +106,8 @@ it('keeps the loaded provider source when its result omits source metadata', asy
   const output = await gateway.calculate(input);
   assert.equal(loads, 1);
   assert.equal(calculations, 1);
+  assert.equal(Object.hasOwn(output.calculation, 'result'), false);
+  assert.equal(Object.keys(output.calculation.core.variants).length, 8);
   assert.equal(output.chart.source, 'Provider fallback');
 });
 

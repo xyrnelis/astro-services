@@ -9,12 +9,11 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { calculateNatal } from '../src/lib/calculation/use-cases/calculate-natal.js';
 import { BirthTimeError } from '../src/lib/calculation/astronomy/time.js';
-import { OPTION_KEYS } from '../src/lib/calculation/domain/score-options.js';
-import { renderChannelBody, renderPersonalityCoreSummary } from '../src/lib/presentation/render.js';
+import { renderSelectedChannelBody, renderPersonalityCoreSummary } from '../src/lib/presentation/render.js';
 import { CHANNELS, DISPLAY_PLANETS, PLANETS } from '../src/lib/calculation/domain/channels.js';
 import { installEntryZodiacBrowser, zodiacSprite } from './fixtures/entry-zodiac-browser.js';
 
-it('verifies the compiled Svelte screen, cached settings, themes and form lifecycle', async (t) => {
+it('verifies the compiled Svelte screen, profile settings, themes and form lifecycle', async (t) => {
   const output = await mkdtemp(join(tmpdir(), 'astro-theme-'));
   let dom;
   const originalConsoleError = console.error;
@@ -324,26 +323,9 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
         assert.deepEqual([...row.querySelectorAll('button.segment')].map(button => button.getAttribute('aria-label')), captions);
       });
     }
-    function cachedScores(response, session) {
-      const result = response.calculation.result;
-      if (session.receptionEnabled && session.boundaryEnabled) return result.combinedVariants[`${session.receptionKey}:${session.boundaryKey}`];
-      if (session.receptionEnabled) return result.variants[session.receptionKey];
-      if (session.boundaryEnabled) return result.boundaryVariants[session.boundaryKey];
-      return result.base.calculation;
-    }
     function assertDetail(response, session, row, column = null) {
-      const cached = cachedScores(response, session);
-      const base = response.calculation.result.base.calculation;
-      const selected = {
-        ...cached,
-        baseEvents: base.events,
-        // The baseline stores numbers; the other cached results carry score parts.
-        matrix: cached.matrix.map(values => values.map(score => typeof score === 'number' ? { base: score, total: score } : score)),
-      };
       const expected = document.createElement('template');
-      expected.innerHTML = renderChannelBody(CHANNELS[row], selected, response.chart.positions,
-        [...response.calculation.pairs, ...response.calculation.boundaryReceptions],
-        session.receptionEnabled, session.boundaryEnabled, { targetIndex: column });
+      expected.innerHTML = renderSelectedChannelBody(CHANNELS[row], session.selectedChannelResult, { targetIndex: column });
       const detail = target.querySelector('.channel-detail');
       assert.equal(detail.hidden, false);
       assert.equal(detail.querySelector('.chart-heading').textContent, column === null
@@ -474,6 +456,10 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
         assert.equal(button.querySelector('.calculation-loader'), null);
         assert.equal(button.textContent.trim(), 'Построить космограмму');
         assert.ok(target.querySelector('#positions'));
+        const cuspCells = [...target.querySelectorAll('.cusp-column .degree-cell')];
+        assert.equal(cuspCells.length, 12);
+        assert.ok(cuspCells.every((cell) => /^\d{2}°\d{2}′\d{2}″$/.test(cell.textContent)));
+        assert.equal(cuspCells[0].textContent, '00°00′00″');
       } finally {
         calculationControl.defer = false;
         target.querySelector('#clear-form').click();
@@ -489,7 +475,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       selectedSession.complete(response);
       otherSession.complete(response);
       const snapshot = structuredClone(response);
-      const options = [selectedSession.receptionKey, selectedSession.boundaryKey, selectedSession.coreKey];
+      const options = [selectedSession.savedChannelProfile, selectedSession.coreKey];
       const calls = calculationCalls.length;
       for (const id of DISPLAY_PLANETS) {
         selectedSession.selectObject(id);
@@ -502,7 +488,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.equal(otherSession.selectedObjectId, null);
       assert.equal(selectedSession.response, response);
       assert.deepEqual(response, snapshot);
-      assert.deepEqual([selectedSession.receptionKey, selectedSession.boundaryKey, selectedSession.coreKey], options);
+      assert.deepEqual([selectedSession.savedChannelProfile, selectedSession.coreKey], options);
       assert.equal(calculationCalls.length, calls);
     });
     await t.test('clears natal selection synchronously on response replacement and removal', () => {
@@ -529,6 +515,38 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(chartSession.selectedObjectId, null);
     chartSession.selectObject('Mars');
     settle();
+    await t.test('binds selected scoring to Channels visibility and keeps profile saves separate from natal calculation', () => {
+      const saved = structuredClone(chartSession.savedChannelProfile);
+      const calls = calculationCalls.length;
+      const url = window.location.href;
+      assert.equal(chartSession.selectedChannelResult, null);
+      selectTab('channels');
+      const initial = chartSession.selectedChannelResult;
+      assert.ok(initial);
+      assert.equal(initial.chartRevision, chartSession.chartRevision);
+      selectTab('natal');
+      selectTab('channels');
+      assert.strictEqual(chartSession.selectedChannelResult, initial);
+      const changed = structuredClone(saved);
+      changed.step9 = true;
+      selectTab('natal');
+      chartSession.saveChannelProfile(changed);
+      settle();
+      assert.equal(chartSession.selectedChannelResult, null);
+      selectTab('channels');
+      assert.equal(chartSession.selectedChannelResult.savedSettings.step9, true);
+      assert.notStrictEqual(chartSession.selectedChannelResult, initial);
+      const current = chartSession.selectedChannelResult;
+      chartSession.saveChannelProfile(structuredClone(changed));
+      settle();
+      assert.strictEqual(chartSession.selectedChannelResult, current);
+      assert.equal(calculationCalls.length, calls);
+      assert.strictEqual(chartSession.response, response);
+      assert.equal(window.location.href, url);
+      selectTab('natal');
+      chartSession.saveChannelProfile(saved);
+      settle();
+    });
     assert.equal(target.querySelector('#panel-natal > .heading-1').hidden, true);
     assert.equal(target.querySelector('.chart-placeholder').hidden, true);
     const visibleNatalColumns = [...target.querySelector('.natal-overview').children].filter((node) => !node.hidden);
@@ -536,6 +554,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.ok(visibleNatalColumns[0].matches('.position-column'));
     assert.ok(visibleNatalColumns[1].matches('.cusp-column'));
     await t.test('keeps chart cards together and stacks the complete row below its minimum width', async () => {
+      selectTab('channels');
       const cards = target.querySelector('.channel-graphs');
       let width = 1100;
       Object.defineProperty(cards, 'clientWidth', { configurable: true, get: () => width });
@@ -605,14 +624,17 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
         settle();
         assert.equal(chartSession.coreOptions[key], initial);
       }
-      assert.ok(target.querySelectorAll('.small-help-button.option-group-help').length > 0);
+      openSettings();
+      assert.equal(target.querySelectorAll('.small-help-button.option-group-help').length, 11);
+      target.querySelector('.channels-settings-toggle').click(); settle();
+      selectTab('natal');
     });
     assert.equal(target.querySelector('#tab-channels').disabled, false);
     assert.equal(target.querySelector('.entry-hero').hidden, true);
     assertStaticBackground();
     assert.equal(target.querySelector('.matrix'), null);
     assert.equal(target.querySelector('.channel-detail').hidden, true);
-    assertChartValues(response.calculation.result.base.calculation);
+    assertChartValues(chartSession.selectedChannelResult);
     assert.ok(target.querySelector('.personality-core'));
     assert.match(target.querySelector('.approximation').textContent, /12:00 по времени Минска/);
     const toggle = target.querySelector('button[aria-label="Переключить на тему «Редди»"]');
@@ -640,8 +662,8 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assert.equal(target.querySelector('#result-settings').hidden, true);
     openSettings();
     assertStaticBackground();
-    const help = target.querySelector('button[aria-controls="reception-help-steps"]');
-    assert.equal(target.querySelector('#reception-steps-toggle').disabled, true);
+    const help = target.querySelector('button[aria-controls="reception-help-sameSignConjunctions"]');
+    assert.equal(target.querySelector('#reception-sameSignConjunctions-toggle').disabled, true);
     help.click();
     settle();
     assert.ok(target.querySelector('[role="tooltip"].option-group-popover'));
@@ -659,7 +681,7 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     const detail = target.querySelector('.channel-detail');
     let heading = detail.querySelector('.chart-heading');
     assert.equal(document.activeElement, heading);
-    assert.equal(detail.querySelectorAll('.step').length, 8);
+    assert.equal(detail.querySelectorAll('.step:not(.reception-step)').length, 10);
     const maximumLabel = target.querySelector('.center-mark').getAttribute('aria-label');
     marker.click(); settle();
     assert.equal(detail.hidden, true);
@@ -668,31 +690,31 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     assertDetail(response, chartSession, 0);
     heading = detail.querySelector('.chart-heading');
     assert.equal(target.querySelector('.center-mark').getAttribute('aria-label'), maximumLabel);
-    const mainSwitch = target.querySelector('#reception-toggle');
-    mainSwitch.click();
-    settle();
+    const beforeDraft = chartSession.selectedChannelResult;
+    target.querySelector('#reception-toggle').click(); settle();
+    assert.strictEqual(chartSession.selectedChannelResult, beforeDraft);
+    const saveProfile = () => { [...target.querySelectorAll('#result-settings button')].find((button) => button.textContent === 'Сохранить').click(); settle(); assert.equal(document.activeElement, target.querySelector('.channels-settings-toggle')); };
+    saveProfile();
     assert.equal(target.querySelector('.channel-detail'), detail);
-    assert.equal(document.activeElement, heading);
-    assert.equal(detail.querySelectorAll('.reception-step').length, 1);
+    assert.equal(detail.querySelectorAll('.reception-step').length, 0);
     assertDetail(response, chartSession, 0);
-    assert.equal(chartSession.receptionEnabled, true);
-    assert.equal(target.querySelector('#reception-signs-toggle').disabled, false);
+    assert.equal(chartSession.savedChannelProfile.receptions.enabled, false);
     const stack = target.querySelector('.stack');
-    marker.focus();
-    target.querySelector('#reception-signs-toggle').click();
-    settle();
+    openSettings();
+    target.querySelector('#reception-toggle').click(); settle();
+    target.querySelector('#reception-step8-toggle').click(); settle();
+    saveProfile();
     assert.equal(target.querySelector('.stack'), stack);
-    assert.equal(document.activeElement, marker);
-    assert.equal(target.querySelector('#reception-conjunctions-toggle').disabled, true);
+    assert.equal(chartSession.savedChannelProfile.receptions.enabled, true);
     const resultNode = target.querySelector('#results');
     screen.setTheme('light');
     settle();
     assert.equal(target.querySelector('#results'), resultNode);
     assert.equal(chartSession.response, response);
     assert.equal(chartSession.selectedObjectId, 'Mars');
-    assert.equal(chartSession.receptionEnabled, true);
+    assert.equal(chartSession.savedChannelProfile.receptions.enabled, true);
     const cell = target.querySelector('.stack .row button.segment');
-    const column = cachedScores(response, chartSession).matrix[0].findIndex(score => points(score) > 0);
+    const column = chartSession.selectedChannelResult.matrix[0].findIndex(score => points(score) > 0);
     cell.click();
     await new Promise(setImmediate);
     settle();
@@ -733,7 +755,10 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       assert.ok(chartSession.response, 'URL failure must preserve a valid calculation');
       assert.equal(chartSession.loading, false);
       assert.equal(chartSession.statusKind, 'error');
-      assertChartValues(chartSession.response.calculation.result.base.calculation);
+      assert.equal(chartSession.selectedChannelResult, null);
+      selectTab('channels');
+      assertChartValues(chartSession.selectedChannelResult);
+      editBirth();
     } finally {
       history.replaceState = replaceState;
     }
@@ -836,10 +861,10 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       const session = restored.snapshot().session;
       assert.ok(session.response, search);
       assert.equal(session.coreKey, '000');
-      assert.equal(session.receptionKey, '0111');
-      assert.equal(session.boundaryKey, '0111');
-      assert.equal(target.querySelector('#reception-toggle').checked, false);
-      assert.equal(target.querySelector('#boundary-toggle').checked, false);
+      assert.equal(session.savedChannelProfile.receptions.enabled, true);
+      assert.equal(session.savedChannelProfile.boundaries.houses, true);
+      assert.equal(session.selectedChannelResult, null);
+      selectTab('channels'); selectTab('natal');
       assert.equal(target.querySelector('#house-system-note') !== null, search.includes('whole-sign-sun'));
       const prepared = session.response;
       const callCount = calculationCalls.length;
@@ -865,65 +890,29 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       const coreMarkup = target.querySelector('.personality-core').innerHTML;
       assert.equal(target.querySelector('#result-settings').hidden, true);
       openSettings();
-      for (const mode of ['reception', 'boundary']) {
-        target.querySelector(`#${mode}-toggle`).click();
-        settle();
-        for (const button of target.querySelectorAll(`button[aria-controls^="${mode}-help-"]`)) {
-          button.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
-          settle();
-          assert.ok(target.querySelector(`#${button.getAttribute('aria-controls')}`).textContent.length > 10);
-          window.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape' }));
-          settle();
-          assert.equal(button.getAttribute('aria-expanded'), 'false');
-        }
-        const button = target.querySelector(`button[aria-controls^="${mode}-help-"]`);
-        button.dispatchEvent(new Event('mouseenter'));
-        settle();
-        assert.equal(button.getAttribute('aria-expanded'), 'true');
-        document.body.click();
-        settle();
-        assert.equal(button.getAttribute('aria-expanded'), 'false');
+      const save = () => { [...target.querySelectorAll('#result-settings button')].find((button) => button.textContent === 'Сохранить').click(); settle(); };
+      for (const id of ['base-step9-toggle', 'base-step10-toggle', 'boundary-houses-toggle']) {
+        openSettings();
+        const previous = session.selectedChannelResult;
+        target.querySelector(`#${id}`).click(); settle();
+        assert.strictEqual(session.selectedChannelResult, previous);
+        save();
+        assert.notStrictEqual(session.selectedChannelResult, previous);
+        assertChartValues(session.selectedChannelResult);
+        assert.equal(target.querySelector('.personality-core').innerHTML, coreMarkup);
       }
-      const fields = ['steps', 'houses', 'signs', 'conjunctions'];
-      for (const mode of ['reception', 'boundary']) {
-        target.querySelector(`#${mode}-signs-toggle`).click();
-        settle();
-        const conjunctions = target.querySelector(`#${mode}-conjunctions-toggle`);
-        assert.equal(conjunctions.checked, false);
-        assert.equal(conjunctions.disabled, true);
-        target.querySelector(`#${mode}-signs-toggle`).click();
-        settle();
-        assert.equal(conjunctions.checked, false);
-        assert.equal(conjunctions.disabled, false);
-      }
-      for (const receptionKey of OPTION_KEYS) for (const boundaryKey of OPTION_KEYS) {
-        for (const [mode, key] of [['reception', receptionKey], ['boundary', boundaryKey]]) {
-          fields.forEach((field, index) => {
-            const control = target.querySelector(`#${mode}-${field}-toggle`);
-            control.checked = key[index] === '1';
-            control.dispatchEvent(new Event('change', { bubbles: true }));
-          });
-        }
-        settle();
-        assertChartValues(prepared.calculation.result.combinedVariants[`${receptionKey}:${boundaryKey}`]);
-      }
-      assert.equal(target.querySelector('.personality-core').innerHTML, coreMarkup);
-      for (const mode of ['boundary', 'reception', 'boundary', 'reception']) {
-        target.querySelector(`#${mode}-toggle`).click();
-        settle();
-        assertChartValues(cachedScores(prepared, session));
-      }
+      openSettings();
       const settings = target.querySelector('.channels-settings-toggle');
       settings.click();
       settle();
       assert.equal(target.querySelector('#result-settings').hidden, true);
       settings.click();
       settle();
-      assertChartValues(cachedScores(prepared, session));
+      assertChartValues(session.selectedChannelResult);
       selectTab('natal');
       assert.equal(target.querySelector('.personality-core').innerHTML, coreMarkup);
       selectTab('channels');
-      assertChartValues(cachedScores(prepared, session));
+      assertChartValues(session.selectedChannelResult);
       assert.equal(calculationCalls.length, callCount);
       assert.equal(session.response, prepared);
       assert.equal(window.location.href, sharedUrl);
@@ -961,8 +950,6 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
       settle();
       assert.equal(target.querySelector('.personality-core'), null);
       assert.equal(window.location.search, '');
-      assert.equal(session.receptionKey, '0111');
-      assert.equal(session.boundaryKey, '0111');
       assert.equal(target.querySelector('#house-system-note'), null);
       const cosmogram = target.querySelector('input[name="cosmogram"]');
       cosmogram.click();
@@ -1164,6 +1151,41 @@ it('verifies the compiled Svelte screen, cached settings, themes and form lifecy
     settle();
     assert.equal(diagnostics.length, beforeStale);
     calculationControl.defer = false;
+
+    await t.test('resets the saved channel profile during shared restoration and stops active scoring on unmount', async () => {
+      const search = '?d=1988-06-28&t=11:00&c=Test&la=20&lo=30&z=UTC';
+      history.replaceState(null, '', `/${search}`);
+      const shell = mountHarness(Harness, target);
+      settle();
+      try {
+        const session = shell.snapshot().session;
+        const custom = structuredClone(session.savedChannelProfile);
+        custom.step9 = true;
+        session.saveChannelProfile(custom);
+        const calls = calculationCalls.length;
+        const url = window.location.href;
+        shell.setShowApp(true);
+        settle();
+        await new Promise(setImmediate);
+        settle();
+        assert.strictEqual(shell.snapshot().session, session);
+        assert.equal(calculationCalls.length, calls + 1);
+        assert.ok(session.response);
+        assert.equal(session.savedChannelProfile.step9, false);
+        assert.equal(session.selectedChannelResult, null);
+        assert.equal(window.location.href, url);
+        selectTab('channels');
+        assert.ok(session.selectedChannelResult);
+        assert.equal(session.selectedChannelResult.savedSettings.step9, false);
+        shell.setShowApp(false);
+        settle();
+        session.saveChannelProfile(custom);
+        assert.equal(session.selectedChannelResult, null);
+        assert.equal(calculationCalls.length, calls + 1);
+      } finally {
+        await destroyHarness(shell);
+      }
+    });
 
     assert.deepEqual(spriteRequests, []);
     await t.test('activates the reference renderer only for Entry and cleans up on transitions', async () => {

@@ -1,0 +1,11 @@
+import './patterns/surface-patterns.css';
+import '../../styles.css';
+import './patterns/control-sizes.css';
+import './patterns/vertical-spacing.css';
+import './patterns/compact-patterns.css';
+import './patterns/navigation-patterns.css';
+import './patterns/chart-patterns.css';
+import './patterns/information-patterns.css';
+import './patterns/selection-patterns.css';
+import './patterns/small-control-patterns.css';
+import './patterns/natal-detail-patterns.css';

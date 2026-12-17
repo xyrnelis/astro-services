@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-15",
+  "status": "passed",
+  "browser": "Chrome/159.0.8154.59",
+  "method": "headed Chrome DevTools Protocol",
+  "fixture": "dense-boundaries",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "devicePixelRatio": 1
+  },
+  "input": "Trusted CDP mouse and keyboard events; direct application access was read-only inspection and synthetic chart initialization.",
+  "checks": [
+    {
+      "name": "Real application opens all 26 settings and 15 approved help controls",
+      "passed": true
+    },
+    {
+      "name": "Tab reaches all 15 helps, including disabled settings; focus/Enter/Space open, Escape closes without changing inputs",
+      "passed": true
+    },
+    {
+      "name": "An adjacent help icon remains directly pointer-reachable while the previous popover is open; no dismissal is required",
+      "passed": true
+    },
+    {
+      "name": "Popover text still receives pointer clicks without toggling settings or replacing channel results",
+      "passed": true
+    },
+    {
+      "name": "Mouse hover, click toggle, outside dismissal and single-popover behavior work for all 15 helps",
+      "passed": true
+    },
+    {
+      "name": "Dependencies retain gated values, clear same-sign conjunction flags only as specified, and Close discards drafts/restores focus",
+      "passed": true
+    },
+    {
+      "name": "Comma decimals, one-degree stepping, bounds and invalid-save protection work with real keyboard text input",
+      "passed": true
+    },
+    {
+      "name": "Reset is draft-only and unchanged keyboard Save closes without replacing the selected result",
+      "passed": true
+    },
+    {
+      "name": "Changed keyboard Save updates channel charts, preserves Core/response/detail selection and returns focus to the settings toggle",
+      "passed": true
+    },
+    {
+      "name": "Cancelled reset preserves the saved profile; saved reset restores school settings without changing Core",
+      "passed": true
+    }
+  ],
+  "observations": [],
+  "limitations": [
+    "Mouse and keyboard only; no physical touch, responsive wrapping or user visual acceptance.",
+    "Clipboard integration was not exercised.",
+    "Selected-result identities checked for non-scoring actions; earlier benchmark covers exact scorer call counts."
+  ],
+  "completedAt": "2026-12-15T16:22:16.894311+03:00",
+  "reviewedOn": "2026-12-15",
+  "regression": {
+    "resolvedObservation": "help-overlay",
+    "before": "11-channel-settings-smoke.json",
+    "change": "Settings help buttons stay above popover panels.",
+    "adjacentHelpHit": {
+      "help": "base-help-step10",
+      "popover": null
+    },
+    "popoverTextClicks": "Preserve checkbox values and selected-result identity."
+  }
+}

@@ -4,7 +4,6 @@ import {
   PLANET_NAMES,
   SIGN_NAMES_IN,
 } from '../calculation/domain/channels.js';
-import { channelIndexById } from '../calculation/domain/channel-relations.js';
 import { PLANET_LABELS, SIGN_LABELS, HOUSE_LABELS, CONJUNCTION_SYMBOL } from './icons.js';
 
 export const COSMOGRAM_WARNING = 'Время рождения неизвестно. Расчёт на 12:00 по времени Минска. Положения объектов приблизительные, знаки могут меняться в течение дня.';
@@ -15,65 +14,6 @@ function escapeHtml(value) {
   }[character]));
 }
 
-function formatScore(score, composite) {
-  const boundary = score.boundary ?? 0;
-  const reception = score.reception ?? 0;
-  if (!boundary && !reception) return String(score.base);
-  if (composite) {
-    const boundaryText = boundary ? `<span class="boundary-count">+${boundary}${reception ? 'п' : ' погр.'}</span>` : '';
-    const receptionText = reception ? `<span class="reception-count">+${reception}${boundary ? 'р' : ' рец.'}</span>` : '';
-    return `${score.base} / ${score.total} (${[boundaryText, receptionText].filter(Boolean).join(', ')})`;
-  }
-  return `${score.base} / ${score.total} <span class="reception-count">(рец +${score.reception})</span>`;
-}
-
-// Use structured award fields to create the visual explanation. The core itself
-// retains only plain text, so its outputs can be JSON serialized or served via API.
-export function renderAwardReason(event) {
-  const planet = PLANET_LABELS[event.sourcePlanet];
-  if (!planet) return escapeHtml(event.reason ?? '');
-  if ([5, 6].includes(event.step)) {
-    const partner = PLANET_LABELS[event.matchedPlanet];
-    const sign = SIGN_LABELS[event.matchedSign];
-    if (partner && sign) return `${planet} ${CONJUNCTION_SYMBOL} ${partner} в знаке ${sign}`;
-  }
-  if (event.matchedSign && SIGN_LABELS[event.matchedSign]) return `${planet} в знаке ${SIGN_LABELS[event.matchedSign]}`;
-  if (event.matchedHouse && HOUSE_LABELS[event.matchedHouse]) return `${planet} в ${HOUSE_LABELS[event.matchedHouse]} доме`;
-  return escapeHtml(event.reason ?? '');
-}
-
-export function renderMatrixParts(result, includeReceptions) {
-  const selectedRankings = result.ranking;
-  const headings = CHANNELS.map((channel) => `<th scope="col">${channel.label}</th>`).join('');
-  const highlightedByChannel = [];
-  const rows = CHANNELS.map((channel, rowIndex) => {
-    const values = result.matrix[rowIndex];
-    const highlights = selectedRankings.rowHighlights[rowIndex].entries;
-    const highlightByChannel = Object.fromEntries(highlights.map((entry) => [entry.targetChannel, entry.level]));
-    const highlighted = highlights
-      .map(({ targetChannel }) => {
-        const targetIndex = channelIndexById[targetChannel];
-        return `${CHANNELS[targetIndex].label} ${formatScore(values[targetIndex], includeReceptions)}`;
-      })
-      .join(', ');
-    highlightedByChannel.push(`<li><strong>${channel.label}</strong><span>${highlighted}</span></li>`);
-    const cells = values.map((value, targetIndex) => {
-      const level = highlightByChannel[CHANNELS[targetIndex].id];
-      const className = level === 'highest' ? 'matrix-highest' : level === 'runnerUp' ? 'matrix-runner-up' : '';
-      return `<td${className ? ` class="${className}"` : ''}>${formatScore(value, includeReceptions)}</td>`;
-    }).join('');
-    return `<tr><th scope="row">${channel.label}</th>${cells}<td class="total-cell">${formatScore(result.rowTotals[rowIndex], includeReceptions)}</td></tr>`;
-  }).join('');
-  const leaders = selectedRankings.globalLeaders.map((id) => CHANNELS[channelIndexById[id]].label).join(', ');
-  const ranking = selectedRankings.overallOrder
-    .map(({ channelId }) => {
-      const index = channelIndexById[channelId];
-      return `<li>${CHANNELS[index].label}: ${formatScore(result.rowTotals[index], includeReceptions)}</li>`;
-    })
-    .join('');
-  return { table: `<table class="matrix"><thead><tr><th scope="col">Исходный канал</th>${headings}<th scope="col">Сумма</th></tr></thead><tbody>${rows}</tbody></table>`, summary: `<div class="matrix-summary"><section class="summary-block"><h3>Верхние значения по каналам</h3><ul class="matrix-highlights">${highlightedByChannel.join('')}</ul></section><section class="summary-block"><h3>Глобальный максимум</h3><p>${leaders}</p></section><section class="summary-block"><h3>Ранжирование по сумме</h3><ol class="ranking">${ranking}</ol></section></div>` };
-}
-
 function stepLabels(channel) {
   const [primary, secondary] = channel.planets.map((planet) => PLANET_LABELS[planet]);
   return {
@@ -81,30 +21,11 @@ function stepLabels(channel) {
     2: `${primary} в доме`,
     3: `${secondary} в знаке`,
     4: `${secondary} в доме`,
-    5: `Планеты в соединении с ${primary} (полнознак)`,
-    6: `Планеты в соединении с ${secondary} (полнознак)`,
+    5: `Планеты в соединении с ${primary}`,
+    6: `Планеты в соединении с ${secondary}`,
     7: 'Планеты в домах канала',
     8: 'Планеты в знаках канала',
   };
-}
-
-function renderSteps(labels, events, boundaryEvents, omitEmpty = false) {
-  return Array.from({ length: 8 }, (_, index) => {
-    const step = index + 1;
-    const stepEvents = [...events.filter((event) => event.step === step), ...boundaryEvents.filter((event) => event.step === step).map((event) => ({ ...event, boundary: true }))];
-    if (omitEmpty && !stepEvents.length) return '';
-    const items = stepEvents.length
-      ? `<ul>${stepEvents.map((event) => `<li><strong>${CHANNELS[event.targetIndex].label} +1</strong><span>${renderAwardReason(event)}${event.boundary ? ' (погр)' : ''}</span></li>`).join('')}</ul>`
-      : '<p class="empty-step">0 значений</p>';
-    return `<section class="step"><h4>Шаг ${step}: ${labels[step]}</h4>${items}</section>`;
-  }).join('');
-}
-
-function receptionAfterTitle(pair, positions) {
-  const [first, second] = pair.planets;
-  const firstVirtualPosition = positions[second];
-  const secondVirtualPosition = positions[first];
-  return `${PLANET_NAMES[first]} в ${SIGN_NAMES_IN[firstVirtualPosition.sign]}, ${firstVirtualPosition.house} дом ↔ ${PLANET_NAMES[second]} в ${SIGN_NAMES_IN[secondVirtualPosition.sign]}, ${secondVirtualPosition.house} дом`;
 }
 
 function receptionListTitle(pair, positions) {
@@ -112,50 +33,82 @@ function receptionListTitle(pair, positions) {
   return `${PLANET_NAMES[first]} в ${SIGN_NAMES_IN[positions[first].sign]}, ${positions[first].house} дом ↔ ${PLANET_NAMES[second]} в ${SIGN_NAMES_IN[positions[second].sign]}, ${positions[second].house} дом`;
 }
 
-function renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries, accepts, omitEmpty) {
-  const pairById = Object.fromEntries(pairs.map((pair) => [pair.id, pair]));
-  const groups = result.receptions
-    .map((contribution) => ({
-      contribution,
-      events: contribution.events.filter(accepts),
-      boundaryEvents: includeBoundaries ? (contribution.boundaryEvents ?? []).filter(accepts) : [],
-    }))
-    .filter(({ events, boundaryEvents }) => events.length || boundaryEvents.length)
-    .map(({ contribution, events, boundaryEvents }) => {
-      const pair = pairById[contribution.pairId];
-      const configuration = pair.signs ? ` (${pair.planets.map((planet, index) => `${PLANET_NAMES[planet]} в ${SIGN_NAMES_IN[pair.signs[index]]}`).join(' ↔ ')})` : '';
-      const title = receptionAfterTitle(pair, positions) + configuration;
-      const items = (entries, boundary) => entries.map((event) => {
-        const step = `Шаг ${event.step} (${labels[event.step]})`;
-        const award = `${CHANNELS[event.targetIndex].label} +1`;
-        const reason = `${renderAwardReason(event)}${boundary ? ' (погр)' : ''}`;
-        return `<li><span>${step}: <strong>${award}</strong></span> <span>${reason}</span></li>`;
-      }).join('');
-      return `<section class="reception-group"><h5>${escapeHtml(title)}</h5><ul>${items(events, false)}${items(boundaryEvents, true)}</ul></section>`;
-    });
-  if (omitEmpty && !groups.length) return '';
-  const content = groups.length ? groups.join('') : '<p class="empty-step">0 значений</p>';
-  return `<section class="step reception-step"><h4>Шаг 9: Взаимные рецепции</h4>${content}</section>`;
+// Selected-result formatting reads ledger facts only; scores are never recomputed here.
+function selectedAwardReason(event, membershipById) {
+  const subject = PLANET_LABELS[event.sourcePlanet];
+  const { facts, step } = event;
+  let reason;
+  if (facts.partner) {
+    const partner = PLANET_LABELS[facts.partner.planetId];
+    reason = facts.conjunctionKind === 'full-sign'
+      ? `${subject} ${CONJUNCTION_SYMBOL} ${partner} в знаке ${SIGN_LABELS[facts.subject.sign]}`
+      : `${subject} в знаке ${SIGN_LABELS[facts.subject.sign]} ${CONJUNCTION_SYMBOL} ${partner} в знаке ${SIGN_LABELS[facts.partner.sign]}`;
+  } else if (step === 9) {
+    reason = `в ${HOUSE_LABELS[facts.subject.house]} доме [${subject} в ${SIGN_LABELS[facts.subject.sign]}]`;
+  } else if (step === 10) {
+    reason = `в ${SIGN_LABELS[facts.subject.sign]} [${subject} в ${HOUSE_LABELS[facts.subject.house]} доме]`;
+  } else if ([1, 3, 8].includes(step)) reason = `${subject} в знаке ${SIGN_LABELS[facts.subject.sign]}`;
+  else reason = `${subject} в ${HOUSE_LABELS[facts.subject.house]} доме`;
+  const changes = new Map();
+  for (const id of event.triggerIds) {
+    const membership = membershipById.get(id);
+    if (!changes.has(membership.planetId)) changes.set(membership.planetId, []);
+    changes.get(membership.planetId).push(membership.kind === 'sign'
+      ? `${SIGN_LABELS[membership.before.sign]} → ${SIGN_LABELS[membership.addedSign]}`
+      : `${HOUSE_LABELS[membership.before.house]} → ${HOUSE_LABELS[membership.addedHouse]}`);
+  }
+  for (const [planet, transitions] of changes) reason += `; ${PLANET_LABELS[planet]}: ${transitions.join(', ')} (погр)`;
+  return reason;
 }
 
-/** @param {{ targetIndex?: number | null, omitEmpty?: boolean }} [options] */
-export function renderChannelBody(channel, result, positions, pairs, includeReceptions, includeBoundaries, options = {}) {
-  const { targetIndex = null, omitEmpty = false } = options;
+const signPlacement = (planet, sign) => `${PLANET_NAMES[planet]} ${sign === 'Leo' ? 'во' : 'в'} ${SIGN_NAMES_IN[sign]}`;
+
+/**
+ * @param {import('../calculation/domain/channel-selected-result.js').SelectedChannelResult} result
+ * @param {{ targetIndex?: number | null }} [options]
+ */
+export function renderSelectedChannelBody(channel, result, options = {}) {
+  const { targetIndex = null } = options;
+  const sourceIndex = CHANNELS.findIndex(({ id }) => id === channel.id);
+  const indexes = targetIndex === null ? result.detailIndex.bySource[sourceIndex] : result.detailIndex.byCell[sourceIndex][targetIndex];
+  const selected = new Set(indexes);
+  const membershipById = new Map(result.memberships.map((membership) => [membership.id, membership]));
   const labels = stepLabels(channel);
-  const accepts = (event) => event.sourceChannel === channel.id
-    && (targetIndex === null || event.targetIndex === targetIndex);
-  const events = result.baseEvents.filter(accepts);
-  const boundaryEvents = includeBoundaries ? (result.boundaries ?? []).flatMap((group) => group.events.filter(accepts)) : [];
-  const receptionStep = includeReceptions
-    ? renderReceptionStep(channel, labels, result, positions, pairs, includeBoundaries, accepts, omitEmpty)
-    : '';
-  return `${renderSteps(labels, events, boundaryEvents, omitEmpty)}${receptionStep}`;
-}
-
-function renderChannelDetails(result, positions, pairs, includeReceptions, includeBoundaries) {
-  return `<section id="calculation" class="result-section"><h2>Подробный расчёт</h2><div class="channel-list">${CHANNELS.map((channel) =>
-    `<details class="channel-row" data-channel="${channel.id}"><summary>${channel.label}</summary><div class="channel-body">${renderChannelBody(channel, result, positions, pairs, includeReceptions, includeBoundaries)}</div></details>`
-  ).join('')}</div></section>`;
+  labels[9] = 'Дома планет в знаках канала';
+  labels[10] = 'Знаки планет в домах канала';
+  const item = (index, reception = false) => {
+    const event = result.events[index];
+    const award = `<strong>${CHANNELS[event.targetIndex].label} +1</strong>`;
+    const prefix = reception ? `Шаг ${event.step} (${labels[event.step]}): ` : '';
+    return `<li data-award-index="${index}"><span>${prefix}${award}</span><span>${selectedAwardReason(event, membershipById)}</span></li>`;
+  };
+  const natal = indexes.filter((index) => ['natal', 'natal-boundary'].includes(result.events[index].phase));
+  const steps = Array.from({ length: 10 }, (_, index) => {
+    const step = index + 1;
+    const entries = natal.filter((index) => result.events[index].step === step);
+    const body = entries.length ? `<ul>${entries.map((index) => item(index)).join('')}</ul>` : '<p class="empty-step">0 значений</p>';
+    return `<section class="step"><h4>Шаг ${step}: ${labels[step]}</h4>${body}</section>`;
+  }).join('');
+  if (!result.savedSettings.receptions.enabled) return steps;
+  const groups = result.receptionGroups.flatMap((group) => {
+    const entries = [...group.eventIndexes, ...group.boundaryEventIndexes].filter((index) => selected.has(index));
+    if (!entries.length) return [];
+    const received = group.planets.map((planet) => `${signPlacement(planet, group.receivedPositions[planet].sign)}, ${group.receivedPositions[planet].house} дом`).join(' ↔ ');
+    let qualification = '';
+    if (group.qualifyingTriggerIds.length) {
+      const signs = group.planets.map((planet, index) => {
+        const sign = group.qualifyingSigns[index];
+        const additional = group.qualifyingTriggerIds.some((id) => {
+          const membership = membershipById.get(id);
+          return membership.planetId === planet && membership.addedSign === sign;
+        });
+        return `${signPlacement(planet, sign)}${additional ? ' (погр)' : ''}`;
+      }).join(' ↔ ');
+      qualification = `<p class="caption-medium">${escapeHtml(`Основание рецепции: ${signs}`)}</p>`;
+    }
+    return [`<section class="reception-group"><h5>${escapeHtml(`После обмена: ${received}`)}</h5>${qualification}<ul>${entries.map((index) => item(index, true)).join('')}</ul></section>`];
+  });
+  return `${steps}<section class="step reception-step"><h4>Взаимные рецепции</h4>${groups.length ? groups.join('') : '<p class="empty-step">0 значений</p>'}</section>`;
 }
 
 function formatBirthDetails(birth) {
@@ -288,25 +241,4 @@ export function renderPositionParts(chart, birth, receptions = [], boundaryData)
   const header = `<h2>Положения объектов</h2>${formatBirthDetails(birth)}<div class="table-scroll" tabindex="0" role="region" aria-label="Положения объектов"><table class="positions"><thead><tr><th>Планета</th><th>Дом</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   const rest = `${boundaryData ? renderBoundaryMemberships(memberships) : ''}${renderReceptions(receptions, chart.positions)}${boundaryData ? renderBoundaryReceptions(boundaryReceptions) : ''}`;
   return { header, rest, boundaries: boundaryData ? renderBoundaryMemberships(memberships, true, chart.positions) : '', receptions: renderReceptions(receptions, chart.positions, true), boundaryReceptions: boundaryData ? renderBoundaryReceptions(boundaryReceptions, true) : '' };
-}
-
-export function selectResultView({ positions, pairs, boundaryReceptions = [], result }, includeReceptions = false, optionKey = '0111', { includeBoundaries = false, boundaryOptionKey = '0111' } = {}) {
-  const calculation = result.base.calculation;
-  const selected = includeReceptions && includeBoundaries
-    ? result.combinedVariants[`${optionKey}:${boundaryOptionKey}`]
-    : includeBoundaries ? result.boundaryVariants[boundaryOptionKey]
-      : includeReceptions ? result.variants[optionKey]
-    : {
-      matrix: calculation.matrix.map((row) => row.map((points) => ({ base: points, reception: 0, total: points }))),
-      rowTotals: calculation.rowTotals.map((points) => ({ base: points, reception: 0, total: points })),
-      ranking: result.base.ranking,
-      receptions: [],
-    };
-  return { selected: { ...selected, baseEvents: calculation.events }, positions, pairs: [...pairs, ...boundaryReceptions], composite: Boolean(result.boundaryVariants) };
-}
-
-export function renderResults(calculation, includeReceptions = false, optionKey = '0111', { includeBoundaries = false, boundaryOptionKey = '0111' } = {}) {
-  const view = selectResultView(calculation, includeReceptions, optionKey, { includeBoundaries, boundaryOptionKey });
-  const matrix = renderMatrixParts(view.selected, view.composite);
-  return `<section id="matrix" class="result-section"><h2>Матрица каналов</h2><div class="table-scroll" tabindex="0" role="region" aria-label="Матрица каналов">${matrix.table}</div>${matrix.summary}</section>${renderChannelDetails(view.selected, view.positions, view.pairs, includeReceptions, includeBoundaries)}`;
 }

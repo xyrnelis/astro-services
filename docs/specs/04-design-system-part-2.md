@@ -83,7 +83,7 @@ Specify reusable control, container, feedback and astrology-result treatments. T
 - **FR-11:** Tooltip and Popover use the field/surface color, readable technical typography, outline and adequate space to wrap. For existing result-option help, retain current content and interactions; the feature references provide context. Keep help separately operable from its checkbox, including disabled options. Preserve one-open behavior and Escape/outside dismissal; ensure no clipping at narrow widths.
 - **FR-12:** Render Numeric Value, Planet Position, Channel Label, Reception Item and Boundary Item using DT-01–DT-04. Preserve displayed content, ordering, glyphs, names, descriptions and empty messages except where an approved feature changes the presentation. Channel results follow [channel charts](06-channel-charts-and-compact-entry.md).
 - **FR-13:** Results Settings uses labeled main checkboxes and checkbox suboptions grouped under their respective headings. Option labels wrap and stay legible in disabled state; dependent options align with the other checkboxes. Preserve current labels, ordering, help, selections, dependencies, availability and visible transitions. Keep reception and boundary controls separate and use the layout in part 1 FR-04.
-- **FR-14:** Present channel results using [channel charts](06-channel-charts-and-compact-entry.md). Keep the previous matrix and summary UI code and calculations for the documented follow-up decision.
+- **FR-14:** Present channel results using [channel charts](06-channel-charts-and-compact-entry.md). The previous matrix and summary UI is retired under [F-13](09-channel-presentation.md#retired-matrix-and-summaries-f-13).
 - **FR-15:** Present existing step-by-step calculation content in the selection-driven panel specified by [channel charts](06-channel-charts-and-compact-entry.md), preserving entries, step headings and empty messages.
 
 - **FR-24:** Personality Core retains its current location within the positions panel, heading, three labeled checkboxes, ranked summary, occurrence counts, supplemental content and expandable explanations. Use shared heading, Checkbox, Numeric Value and Accordion treatments. Keep long explanations readable, preserve grouping and existing local scrolling, and provide keyboard access to scrollable details. These components display the supplied content without interpreting why a planet or occurrence qualifies.
@@ -106,3 +106,7 @@ Presentation roles include labeled controls, data rows, score text, highlights, 
 ### Presentation boundaries and delivery
 
 See [part 4](04-design-system-part-4.md) for shared acceptance criteria and the linked implementation plan for source routing and verification.
+
+## Planned channel controls
+
+[Feature-09 settings](09-channel-settings.md) owns proposed control labels, help and dependencies; [presentation](09-channel-presentation.md) owns planned selected-result integration. Reuse existing design patterns and preserve current UI until migration is verified.

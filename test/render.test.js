@@ -1,15 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import { it } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildRankingSnapshot } from '../src/lib/calculation/domain/calculate-channels.js';
-import { calculateWithReceptions } from '../src/lib/calculation/domain/calculate-with-receptions.js';
+import { scoreChannels } from '../src/lib/calculation/domain/score-channels.js';
+import { compatibilityProfile, placementChart } from './fixtures/channel-profile.js';
 import {
   CONJUNCTION_SYMBOL,
   HOUSE_LABELS,
   PLANET_LABELS,
   SIGN_LABELS,
 } from '../src/lib/presentation/icons.js';
-import { renderPositionParts, renderResults } from '../src/lib/presentation/render.js';
+import { CHANNELS } from '../src/lib/calculation/domain/channels.js';
+import { renderPositionParts, renderSelectedChannelBody } from '../src/lib/presentation/render.js';
 
 const fixtures = JSON.parse(
   await readFile(new URL('./fixtures/astro_channels_fixtures_v1.json', import.meta.url), 'utf8'),
@@ -19,6 +20,11 @@ const iconManifest = JSON.parse(
   await readFile(new URL('../static/astro-icons/manifest.json', import.meta.url), 'utf8'),
 );
 const styles = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
+
+function renderDetails(positions, includeReceptions = false) {
+  const result = scoreChannels(placementChart(positions), compatibilityProfile(includeReceptions ? '0111' : null, null));
+  return CHANNELS.map((channel) => renderSelectedChannelBody(channel, result)).join('');
+}
 
 it('groups natal boundary details and preserves both sides of reception pairs', () => {
   const positions = Object.fromEntries(Object.entries(fixtures.cases[0].positions).map(([id, value]) => [id, {
@@ -114,22 +120,13 @@ it('keeps updated planet and sign sources aligned with their sprite symbols', as
   }
 });
 
-it('renders all channels, expandable steps, and the Proserpina notice', () => {
+it('renders channel award reasons and preserves natal presentation', () => {
   const positions = fixtures.cases[0].positions;
-  const markup = renderResults({
-    positions: Object.fromEntries(Object.entries(positions).map(([planet, value]) => [planet, {
-      ...value,
-      formattedLongitude: '00°00′00″',
-      source: 'Swiss Ephemeris',
-    }])),
-    pairs: [],
-    result: calculateWithReceptions(positions, []),
-  });
+  const markup = renderDetails(positions);
 
   for (const channel of ['Светила', 'Меркурий', 'Венера', 'Марс', 'Юпитер', 'Сатурн']) {
     assert.match(markup, new RegExp(channel));
   }
-  assert.match(markup, /<details class="channel-row"/);
   assert.match(markup, /Шаг 1/);
   assert.match(markup, /astro-icons\.svg#planet-sun/);
   assert.match(markup, /astro-icons\.svg#sign-capricorn/);
@@ -137,10 +134,6 @@ it('renders all channels, expandable steps, and the Proserpina notice', () => {
   assert.match(markup, /astro-icons\.svg#planet-sun"><\/use><\/svg> <svg class="astro-symbol" role="img" aria-label="Соединение" title="Соединение"[^>]+><use href="\/astro-icons\/astro-icons\.svg#aspect-conjunction/);
   assert.doesNotMatch(markup, /zodiacfonts|<img class="astro-symbol"/);
   assert.doesNotMatch(markup, /72 начислений|53\.2000, 29\.2000/);
-  assert.match(markup, /Верхние значения по каналам|Глобальный максимум|Ранжирование по сумме/);
-  assert.match(markup, /matrix-highest/);
-  assert.match(markup, /matrix-runner-up/);
-  assert.match(markup, /<strong>Светила<\/strong><span>Сатурн 4, Юпитер 3<\/span>/);
   assert.doesNotMatch(markup, /Лидеры строки|баллов/);
   const positionsMarkup = renderPositionMarkup({ positions: Object.fromEntries(Object.entries(positions).map(([planet, value]) => [planet, {
     ...value,
@@ -235,35 +228,7 @@ it('renders prepared boundary memberships and reception configurations without c
   assert.deepEqual({ chart, receptions, memberships, boundaryReceptions }, before);
 });
 
-it('highlights one or two next-best matrix values, but not three', () => {
-  const values = [
-    [9, 8, 8, 1, 0, 0],
-    [9, 8, 8, 8, 0, 0],
-    [1, 0, 0, 0, 0, 0],
-    [1, 0, 0, 0, 0, 0],
-    [1, 0, 0, 0, 0, 0],
-    [1, 0, 0, 0, 0, 0],
-  ];
-  const rowTotals = [26, 33, 1, 1, 1, 1];
-  const markup = renderResults({
-    positions: {},
-    pairs: [],
-    result: {
-      base: {
-        calculation: { matrix: values, rowTotals, events: [] },
-        ranking: buildRankingSnapshot(values, rowTotals),
-      },
-      variants: {},
-    },
-  });
-
-  const rows = markup.match(/<tr>.*?<\/tr>/g);
-  assert.match(rows[1], /matrix-runner-up/g);
-  assert.equal((rows[1].match(/matrix-runner-up/g) ?? []).length, 2);
-  assert.doesNotMatch(rows[2], /matrix-runner-up/);
-});
-
-it('renders cached reception-inclusive scores and Step 9 only when enabled', () => {
+it('renders reception details only when enabled', () => {
   const positions = {
     Sun: { sign: 'Gemini', house: 3 }, Moon: { sign: 'Leo', house: 5 },
     Mercury: { sign: 'Virgo', house: 6 }, Proserpina: { sign: 'Sagittarius', house: 9 },
@@ -272,99 +237,10 @@ it('renders cached reception-inclusive scores and Step 9 only when enabled', () 
     Jupiter: { sign: 'Capricorn', house: 10 }, Neptune: { sign: 'Aquarius', house: 11 },
     Saturn: { sign: 'Cancer', house: 4 }, Uranus: { sign: 'Libra', house: 2 },
   };
-  const pairs = [{ id: 'Venus:Mars', planets: ['Venus', 'Mars'] }];
-  const state = { positions, pairs, result: calculateWithReceptions(positions, pairs) };
-  const baseline = renderResults(state);
-  const receptionInclusive = renderResults(state, true);
+  const baseline = renderDetails(positions);
+  const receptionInclusive = renderDetails(positions, true);
 
-  assert.doesNotMatch(baseline, /Шаг 9|\(рец \+\d+\)/);
-  assert.match(receptionInclusive, /Шаг 9: Взаимные рецепции/);
+  assert.doesNotMatch(baseline, /Взаимные рецепции/);
+  assert.match(receptionInclusive, /<h4>Взаимные рецепции<\/h4>/);
   assert.match(receptionInclusive, /Венера в Тельце, 8 дом ↔ Марс в Овне, 7 дом/);
-  assert.match(receptionInclusive, /\(рец \+\d+\)/);
-});
-
-it('omits zero reception breakdowns from the reception-inclusive view', () => {
-  const positions = fixtures.cases[0].positions;
-  const state = { positions, pairs: [], result: calculateWithReceptions(positions, []) };
-  const markup = renderResults(state, true);
-
-  assert.doesNotMatch(markup, /рец\)/);
-  assert.doesNotMatch(markup, /\d+ \/ \d+/);
-});
-
-it('selects cached Feature-03 results and displays their score provenance', () => {
-  const values = Array.from({ length: 6 }, () => Array(6).fill(5));
-  const totals = Array(6).fill(30);
-  const ranking = buildRankingSnapshot(values, totals);
-  const variant = (boundary, reception) => ({
-    matrix: values.map((row) => row.map((base) => ({ base, boundary, reception, total: base + boundary + reception }))),
-    rowTotals: totals.map((base) => ({ base, boundary, reception, total: base + boundary + reception })),
-    ranking, boundaries: [], receptions: [],
-  });
-  const result = {
-    base: { calculation: { matrix: values, rowTotals: totals, events: [] }, ranking },
-    variants: { '1000': variant(0, 3) },
-    boundaryVariants: { '0100': variant(2, 0) },
-    combinedVariants: { '1000:0100': variant(2, 3) },
-  };
-  const state = { positions: {}, pairs: [], result };
-  const before = structuredClone(state);
-  const baseline = renderResults(state, false, '1000', { includeBoundaries: false, boundaryOptionKey: '0100' });
-  const reception = renderResults(state, true, '1000', { includeBoundaries: false, boundaryOptionKey: '0100' });
-  const boundary = renderResults(state, false, '1000', { includeBoundaries: true, boundaryOptionKey: '0100' });
-  const combined = renderResults(state, true, '1000', { includeBoundaries: true, boundaryOptionKey: '0100' });
-  const plain = (markup) => markup.replace(/<[^>]+>/g, '');
-  assert.doesNotMatch(plain(baseline), /5 \/ 10|Шаг 9/);
-  assert.match(plain(reception), /5 \/ 8 \(\+3 рец\.\)/);
-  assert.match(plain(boundary), /5 \/ 7 \(\+2 погр\.\)/);
-  assert.match(plain(combined), /5 \/ 10 \(\+2п, \+3р\)/);
-  assert.match(combined, /class="boundary-count"/);
-  assert.match(combined, /class="reception-count"/);
-  assert.match(styles, /\.reception-count, \.boundary-count \{ font-size: inherit;/);
-  assert.match(styles, /\.reception-count \{ color: var\(--score-reception\); \}/);
-  assert.match(styles, /\.boundary-count \{ color: var\(--score-boundary\); \}/);
-  assert.doesNotMatch(boundary, /Шаг 9/);
-  assert.deepEqual(state, before);
-});
-
-it('renders natal and post-exchange boundary events in their own steps and reception instances', () => {
-  const positions = { Sun: { sign: 'Capricorn', house: 1 }, Saturn: { sign: 'Leo', house: 5 } };
-  const pairs = [{ id: 'Sun:Saturn', planets: ['Sun', 'Saturn'] }];
-  const boundaryReceptions = [{ id: 'Sun:Saturn:Aquarius:Leo', pairId: 'Sun:Saturn', planets: ['Sun', 'Saturn'], signs: ['Aquarius', 'Leo'] }];
-  const values = Array.from({ length: 6 }, () => Array(6).fill(0));
-  const totals = Array(6).fill(0);
-  const ranking = buildRankingSnapshot(values, totals);
-  const event = (step, reason) => ({ sourceChannel: 'luminaries', targetIndex: 0, step, reason });
-  const scores = values.map((row) => row.map(() => ({ base: 0, boundary: 0, reception: 0, total: 0 })));
-  const selected = {
-    matrix: scores, rowTotals: scores.map((row) => row[0]), ranking,
-    boundaries: [{ events: [event(2, 'natal boundary')] }],
-    receptions: [
-      { pairId: 'Sun:Saturn', events: [event(3, 'ordinary exchange')], boundaryEvents: [event(5, 'stationary partner')] },
-      { pairId: 'Sun:Saturn:Aquarius:Leo', events: [], boundaryEvents: [event(8, 'second configuration')] },
-    ],
-  };
-  const result = {
-    base: { calculation: { matrix: values, rowTotals: totals, events: [event(2, 'baseline event')] }, ranking },
-    variants: { '0111': { ...selected, boundaries: [], receptions: [selected.receptions[0]] } },
-    boundaryVariants: { '0111': selected }, combinedVariants: { '0111:0111': selected },
-  };
-  const state = { positions, pairs, boundaryReceptions, result };
-  const markup = renderResults(state, true, '0111', { includeBoundaries: true, boundaryOptionKey: '0111' });
-  const channel = markup.split('data-channel="luminaries"')[1].split('</details>')[0];
-  const step2 = channel.split('Шаг 2:')[1].split('Шаг 3:')[0];
-  assert.match(step2, /baseline event/);
-  assert.match(step2, /natal boundary \(погр\)/);
-  assert.equal((channel.match(/baseline event/g) ?? []).length, 1);
-  const channelText = channel
-    .replace(/<svg [^>]*aria-label="([^"]*)"[^>]*>.*?<\/svg>/g, '$1')
-    .replace(/<[^>]+>/g, '');
-  assert.ok(channelText.includes('Шаг 3 (Луна в знаке): Светила +1 ordinary exchange'));
-  assert.ok(channelText.includes('Шаг 5 (Планеты в соединении с Солнце (полнознак)): Светила +1 stationary partner (погр)'));
-  assert.ok(channelText.includes('Шаг 8 (Планеты в знаках канала): Светила +1 second configuration (погр)'));
-  assert.equal((channel.match(/class="reception-group"/g) ?? []).length, 2);
-  assert.match(channel, /Водолее.*Льве/);
-  const receptionOnly = renderResults(state, true);
-  assert.match(receptionOnly, /ordinary exchange/);
-  assert.doesNotMatch(receptionOnly, /natal boundary|stationary partner|second configuration/);
 });

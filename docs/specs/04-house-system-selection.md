@@ -160,3 +160,7 @@ Allow users to select Placidus or Whole Sign from Sun sign when entering birth d
 - **OD-02:** Birthplace is optional and is displayed when supplied; it does not affect the reference instant in BR-07.
 - **OD-03:** Resolved: apply existing sign and house boundary rules for every house system.
 - **OD-04:** On returning to timed mode, select Placidus.
+
+## Planned channel integration
+
+[Feature-09 settings](09-channel-settings.md) proposes a Placidus-methodology warning for non-Placidus channel results. It does not change this specification’s cosmogram instant, angles, house assignment or natal error handling.

@@ -1,3 +1,22 @@
+import type { ChannelProfile } from '../calculation/domain/channel-profile.js';
+import type { ChartFacts, SelectedChannelResult } from '../calculation/domain/channel-selected-result.js';
+
+export type SavedChannelProfile = Readonly<Omit<ChannelProfile, 'boundaries' | 'receptions'>> & {
+  readonly boundaries: Readonly<ChannelProfile['boundaries']>;
+  readonly receptions: Readonly<ChannelProfile['receptions']>;
+};
+
+export interface ChannelCalculationState {
+  readonly savedChannelProfile: SavedChannelProfile;
+  readonly chartRevision: ChartFacts['chartRevision'] | null;
+  readonly selectedChannelResult: SelectedChannelResult | null;
+}
+
+export interface ChannelScoringDependencies {
+  scoreChannels?: typeof import('../calculation/domain/score-channels.js').scoreChannels;
+  diagnostics?: { recordFailure: (diagnostic: object) => void };
+}
+
 /** Transport contract for every local/server calculation gateway. */
 export interface BirthCity {
   label: string;
@@ -52,7 +71,7 @@ export interface CalculationResponse {
     date: string;
     time: string | null;
   };
-  /** Full existing domain data contract; tightened incrementally from models. */
+  /** Fixed observations and Personality Core; channel scores are session-owned. */
   calculation: {
     positions: NatalChart['positions'];
     cusps: number[];
@@ -61,7 +80,6 @@ export interface CalculationResponse {
     pairs: unknown[];
     memberships: unknown[];
     boundaryReceptions: unknown[];
-    result: unknown;
   };
 }
 

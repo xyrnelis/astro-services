@@ -199,6 +199,7 @@
     try {
       const shared = readSharedBirth(window.location.search);
       if (!shared) return;
+      session.restoreSharedUrlProfile();
       date = shared.date;
       time = shared.time ?? '';
       isCosmogram = shared.chartMode === 'cosmogram';

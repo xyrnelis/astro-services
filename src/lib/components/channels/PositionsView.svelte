@@ -20,7 +20,10 @@
   function cuspPosition(longitude: number) {
     const normalized = ((longitude % 360) + 360) % 360;
     const within = normalized % 30;
-    return { sign: SIGN_NAMES[Math.floor(normalized / 30)], text: `${String(Math.floor(within)).padStart(2, '0')}°${String(Math.floor((within % 1) * 60)).padStart(2, '0')}′` };
+    const minutesFloat = (within % 1) * 60;
+    const minutes = Math.floor(minutesFloat);
+    const seconds = Math.min(59, Math.round((minutesFloat - minutes) * 60));
+    return { sign: SIGN_NAMES[Math.floor(normalized / 30)], text: `${String(Math.floor(within)).padStart(2, '0')}°${String(minutes).padStart(2, '0')}′${String(seconds).padStart(2, '0')}″` };
   }
 </script>
 

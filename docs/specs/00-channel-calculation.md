@@ -2,6 +2,8 @@
 
 Status: implemented behavior, documented from the supplied source archive (November 2026). This document describes the current baseline calculation; it does not authorize changes to it.
 
+Feature-09 migration note: [current channel settings and rules](09-channel-settings.md) supersede the runtime/UI contracts below. [Plan 11 Stage 5](../plans/11-channel-calculation-implementation.md#stage-5-delivery) retires channel variant maps and legacy calculator exports; the [selected-result contract](../models/CHANNEL-SELECTED-RESULT.md) owns current scores. Earlier delivery and baseline rules remain historical reference.
+
 ## Purpose and references
 
 Calculate the six-channel matrix from the twelve natal object positions, retain each `+1` award, and present the existing matrix, summaries, and detailed steps.

@@ -16,6 +16,7 @@ export class LocalCalculationGateway {
   /**
    * @param {import('../../application/contracts.ts').CalculationRequest} request
    * @param {import('../../application/contracts.ts').CalculationExecutionOptions} [options]
+   * @returns {Promise<import('../../application/contracts.ts').CalculationResponse>}
    */
   async calculate(request, options = {}) {
     throwIfAborted(options.signal);

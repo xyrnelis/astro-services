@@ -1,34 +1,12 @@
 import {
   CHANNELS,
   PLANETS,
-  PLANET_NAMES,
-  SIGN_NAMES_IN,
 } from './channels.js';
 import {
   channelByHouse,
   channelByPlanet,
   channelBySign,
-  channelIndexById,
 } from './channel-relations.js';
-
-const stepReasons = {
-  1: (planet, sign) => `${PLANET_NAMES[planet]} в ${SIGN_NAMES_IN[sign]}`,
-  2: (planet, house) => `${PLANET_NAMES[planet]} в доме ${house}`,
-  3: (planet, sign) => `${PLANET_NAMES[planet]} в ${SIGN_NAMES_IN[sign]}`,
-  4: (planet, house) => `${PLANET_NAMES[planet]} в доме ${house}`,
-  5: (planet, matched, sign) => `${PLANET_NAMES[planet]} в соединении с ${PLANET_NAMES[matched]} в ${SIGN_NAMES_IN[sign]}`,
-  6: (planet, matched, sign) => `${PLANET_NAMES[planet]} в соединении с ${PLANET_NAMES[matched]} в ${SIGN_NAMES_IN[sign]}`,
-  7: (planet, house) => `${PLANET_NAMES[planet]} в доме ${house}`,
-  8: (planet, sign) => `${PLANET_NAMES[planet]} в ${SIGN_NAMES_IN[sign]}`,
-};
-
-export function createStepReason(step, fields) {
-  const reason = stepReasons[step];
-  if (step === 5 || step === 6) {
-    return reason(fields.sourcePlanet, fields.matchedPlanet, fields.matchedSign);
-  }
-  return reason(fields.sourcePlanet, fields.matchedSign ?? fields.matchedHouse);
-}
 
 function validatePositions(positions) {
   for (const planet of PLANETS) {
@@ -39,25 +17,13 @@ function validatePositions(positions) {
   }
 }
 
-export function calculateChannelRows(positions, sourceChannels = CHANNELS) {
+export function visitChannelAwards(positions, award, {
+  sourceChannels = CHANNELS,
+  isConjunction = (left, right) => left.sign === right.sign,
+  step9 = false,
+  step10 = false,
+} = {}) {
   validatePositions(positions);
-
-  const matrix = CHANNELS.map(() => CHANNELS.map(() => 0));
-  const events = [];
-  const award = (source, target, step, fields) => {
-    const sourceIndex = channelIndexById[source.id];
-    const targetIndex = channelIndexById[target];
-    matrix[sourceIndex][targetIndex] += 1;
-    events.push({
-      sourceChannel: source.id,
-      targetChannel: target,
-      sourceIndex,
-      targetIndex,
-      step,
-      points: 1,
-      ...fields,
-    });
-  };
 
   for (const source of sourceChannels) {
     const [primary, secondary] = source.planets;
@@ -67,42 +33,36 @@ export function calculateChannelRows(positions, sourceChannels = CHANNELS) {
     award(source, channelBySign[primaryPosition.sign], 1, {
       sourcePlanet: primary,
       matchedSign: primaryPosition.sign,
-      reason: stepReasons[1](primary, primaryPosition.sign),
     });
     award(source, channelByHouse[primaryPosition.house], 2, {
       sourcePlanet: primary,
       matchedHouse: primaryPosition.house,
-      reason: stepReasons[2](primary, primaryPosition.house),
     });
     award(source, channelBySign[secondaryPosition.sign], 3, {
       sourcePlanet: secondary,
       matchedSign: secondaryPosition.sign,
-      reason: stepReasons[3](secondary, secondaryPosition.sign),
     });
     award(source, channelByHouse[secondaryPosition.house], 4, {
       sourcePlanet: secondary,
       matchedHouse: secondaryPosition.house,
-      reason: stepReasons[4](secondary, secondaryPosition.house),
     });
 
     for (const planet of PLANETS) {
-      if (planet !== primary && positions[planet].sign === primaryPosition.sign) {
+      if (planet !== primary && isConjunction(primaryPosition, positions[planet])) {
         award(source, channelByPlanet[planet], 5, {
           sourcePlanet: primary,
           matchedPlanet: planet,
           matchedSign: primaryPosition.sign,
-          reason: stepReasons[5](primary, planet, primaryPosition.sign),
         });
       }
     }
 
     for (const planet of PLANETS) {
-      if (planet !== secondary && positions[planet].sign === secondaryPosition.sign) {
+      if (planet !== secondary && isConjunction(secondaryPosition, positions[planet])) {
         award(source, channelByPlanet[planet], 6, {
           sourcePlanet: secondary,
           matchedPlanet: planet,
           matchedSign: secondaryPosition.sign,
-          reason: stepReasons[6](secondary, planet, secondaryPosition.sign),
         });
       }
     }
@@ -112,7 +72,6 @@ export function calculateChannelRows(positions, sourceChannels = CHANNELS) {
         award(source, channelByPlanet[planet], 7, {
           sourcePlanet: planet,
           matchedHouse: positions[planet].house,
-          reason: stepReasons[7](planet, positions[planet].house),
         });
       }
     }
@@ -122,13 +81,22 @@ export function calculateChannelRows(positions, sourceChannels = CHANNELS) {
         award(source, channelByPlanet[planet], 8, {
           sourcePlanet: planet,
           matchedSign: positions[planet].sign,
-          reason: stepReasons[8](planet, positions[planet].sign),
         });
       }
     }
-  }
 
-  return { matrix, events };
+    for (const step of [9, 10]) {
+      if (!(step === 9 ? step9 : step10)) continue;
+      for (const planet of PLANETS) {
+        const { sign, house } = positions[planet];
+        if (step === 9 ? source.signs.includes(sign) : source.houses.includes(house)) {
+          award(source, step === 9 ? channelByHouse[house] : channelBySign[sign], step, {
+            sourcePlanet: planet, matchedSign: sign, matchedHouse: house,
+          });
+        }
+      }
+    }
+  }
 }
 
 export function buildRankingSnapshot(matrix, rowTotals) {
@@ -157,23 +125,4 @@ export function buildRankingSnapshot(matrix, rowTotals) {
     .map(({ channelId, points }) => ({ channelId, points }));
 
   return { rowHighlights, globalLeaders, overallOrder };
-}
-
-export function calculateChannels(positions) {
-  const { matrix, events } = calculateChannelRows(positions);
-  const rowTotals = matrix.map((row) => row.reduce((total, points) => total + points, 0));
-  const rankings = buildRankingSnapshot(matrix, rowTotals);
-  const rowLeaders = rankings.rowHighlights.map(({ entries }) => entries
-    .filter((entry) => entry.level === 'highest')
-    .map((entry) => entry.targetChannel));
-  const isSymmetric = matrix.every((row, source) => row.every((value, target) => value === matrix[target][source]));
-
-  return {
-    matrix,
-    events,
-    rowTotals,
-    rowLeaders,
-    globalTopByTotal: rankings.globalLeaders,
-    isSymmetric,
-  };
 }

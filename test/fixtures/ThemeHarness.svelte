@@ -7,6 +7,7 @@
 
   let probe: Probe;
   export function setTheme(id: ThemeId) { probe.setTheme(id); }
+  export function setShowApp(value: boolean) { showApp = value; }
   export function snapshot() { return probe.snapshot(); }
 </script>
 

@@ -1,17 +1,7 @@
 <script lang="ts">
   import { setContext } from 'svelte';
   import { THEME_CONTEXT_KEY, ThemeController } from '#lib/presentation/theme.svelte.ts';
-  import '#lib/presentation/patterns/surface-patterns.css';
-  import '../styles.css';
-  import '#lib/presentation/patterns/control-sizes.css';
-  import '#lib/presentation/patterns/vertical-spacing.css';
-  import '#lib/presentation/patterns/compact-patterns.css';
-  import '#lib/presentation/patterns/navigation-patterns.css';
-  import '#lib/presentation/patterns/chart-patterns.css';
-  import '#lib/presentation/patterns/information-patterns.css';
-  import '#lib/presentation/patterns/selection-patterns.css';
-  import '#lib/presentation/patterns/small-control-patterns.css';
-  import '#lib/presentation/patterns/natal-detail-patterns.css';
+  import '#lib/presentation/application-styles.js';
   import SiteStarfield from '#lib/components/SiteStarfield.svelte';
   import EntryZodiacAnimation from '#lib/components/EntryZodiacAnimation.svelte';
   import { readEntryZodiacPalette, type EntryZodiacPalette } from '#lib/components/entry-zodiac-canvas.ts';

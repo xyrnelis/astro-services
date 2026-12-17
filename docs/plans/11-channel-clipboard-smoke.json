@@ -1,0 +1,119 @@
+{
+  "date": "2026-12-15",
+  "status": "passed",
+  "browser": "Chrome/159.0.8154.59",
+  "method": "headed Chrome DevTools Protocol; unmodified native navigator.clipboard API",
+  "fixtures": [
+    "dense-boundaries",
+    "narrow-houses"
+  ],
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "devicePixelRatio": 1
+  },
+  "checks": [
+    {
+      "name": "Native Clipboard API is available and seeded with synthetic text before any read",
+      "passed": true
+    },
+    {
+      "name": "Mouse Copy writes all saved school settings, inactive values, real line breaks and solar-house warning",
+      "passed": true,
+      "lines": 35,
+      "fields": 26
+    },
+    {
+      "name": "Keyboard Enter copies saved settings instead of the unsaved draft without replacing results",
+      "passed": true,
+      "lines": 35,
+      "fields": 26
+    },
+    {
+      "name": "Copy includes every inactive setting when both supplemental groups are saved disabled",
+      "passed": true,
+      "lines": 35,
+      "fields": 26
+    },
+    {
+      "name": "A real denied clipboard-write permission produces failure feedback without success or calculation-state changes",
+      "passed": true
+    },
+    {
+      "name": "Failed native Copy preserves the previously copied synthetic settings",
+      "passed": true
+    },
+    {
+      "name": "Native Copy recovers after permission restoration and works with keyboard Space",
+      "passed": true,
+      "lines": 35,
+      "fields": 26
+    },
+    {
+      "name": "Placidus Copy uses its actual house system and omits the solar warning while preserving saved settings",
+      "passed": true,
+      "lines": 34,
+      "fields": 26
+    }
+  ],
+  "copied": [
+    {
+      "name": "Mouse Copy writes all saved school settings, inactive values, real line breaks and solar-house warning",
+      "houseSystem": "whole-sign-sun",
+      "fields": 26,
+      "matches": true,
+      "lines": 35,
+      "hasLiteralEscapedNewlines": false,
+      "hasBirthOrScores": false
+    },
+    {
+      "name": "Keyboard Enter copies saved settings instead of the unsaved draft without replacing results",
+      "houseSystem": "whole-sign-sun",
+      "fields": 26,
+      "matches": true,
+      "lines": 35,
+      "hasLiteralEscapedNewlines": false,
+      "hasBirthOrScores": false
+    },
+    {
+      "name": "Copy includes every inactive setting when both supplemental groups are saved disabled",
+      "houseSystem": "whole-sign-sun",
+      "fields": 26,
+      "matches": true,
+      "lines": 35,
+      "hasLiteralEscapedNewlines": false,
+      "hasBirthOrScores": false
+    },
+    {
+      "name": "Native Copy recovers after permission restoration and works with keyboard Space",
+      "houseSystem": "whole-sign-sun",
+      "fields": 26,
+      "matches": true,
+      "lines": 35,
+      "hasLiteralEscapedNewlines": false,
+      "hasBirthOrScores": false
+    },
+    {
+      "name": "Placidus Copy uses its actual house system and omits the solar warning while preserving saved settings",
+      "houseSystem": "placidus",
+      "fields": 26,
+      "matches": true,
+      "lines": 34,
+      "hasLiteralEscapedNewlines": false,
+      "hasBirthOrScores": false
+    }
+  ],
+  "clipboardSafety": {
+    "originalClipboardRead": false,
+    "syntheticSeedWrittenBeforeFirstRead": true,
+    "rawClipboardTextReturnedToAutomation": false,
+    "finalContent": "Synthetic saved channel settings for Placidus; both supplemental groups disabled.",
+    "permissionScope": "Temporary isolated Chrome profile and loopback origin; permissions reset before closing."
+  },
+  "limitations": [
+    "Physical touch and painted-appearance acceptance remain user-owned.",
+    "Selected-result identities checked for non-scoring Copy actions; prior benchmark covers exact scorer call counts."
+  ],
+  "completedAt": "2026-12-15T19:14:47.153122+03:00",
+  "reviewedOn": "2026-12-15"
+}

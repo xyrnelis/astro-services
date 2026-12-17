@@ -53,3 +53,7 @@ exports and update all usages in the same change. Do not create unused wrapper m
 - UI text belongs to presentation constants and does not belong in relationship records.
 - Eligibility rules: [Stage 1 specification](../specs/01-reception-detection.md).
 - Pair output shape: [Reception contract](RECEPTION-CONTRACT.md).
+
+## Planned channel reuse
+
+[Feature-09](../specs/09-channel-calculation.md) reuses this catalog and its canonical orders unchanged. [Planned observation extraction](../specs/09-chart-observations.md) preserves current reception eligibility.

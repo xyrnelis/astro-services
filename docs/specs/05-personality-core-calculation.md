@@ -173,3 +173,7 @@ This mapping is confirmed for Personality Core with `Двойное управл
 - Solar charts skip the complete first-house rule; Placidus uses the zodiac sign at cusp 1 for its ruler.
 - Supplements evaluate virtual placements and exchanges, update ruler anchors, and count only additional qualifying reasons. Combined boundary/reception effects are included when both options are on.
 - All three core-specific checkboxes start unchecked. Specification work does not authorize runtime implementation.
+
+## Planned channel independence
+
+[Feature-09](09-channel-calculation.md) changes channel scoring only. Preserve Core rules, fixed detection inputs and the presentation above. Proposed observation extraction is in [shared placements](09-chart-observations.md).

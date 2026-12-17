@@ -28,13 +28,16 @@ optional UTC offset, chart mode and house system. Domain validation and chart
 semantics remain owned by existing specifications and calculation modules.
 
 Response includes normalized `chart`, serializable `birthDetails` with ISO UTC,
-and `calculation` (existing baseline, boundary/reception variants and Personality
-Core ledgers). All calculation variants are precomputed in the current workflow;
-UI selection reads cached snapshots without running astronomy or ranking again.
+and `calculation`: original `positions`, `cusps`, `houseSystem`, fixed `pairs`,
+`memberships`, `boundaryReceptions` and Personality `core`. The former channel
+`result` field and its variant maps are removed. Core retains all eight variants.
+Natal calculation invokes astronomy once and does not score channels. The
+session-owned [selected result](CHANNEL-SELECTED-RESULT.md) is calculated only
+when needed; profile saves do not call the gateway or ephemeris provider.
 
 `chart.angles` is a required `ChartAngles | null` field: timed charts expose
 validated `asc`, `dsc`, `mc`, `ic`; cosmograms expose `null`. The successful
-response otherwise retains its existing schema. There is no second angle copy
+response retains the chart and birth metadata schema. There is no second angle copy
 in `calculation` and no new request or shared-URL parameter. The owning
 [provider contract](EPHEMERIS-PROVIDER.md#invocation) defines units and consistency checks.
 
@@ -83,6 +86,9 @@ Do not infer an HTTP endpoint from this document. The HTTP adapter should
 implement the same interface, with stable versioned transport DTOs and
 explicit representation of every domain error code.
 
-Sending all current precomputed variants over a network could become expensive.
-Benchmark payload sizes and design selective server results before moving this
-workflow off the client. Keep heavy event ledgers out of animated rendering paths.
+Benchmark payload sizes before moving this workflow off the client. Channel
+settings and selected scores remain local; no server scoring API is implemented.
+
+## Feature-09 separation
+
+[Feature-09](../plans/11-channel-calculation-implementation.md#stage-5-delivery) separates natal calculation from local selected-profile scoring. The gateway preserves angles, birth metadata, lazy provider loading, cancellation, fixed observations and Personality Core. Terminal scoring failures use the shared reporter; channel settings never rerun astronomy.

@@ -71,3 +71,7 @@ this contract.
 - Reverse-order duplicates never appear.
 - No chart positions or other application state are mutated.
 - Detection does not award channel points.
+
+## Planned channel integration
+
+[Feature-09 reception scoring](../specs/09-channel-receptions.md) reuses these IDs and ordered sign configurations with profile-filtered memberships in its implemented Stage 2 domain calculator. Fixed natal/Core detection and the current input/output contracts above remain unchanged; application integration is planned.

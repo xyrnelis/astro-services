@@ -50,10 +50,6 @@
   --on-primary: #100C19;
   --on-secondary: #000;
   --on-tertiary: #fff;
-  --matrix-highest: var(--accent-primary);
-  --matrix-runner-up: color-mix(in srgb, var(--accent-primary) 25%, var(--surface));
-  --score-reception-on-highlight: var(--on-primary);
-  --score-boundary-on-highlight: var(--on-primary);
   /* Categorical chart accents. Separate from calculation and status colors. */
   --chart-series-1: #e3ba82;
   --chart-series-2: #78c6bd;
@@ -172,7 +168,7 @@ h3 { font-size: 18px; line-height: 1.4; }
 .channels-settings-toggle { padding: 12px 18px; border: 1px solid var(--border); border-radius: var(--radius-base); background: var(--surface); color: var(--accent-secondary);  }
 .result-settings[hidden] { display: none; }
 .top-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 16px; align-items: start; }
-.top-layout > *, .form-grid > *, .summary-block { min-width: 0; }
+.top-layout > *, .form-grid > * { min-width: 0; }
 .result-section, .result-settings { min-width: 0; padding: var(--panel-padding-block) var(--panel-padding-inline); }
 .card--stellar {
   position: relative; isolation: isolate; overflow: hidden;
@@ -225,6 +221,8 @@ output { display: block; padding: 12px 0 0; overflow-wrap: anywhere; color: var(
 .result-settings { margin-bottom: var(--section-gap); }
 .settings-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; row-gap: var(--inner-section-gap); }
 .option-group { min-width: 0; margin: 0; padding: var(--panel-padding-block) var(--panel-padding-inline); }
+/* Keep help triggers reachable above neighboring open popovers. */
+.result-settings .option-group-help { position: relative; z-index: 11; }
 .option-group-popover { position: absolute; z-index: 10; top: calc(100% + 6px); left: 0; width: min(420px, 100%); min-width: min(240px, 100%); padding: 12px; margin: 0; color: var(--text); background: var(--field); border: 1px solid var(--border); box-shadow: var(--popover-shadow); overflow-wrap: anywhere; animation: appear 150ms; }
 .results { display: flex; flex-direction: column; gap: var(--section-gap); }
 .table-scroll { max-width: 100%; overflow-x: auto; }
@@ -233,26 +231,6 @@ th, td { padding: 7.8px 7px; border-bottom: 1px solid var(--border); text-align:
 thead th { color: var(--text-muted); font-size: 14px;  }
 th:first-child, td:first-child { text-align: left; }
 .total-cell { background: var(--field);  }
-.matrix-highest { background: var(--matrix-highest); color: var(--on-primary);  }
-.matrix-runner-up { background: var(--matrix-runner-up);  }
-.reception-count, .boundary-count { font-size: inherit;  white-space: nowrap; }
-.reception-count { color: var(--score-reception); }
-.boundary-count { color: var(--score-boundary); }
-.matrix-highest .reception-count { color: var(--score-reception-on-highlight); }
-.matrix-highest .boundary-count { color: var(--score-boundary-on-highlight); }
-.matrix-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
-.summary-block h3 { margin-bottom: 10px; }
-.summary-block p, .matrix-highlights, .ranking { font-family: var(--font-technical); font-size: 14px; }
-.matrix-highlights { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-.matrix-highlights li { display: flex; flex-wrap: wrap; gap: 4px 8px; }
-.matrix-highlights strong { min-width: 84px; }
-.matrix-highlights span, .summary-block p, .ranking li { overflow-wrap: anywhere; }
-.ranking { padding-left: 24px; margin: 0; }
-.ranking li { margin-bottom: 6px; }
-.channel-list { display: flex; flex-direction: column; gap: 8px; }
-.channel-row { border: 1px solid var(--border); }
-.channel-row summary { padding: 12px; font-size: 14px;  cursor: pointer; }
-.channel-row summary:hover { background: var(--field); }
 .channel-body { padding: 0 12px 14px; animation: appear 220ms; }
 .step { padding: 12px 0; border-top: 1px solid var(--border); }
 .step h4 { margin-bottom: 10px; font-size: 16px; }
@@ -286,7 +264,7 @@ button, a, input, select, summary { transition: color 150ms, background-color 15
 @keyframes wheel-turn { to { transform: rotate(360deg); } }
 @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 1050px) {
-  .top-layout, .matrix-summary, .settings-columns { grid-template-columns: minmax(0, 1fr); }
+  .top-layout, .settings-columns { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 720px) {
   .brand-wheel { width: 52px; height: 52px; }

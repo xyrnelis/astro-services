@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { untrack } from 'svelte';
   import { getChartSession } from '#lib/application/chart-session.svelte.ts';
   import SiteNavigation from '#lib/components/SiteNavigation.svelte';
   import { publicAsset } from '#lib/presentation/asset-path.js';
@@ -13,14 +14,20 @@
   type View = 'natal' | 'channels';
   let selected = $state<View>('natal');
   let settingsOpen = $state(false);
+  let settingsToggle = $state<HTMLButtonElement>();
   let editingBirth = $state(false);
   const birth = $derived(session.response?.birthDetails);
   const birthSummary = $derived(birth ? [birth.date.split('-').reverse().join('.'), birth.time || 'Время неизвестно', birth.cityLabel].filter(Boolean).join(' · ') : '');
-  $effect(() => { if (session.response) editingBirth = false; });
+  $effect(() => { settingsOpen = false; if (session.response) editingBirth = false; });
   const hasResults = $derived(Boolean(session.response));
   const active = $derived(hasResults ? selected : 'natal');
   const entryVisible = $derived(active === 'natal' && (!hasResults || editingBirth));
   $effect(() => { if (!hasResults && selected !== 'natal') selected = 'natal'; });
+  $effect(() => {
+    const channelsActive = Boolean(session.response) && active === 'channels';
+    untrack(() => session.setChannelsActive(channelsActive));
+  });
+  $effect(() => () => session.setChannelsActive(false));
   $effect(() => {
     background.setVisible(entryVisible);
     return () => background.setVisible(false);
@@ -58,9 +65,10 @@
   <div id="panel-channels" role="tabpanel" aria-labelledby="tab-channels" hidden={active !== 'channels'} tabindex="0">
     <header class="page-header channels-header">
       <button type="button" class="channels-settings-toggle" aria-expanded={settingsOpen} aria-controls="result-settings"
+        bind:this={settingsToggle}
         onclick={() => settingsOpen = !settingsOpen}><span aria-hidden="true">{settingsOpen ? '▾' : '▸'}</span> Настройки расчёта</button>
     </header>
-    <ResultSettings open={settingsOpen} />
+    <ResultSettings bind:open={settingsOpen} onClose={() => settingsToggle?.focus()} />
     <ChannelResults visible={active === 'channels'} />
   </div>
   <footer class="license-footer" aria-label="Информация о лицензиях">

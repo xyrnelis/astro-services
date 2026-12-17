@@ -1,0 +1,4575 @@
+{
+  "date": "2026-12-15",
+  "status": "passed",
+  "browser": "Chrome/159.0.8154.59",
+  "method": "headed Chrome DevTools Protocol desktop viewport emulation",
+  "fixture": "dense-boundaries",
+  "deviceScaleFactor": 1,
+  "results": [
+    {
+      "width": 320,
+      "height": 900,
+      "settingsColumns": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Closed editor and charts have no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Charts stack at narrow widths",
+          "passed": true
+        },
+        {
+          "name": "Open settings have no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Settings use one column at narrow widths",
+          "passed": true,
+          "columns": 1
+        },
+        {
+          "name": "All settings controls fit horizontally and enabled controls have reachable pointer targets",
+          "passed": true,
+          "controlCount": 51,
+          "inaccessible": []
+        },
+        {
+          "name": "base-help-step9: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step9: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step9",
+          "left": 50,
+          "right": 270,
+          "top": 423.265625,
+          "bottom": 492.65625,
+          "width": 220,
+          "height": 69.390625,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step9: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "base-help-step9: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "base-help-step10: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step10: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step10",
+          "left": 50,
+          "right": 270,
+          "top": 412.65625,
+          "bottom": 503.7421875,
+          "width": 220,
+          "height": 91.0859375,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step10: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "base-help-step10: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step7",
+          "left": 50,
+          "right": 270,
+          "top": 401.796875,
+          "bottom": 514.578125,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step7: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 4
+        },
+        {
+          "name": "boundary-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step8",
+          "left": 50,
+          "right": 270,
+          "top": 401.4921875,
+          "bottom": 514.2734375,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step8: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 4
+        },
+        {
+          "name": "boundary-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameHouseChannel",
+          "left": 50,
+          "right": 270,
+          "top": 401.578125,
+          "bottom": 514.359375,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 4
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignChannel",
+          "left": 50,
+          "right": 270,
+          "top": 358.1640625,
+          "bottom": 557.7265625,
+          "width": 220,
+          "height": 199.5625,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 8,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 8
+        },
+        {
+          "name": "boundary-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 50,
+          "right": 270,
+          "top": 369.25,
+          "bottom": 547.1171875,
+          "width": 220,
+          "height": 177.8671875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 7
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step7",
+          "left": 50,
+          "right": 270,
+          "top": 412.2109375,
+          "bottom": 503.296875,
+          "width": 220,
+          "height": 91.0859375,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step7: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "reception-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step8",
+          "left": 50,
+          "right": 270,
+          "top": 412.40625,
+          "bottom": 503.4921875,
+          "width": 220,
+          "height": 91.0859375,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step8: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "reception-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameHouseChannel",
+          "left": 50,
+          "right": 270,
+          "top": 390.796875,
+          "bottom": 525.2734375,
+          "width": 220,
+          "height": 134.4765625,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameHouseChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 5
+        },
+        {
+          "name": "reception-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignChannel",
+          "left": 50,
+          "right": 270,
+          "top": 369.1875,
+          "bottom": 547.0546875,
+          "width": 220,
+          "height": 177.8671875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 7
+        },
+        {
+          "name": "reception-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignConjunctions",
+          "left": 50,
+          "right": 270,
+          "top": 347.2734375,
+          "bottom": 568.53125,
+          "width": 220,
+          "height": 221.2578125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 9,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 9
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-boundaryPairs",
+          "left": 50,
+          "right": 270,
+          "top": 401.359375,
+          "bottom": 514.140625,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-boundaryPairs: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 4
+        },
+        {
+          "name": "reception-help-boundaryPairs: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postSignBoundaries",
+          "left": 50,
+          "right": 270,
+          "top": 379.9453125,
+          "bottom": 536.1171875,
+          "width": 220,
+          "height": 156.171875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postSignBoundaries: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 6
+        },
+        {
+          "name": "reception-help-postSignBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postHouseBoundaries",
+          "left": 50,
+          "right": 270,
+          "top": 380.03125,
+          "bottom": 536.203125,
+          "width": 220,
+          "height": 156.171875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 6
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 320,
+          "client": 320,
+          "scroll": 320,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Opening and wrapping help does not replace the selected result or saved profile",
+          "passed": true
+        },
+        {
+          "name": "Narrow draft changes remain unapplied",
+          "passed": true
+        },
+        {
+          "name": "Cancel returns focus and discards narrow-screen draft",
+          "passed": true
+        },
+        {
+          "name": "Reopen restores saved settings",
+          "passed": true
+        },
+        {
+          "name": "Save remains mouse reachable and unchanged Save restores focus",
+          "passed": true
+        },
+        {
+          "name": "Open chart detail fits without horizontal page/content overflow",
+          "passed": true,
+          "visible": true,
+          "clientWidth": 286,
+          "scrollWidth": 286,
+          "stacked": true,
+          "page": {
+            "viewport": 320,
+            "client": 320,
+            "scroll": 320,
+            "scrollX": 0,
+            "stacked": true
+          }
+        },
+        {
+          "name": "Open detail uses stacked cards at narrow widths",
+          "passed": true
+        }
+      ],
+      "helpMeasurements": [
+        {
+          "id": "base-help-step9",
+          "left": 50,
+          "right": 270,
+          "top": 423.265625,
+          "bottom": 492.65625,
+          "width": 220,
+          "height": 69.390625,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "base-help-step10",
+          "left": 50,
+          "right": 270,
+          "top": 412.65625,
+          "bottom": 503.7421875,
+          "width": 220,
+          "height": 91.0859375,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step7",
+          "left": 50,
+          "right": 270,
+          "top": 401.796875,
+          "bottom": 514.578125,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step8",
+          "left": 50,
+          "right": 270,
+          "top": 401.4921875,
+          "bottom": 514.2734375,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "left": 50,
+          "right": 270,
+          "top": 401.578125,
+          "bottom": 514.359375,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "left": 50,
+          "right": 270,
+          "top": 358.1640625,
+          "bottom": 557.7265625,
+          "width": 220,
+          "height": 199.5625,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 8,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 50,
+          "right": 270,
+          "top": 369.25,
+          "bottom": 547.1171875,
+          "width": 220,
+          "height": 177.8671875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step7",
+          "left": 50,
+          "right": 270,
+          "top": 412.2109375,
+          "bottom": 503.296875,
+          "width": 220,
+          "height": 91.0859375,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step8",
+          "left": 50,
+          "right": 270,
+          "top": 412.40625,
+          "bottom": 503.4921875,
+          "width": 220,
+          "height": 91.0859375,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "left": 50,
+          "right": 270,
+          "top": 390.796875,
+          "bottom": 525.2734375,
+          "width": 220,
+          "height": 134.4765625,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "left": 50,
+          "right": 270,
+          "top": 369.1875,
+          "bottom": 547.0546875,
+          "width": 220,
+          "height": 177.8671875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "left": 50,
+          "right": 270,
+          "top": 347.2734375,
+          "bottom": 568.53125,
+          "width": 220,
+          "height": 221.2578125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 9,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "left": 50,
+          "right": 270,
+          "top": 401.359375,
+          "bottom": 514.140625,
+          "width": 220,
+          "height": 112.78125,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "left": 50,
+          "right": 270,
+          "top": 379.9453125,
+          "bottom": 536.1171875,
+          "width": 220,
+          "height": 156.171875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "left": 50,
+          "right": 270,
+          "top": 380.03125,
+          "bottom": 536.203125,
+          "width": 220,
+          "height": 156.171875,
+          "clientWidth": 218,
+          "scrollWidth": 218,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        }
+      ]
+    },
+    {
+      "width": 360,
+      "height": 900,
+      "settingsColumns": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Closed editor and charts have no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Charts stack at narrow widths",
+          "passed": true
+        },
+        {
+          "name": "Open settings have no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Settings use one column at narrow widths",
+          "passed": true,
+          "columns": 1
+        },
+        {
+          "name": "All settings controls fit horizontally and enabled controls have reachable pointer targets",
+          "passed": true,
+          "controlCount": 51,
+          "inaccessible": []
+        },
+        {
+          "name": "base-help-step9: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step9: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step9",
+          "left": 50,
+          "right": 310,
+          "top": 423.265625,
+          "bottom": 492.65625,
+          "width": 260,
+          "height": 69.390625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step9: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "base-help-step9: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "base-help-step10: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step10: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step10",
+          "left": 50,
+          "right": 310,
+          "top": 423.15625,
+          "bottom": 492.546875,
+          "width": 260,
+          "height": 69.390625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step10: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "base-help-step10: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step7",
+          "left": 50,
+          "right": 310,
+          "top": 412.3125,
+          "bottom": 503.3984375,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step7: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "boundary-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step8",
+          "left": 50,
+          "right": 310,
+          "top": 412.5078125,
+          "bottom": 503.59375,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step8: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "boundary-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameHouseChannel",
+          "left": 50,
+          "right": 310,
+          "top": 401.3984375,
+          "bottom": 514.1796875,
+          "width": 260,
+          "height": 112.78125,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 4
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignChannel",
+          "left": 50,
+          "right": 310,
+          "top": 369.2890625,
+          "bottom": 547.15625,
+          "width": 260,
+          "height": 177.8671875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 7
+        },
+        {
+          "name": "boundary-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 50,
+          "right": 310,
+          "top": 379.875,
+          "bottom": 536.046875,
+          "width": 260,
+          "height": 156.171875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 6
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step7",
+          "left": 50,
+          "right": 310,
+          "top": 412.3359375,
+          "bottom": 503.421875,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step7: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "reception-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step8",
+          "left": 50,
+          "right": 310,
+          "top": 412.53125,
+          "bottom": 503.6171875,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step8: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "reception-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameHouseChannel",
+          "left": 50,
+          "right": 310,
+          "top": 401.421875,
+          "bottom": 514.203125,
+          "width": 260,
+          "height": 112.78125,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameHouseChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 4
+        },
+        {
+          "name": "reception-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignChannel",
+          "left": 50,
+          "right": 310,
+          "top": 390.8125,
+          "bottom": 525.2890625,
+          "width": 260,
+          "height": 134.4765625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 5
+        },
+        {
+          "name": "reception-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignConjunctions",
+          "left": 50,
+          "right": 310,
+          "top": 358.203125,
+          "bottom": 557.765625,
+          "width": 260,
+          "height": 199.5625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 8,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 8
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-boundaryPairs",
+          "left": 50,
+          "right": 310,
+          "top": 412.2890625,
+          "bottom": 503.375,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-boundaryPairs: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "reception-help-boundaryPairs: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postSignBoundaries",
+          "left": 50,
+          "right": 310,
+          "top": 379.6796875,
+          "bottom": 535.8515625,
+          "width": 260,
+          "height": 156.171875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postSignBoundaries: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 6
+        },
+        {
+          "name": "reception-help-postSignBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postHouseBoundaries",
+          "left": 50,
+          "right": 310,
+          "top": 380.0703125,
+          "bottom": 536.2421875,
+          "width": 260,
+          "height": 156.171875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 6
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 360,
+          "client": 360,
+          "scroll": 360,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Opening and wrapping help does not replace the selected result or saved profile",
+          "passed": true
+        },
+        {
+          "name": "Narrow draft changes remain unapplied",
+          "passed": true
+        },
+        {
+          "name": "Cancel returns focus and discards narrow-screen draft",
+          "passed": true
+        },
+        {
+          "name": "Reopen restores saved settings",
+          "passed": true
+        },
+        {
+          "name": "Save remains mouse reachable and unchanged Save restores focus",
+          "passed": true
+        },
+        {
+          "name": "Open chart detail fits without horizontal page/content overflow",
+          "passed": true,
+          "visible": true,
+          "clientWidth": 326,
+          "scrollWidth": 326,
+          "stacked": true,
+          "page": {
+            "viewport": 360,
+            "client": 360,
+            "scroll": 360,
+            "scrollX": 0,
+            "stacked": true
+          }
+        },
+        {
+          "name": "Open detail uses stacked cards at narrow widths",
+          "passed": true
+        }
+      ],
+      "helpMeasurements": [
+        {
+          "id": "base-help-step9",
+          "left": 50,
+          "right": 310,
+          "top": 423.265625,
+          "bottom": 492.65625,
+          "width": 260,
+          "height": 69.390625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "base-help-step10",
+          "left": 50,
+          "right": 310,
+          "top": 423.15625,
+          "bottom": 492.546875,
+          "width": 260,
+          "height": 69.390625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step7",
+          "left": 50,
+          "right": 310,
+          "top": 412.3125,
+          "bottom": 503.3984375,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step8",
+          "left": 50,
+          "right": 310,
+          "top": 412.5078125,
+          "bottom": 503.59375,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "left": 50,
+          "right": 310,
+          "top": 401.3984375,
+          "bottom": 514.1796875,
+          "width": 260,
+          "height": 112.78125,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "left": 50,
+          "right": 310,
+          "top": 369.2890625,
+          "bottom": 547.15625,
+          "width": 260,
+          "height": 177.8671875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 50,
+          "right": 310,
+          "top": 379.875,
+          "bottom": 536.046875,
+          "width": 260,
+          "height": 156.171875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step7",
+          "left": 50,
+          "right": 310,
+          "top": 412.3359375,
+          "bottom": 503.421875,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step8",
+          "left": 50,
+          "right": 310,
+          "top": 412.53125,
+          "bottom": 503.6171875,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "left": 50,
+          "right": 310,
+          "top": 401.421875,
+          "bottom": 514.203125,
+          "width": 260,
+          "height": 112.78125,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "left": 50,
+          "right": 310,
+          "top": 390.8125,
+          "bottom": 525.2890625,
+          "width": 260,
+          "height": 134.4765625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "left": 50,
+          "right": 310,
+          "top": 358.203125,
+          "bottom": 557.765625,
+          "width": 260,
+          "height": 199.5625,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 8,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "left": 50,
+          "right": 310,
+          "top": 412.2890625,
+          "bottom": 503.375,
+          "width": 260,
+          "height": 91.0859375,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "left": 50,
+          "right": 310,
+          "top": 379.6796875,
+          "bottom": 535.8515625,
+          "width": 260,
+          "height": 156.171875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "left": 50,
+          "right": 310,
+          "top": 380.0703125,
+          "bottom": 536.2421875,
+          "width": 260,
+          "height": 156.171875,
+          "clientWidth": 258,
+          "scrollWidth": 258,
+          "lineCount": 6,
+          "textFits": true,
+          "clippedBy": []
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 900,
+      "settingsColumns": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Closed editor and charts have no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Charts stack at narrow widths",
+          "passed": true
+        },
+        {
+          "name": "Open settings have no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Settings use one column at narrow widths",
+          "passed": true,
+          "columns": 1
+        },
+        {
+          "name": "All settings controls fit horizontally and enabled controls have reachable pointer targets",
+          "passed": true,
+          "controlCount": 51,
+          "inaccessible": []
+        },
+        {
+          "name": "base-help-step9: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step9: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step9",
+          "left": 50,
+          "right": 340,
+          "top": 423.375,
+          "bottom": 492.765625,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step9: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "base-help-step9: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "base-help-step10: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step10: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step10",
+          "left": 50,
+          "right": 340,
+          "top": 423.265625,
+          "bottom": 492.65625,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step10: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "base-help-step10: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step7",
+          "left": 50,
+          "right": 340,
+          "top": 412.625,
+          "bottom": 503.7109375,
+          "width": 290,
+          "height": 91.0859375,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step7: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "boundary-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step8",
+          "left": 50,
+          "right": 340,
+          "top": 412.3203125,
+          "bottom": 503.40625,
+          "width": 290,
+          "height": 91.0859375,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step8: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "boundary-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameHouseChannel",
+          "left": 50,
+          "right": 340,
+          "top": 412.2109375,
+          "bottom": 503.296875,
+          "width": 290,
+          "height": 91.0859375,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 3
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignChannel",
+          "left": 50,
+          "right": 340,
+          "top": 369.1015625,
+          "bottom": 546.96875,
+          "width": 290,
+          "height": 177.8671875,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 7
+        },
+        {
+          "name": "boundary-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 50,
+          "right": 340,
+          "top": 390.6875,
+          "bottom": 525.1640625,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 5
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step7",
+          "left": 50,
+          "right": 340,
+          "top": 423.1484375,
+          "bottom": 492.5390625,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step7: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "reception-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step8",
+          "left": 50,
+          "right": 340,
+          "top": 423.34375,
+          "bottom": 492.734375,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step8: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "reception-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameHouseChannel",
+          "left": 50,
+          "right": 340,
+          "top": 401.734375,
+          "bottom": 514.515625,
+          "width": 290,
+          "height": 112.78125,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameHouseChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 4
+        },
+        {
+          "name": "reception-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignChannel",
+          "left": 50,
+          "right": 340,
+          "top": 390.625,
+          "bottom": 525.1015625,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignChannel: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 5
+        },
+        {
+          "name": "reception-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignConjunctions",
+          "left": 50,
+          "right": 340,
+          "top": 369.015625,
+          "bottom": 546.8828125,
+          "width": 290,
+          "height": 177.8671875,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 7
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-boundaryPairs",
+          "left": 50,
+          "right": 340,
+          "top": 423.1015625,
+          "bottom": 492.4921875,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-boundaryPairs: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 2
+        },
+        {
+          "name": "reception-help-boundaryPairs: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postSignBoundaries",
+          "left": 50,
+          "right": 340,
+          "top": 390.9921875,
+          "bottom": 525.46875,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postSignBoundaries: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 5
+        },
+        {
+          "name": "reception-help-postSignBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postHouseBoundaries",
+          "left": 50,
+          "right": 340,
+          "top": 390.8828125,
+          "bottom": 525.359375,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: narrow-screen text wraps",
+          "passed": true,
+          "lineCount": 5
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 390,
+          "client": 390,
+          "scroll": 390,
+          "scrollX": 0,
+          "stacked": true
+        },
+        {
+          "name": "Opening and wrapping help does not replace the selected result or saved profile",
+          "passed": true
+        },
+        {
+          "name": "Narrow draft changes remain unapplied",
+          "passed": true
+        },
+        {
+          "name": "Cancel returns focus and discards narrow-screen draft",
+          "passed": true
+        },
+        {
+          "name": "Reopen restores saved settings",
+          "passed": true
+        },
+        {
+          "name": "Save remains mouse reachable and unchanged Save restores focus",
+          "passed": true
+        },
+        {
+          "name": "Open chart detail fits without horizontal page/content overflow",
+          "passed": true,
+          "visible": true,
+          "clientWidth": 356,
+          "scrollWidth": 356,
+          "stacked": true,
+          "page": {
+            "viewport": 390,
+            "client": 390,
+            "scroll": 390,
+            "scrollX": 0,
+            "stacked": true
+          }
+        },
+        {
+          "name": "Open detail uses stacked cards at narrow widths",
+          "passed": true
+        }
+      ],
+      "helpMeasurements": [
+        {
+          "id": "base-help-step9",
+          "left": 50,
+          "right": 340,
+          "top": 423.375,
+          "bottom": 492.765625,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "base-help-step10",
+          "left": 50,
+          "right": 340,
+          "top": 423.265625,
+          "bottom": 492.65625,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step7",
+          "left": 50,
+          "right": 340,
+          "top": 412.625,
+          "bottom": 503.7109375,
+          "width": 290,
+          "height": 91.0859375,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step8",
+          "left": 50,
+          "right": 340,
+          "top": 412.3203125,
+          "bottom": 503.40625,
+          "width": 290,
+          "height": 91.0859375,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "left": 50,
+          "right": 340,
+          "top": 412.2109375,
+          "bottom": 503.296875,
+          "width": 290,
+          "height": 91.0859375,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "left": 50,
+          "right": 340,
+          "top": 369.1015625,
+          "bottom": 546.96875,
+          "width": 290,
+          "height": 177.8671875,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 50,
+          "right": 340,
+          "top": 390.6875,
+          "bottom": 525.1640625,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step7",
+          "left": 50,
+          "right": 340,
+          "top": 423.1484375,
+          "bottom": 492.5390625,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step8",
+          "left": 50,
+          "right": 340,
+          "top": 423.34375,
+          "bottom": 492.734375,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "left": 50,
+          "right": 340,
+          "top": 401.734375,
+          "bottom": 514.515625,
+          "width": 290,
+          "height": 112.78125,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "left": 50,
+          "right": 340,
+          "top": 390.625,
+          "bottom": 525.1015625,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "left": 50,
+          "right": 340,
+          "top": 369.015625,
+          "bottom": 546.8828125,
+          "width": 290,
+          "height": 177.8671875,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 7,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "left": 50,
+          "right": 340,
+          "top": 423.1015625,
+          "bottom": 492.4921875,
+          "width": 290,
+          "height": 69.390625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "left": 50,
+          "right": 340,
+          "top": 390.9921875,
+          "bottom": 525.46875,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "left": 50,
+          "right": 340,
+          "top": 390.8828125,
+          "bottom": 525.359375,
+          "width": 290,
+          "height": 134.4765625,
+          "clientWidth": 288,
+          "scrollWidth": 288,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 900,
+      "settingsColumns": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Closed editor and charts have no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "Open settings have no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "All settings controls fit horizontally and enabled controls have reachable pointer targets",
+          "passed": true,
+          "controlCount": 51,
+          "inaccessible": []
+        },
+        {
+          "name": "base-help-step9: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step9: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step9",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.484375,
+          "bottom": 492.875,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step9: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "base-help-step10: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step10: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step10",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step10: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step7",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.546875,
+          "bottom": 492.9375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step8",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.2421875,
+          "bottom": 492.6328125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameHouseChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.4375,
+          "bottom": 492.828125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 401.6328125,
+          "bottom": 514.4140625,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 401.828125,
+          "bottom": 514.609375,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step7",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.203125,
+          "bottom": 492.59375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step8",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.3984375,
+          "bottom": 492.7890625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameHouseChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 412.59375,
+          "bottom": 503.6796875,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 401.7890625,
+          "bottom": 514.5703125,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignConjunctions",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 390.984375,
+          "bottom": 525.4609375,
+          "width": 420,
+          "height": 134.4765625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-boundaryPairs: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-boundaryPairs",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-boundaryPairs: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-postSignBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postSignBoundaries",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 412.375,
+          "bottom": 503.4609375,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postSignBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postHouseBoundaries",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 412.5703125,
+          "bottom": 503.65625,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 768,
+          "client": 768,
+          "scroll": 768,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "Opening and wrapping help does not replace the selected result or saved profile",
+          "passed": true
+        },
+        {
+          "name": "Narrow draft changes remain unapplied",
+          "passed": true
+        },
+        {
+          "name": "Cancel returns focus and discards narrow-screen draft",
+          "passed": true
+        },
+        {
+          "name": "Reopen restores saved settings",
+          "passed": true
+        },
+        {
+          "name": "Save remains mouse reachable and unchanged Save restores focus",
+          "passed": true
+        },
+        {
+          "name": "Open chart detail fits without horizontal page/content overflow",
+          "passed": true,
+          "visible": true,
+          "clientWidth": 728,
+          "scrollWidth": 728,
+          "stacked": true,
+          "page": {
+            "viewport": 768,
+            "client": 768,
+            "scroll": 768,
+            "scrollX": 0,
+            "stacked": true
+          }
+        }
+      ],
+      "helpMeasurements": [
+        {
+          "id": "base-help-step9",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.484375,
+          "bottom": 492.875,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "base-help-step10",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step7",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.546875,
+          "bottom": 492.9375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step8",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.2421875,
+          "bottom": 492.6328125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.4375,
+          "bottom": 492.828125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 401.6328125,
+          "bottom": 514.4140625,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 401.828125,
+          "bottom": 514.609375,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step7",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.203125,
+          "bottom": 492.59375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step8",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.3984375,
+          "bottom": 492.7890625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 412.59375,
+          "bottom": 503.6796875,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 401.7890625,
+          "bottom": 514.5703125,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 390.984375,
+          "bottom": 525.4609375,
+          "width": 420,
+          "height": 134.4765625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 412.375,
+          "bottom": 503.4609375,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "left": 57.1953125,
+          "right": 477.1953125,
+          "top": 412.5703125,
+          "bottom": 503.65625,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 900,
+      "settingsColumns": 1,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Closed editor and charts have no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "Open settings have no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "All settings controls fit horizontally and enabled controls have reachable pointer targets",
+          "passed": true,
+          "controlCount": 51,
+          "inaccessible": []
+        },
+        {
+          "name": "base-help-step9: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step9: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step9",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.484375,
+          "bottom": 492.875,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step9: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "base-help-step10: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step10: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step10",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step10: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step7",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.546875,
+          "bottom": 492.9375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step8",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.2421875,
+          "bottom": 492.6328125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameHouseChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.4375,
+          "bottom": 492.828125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 401.6328125,
+          "bottom": 514.4140625,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 401.828125,
+          "bottom": 514.609375,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step7",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.203125,
+          "bottom": 492.59375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step8",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.3984375,
+          "bottom": 492.7890625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameHouseChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 412.59375,
+          "bottom": 503.6796875,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 401.7890625,
+          "bottom": 514.5703125,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignConjunctions",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 390.984375,
+          "bottom": 525.4609375,
+          "width": 420,
+          "height": 134.4765625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-boundaryPairs: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-boundaryPairs",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-boundaryPairs: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-postSignBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postSignBoundaries",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 412.375,
+          "bottom": 503.4609375,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postSignBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postHouseBoundaries",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 412.5703125,
+          "bottom": 503.65625,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1024,
+          "client": 1024,
+          "scroll": 1024,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "Opening and wrapping help does not replace the selected result or saved profile",
+          "passed": true
+        },
+        {
+          "name": "Narrow draft changes remain unapplied",
+          "passed": true
+        },
+        {
+          "name": "Cancel returns focus and discards narrow-screen draft",
+          "passed": true
+        },
+        {
+          "name": "Reopen restores saved settings",
+          "passed": true
+        },
+        {
+          "name": "Save remains mouse reachable and unchanged Save restores focus",
+          "passed": true
+        },
+        {
+          "name": "Open chart detail fits without horizontal page/content overflow",
+          "passed": true,
+          "visible": true,
+          "clientWidth": 971,
+          "scrollWidth": 971,
+          "stacked": true,
+          "page": {
+            "viewport": 1024,
+            "client": 1024,
+            "scroll": 1024,
+            "scrollX": 0,
+            "stacked": true
+          }
+        }
+      ],
+      "helpMeasurements": [
+        {
+          "id": "base-help-step9",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.484375,
+          "bottom": 492.875,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "base-help-step10",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step7",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.546875,
+          "bottom": 492.9375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step8",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.2421875,
+          "bottom": 492.6328125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.4375,
+          "bottom": 492.828125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 401.6328125,
+          "bottom": 514.4140625,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 401.828125,
+          "bottom": 514.609375,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step7",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.203125,
+          "bottom": 492.59375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step8",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.3984375,
+          "bottom": 492.7890625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 412.59375,
+          "bottom": 503.6796875,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 401.7890625,
+          "bottom": 514.5703125,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 390.984375,
+          "bottom": 525.4609375,
+          "width": 420,
+          "height": 134.4765625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 412.375,
+          "bottom": 503.4609375,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "left": 63.59375,
+          "right": 483.59375,
+          "top": 412.5703125,
+          "bottom": 503.65625,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "settingsColumns": 2,
+      "passed": true,
+      "checks": [
+        {
+          "name": "Closed editor and charts have no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "Charts share a row at wide width",
+          "passed": true
+        },
+        {
+          "name": "Open settings have no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "All settings controls fit horizontally and enabled controls have reachable pointer targets",
+          "passed": true,
+          "controlCount": 51,
+          "inaccessible": []
+        },
+        {
+          "name": "base-help-step9: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step9: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step9",
+          "left": 74,
+          "right": 494,
+          "top": 423.484375,
+          "bottom": 492.875,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step9: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "base-help-step10: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "base-help-step10: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "base-help-step10",
+          "left": 74,
+          "right": 494,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "base-help-step10: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step7",
+          "left": 747,
+          "right": 1167,
+          "top": 423.3671875,
+          "bottom": 492.7578125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-step8",
+          "left": 747,
+          "right": 1167,
+          "top": 423.0625,
+          "bottom": 492.453125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameHouseChannel",
+          "left": 747,
+          "right": 1167,
+          "top": 423.2578125,
+          "bottom": 492.6484375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignChannel",
+          "left": 747,
+          "right": 1167,
+          "top": 401.453125,
+          "bottom": 514.234375,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 747,
+          "right": 1167,
+          "top": 401.6484375,
+          "bottom": 514.4296875,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "boundary-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-step7: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step7: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step7",
+          "left": 74,
+          "right": 494,
+          "top": 423.5234375,
+          "bottom": 492.9140625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step7: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-step8: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-step8: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-step8",
+          "left": 74,
+          "right": 494,
+          "top": 423.21875,
+          "bottom": 492.609375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-step8: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameHouseChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameHouseChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameHouseChannel",
+          "left": 74,
+          "right": 494,
+          "top": 412.4140625,
+          "bottom": 503.5,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameHouseChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameSignChannel: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignChannel: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignChannel",
+          "left": 74,
+          "right": 494,
+          "top": 401.609375,
+          "bottom": 514.390625,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignChannel: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-sameSignConjunctions",
+          "left": 74,
+          "right": 494,
+          "top": 390.8046875,
+          "bottom": 525.28125,
+          "width": 420,
+          "height": 134.4765625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-sameSignConjunctions: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-boundaryPairs: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-boundaryPairs: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-boundaryPairs",
+          "left": 74,
+          "right": 494,
+          "top": 423.5,
+          "bottom": 492.890625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-boundaryPairs: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-postSignBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postSignBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postSignBoundaries",
+          "left": 74,
+          "right": 494,
+          "top": 412.6953125,
+          "bottom": 503.78125,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postSignBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: exact help opens",
+          "passed": true
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: text fits without clipping or horizontal overflow",
+          "passed": true,
+          "id": "reception-help-postHouseBoundaries",
+          "left": 74,
+          "right": 494,
+          "top": 412.390625,
+          "bottom": 503.4765625,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "name": "reception-help-postHouseBoundaries: no horizontal page overflow",
+          "passed": true,
+          "viewport": 1440,
+          "client": 1440,
+          "scroll": 1440,
+          "scrollX": 0,
+          "stacked": false
+        },
+        {
+          "name": "Opening and wrapping help does not replace the selected result or saved profile",
+          "passed": true
+        },
+        {
+          "name": "Narrow draft changes remain unapplied",
+          "passed": true
+        },
+        {
+          "name": "Cancel returns focus and discards narrow-screen draft",
+          "passed": true
+        },
+        {
+          "name": "Reopen restores saved settings",
+          "passed": true
+        },
+        {
+          "name": "Save remains mouse reachable and unchanged Save restores focus",
+          "passed": true
+        },
+        {
+          "name": "Open chart detail fits without horizontal page/content overflow",
+          "passed": true,
+          "visible": true,
+          "clientWidth": 361,
+          "scrollWidth": 361,
+          "stacked": false,
+          "page": {
+            "viewport": 1440,
+            "client": 1440,
+            "scroll": 1440,
+            "scrollX": 0,
+            "stacked": false
+          }
+        }
+      ],
+      "helpMeasurements": [
+        {
+          "id": "base-help-step9",
+          "left": 74,
+          "right": 494,
+          "top": 423.484375,
+          "bottom": 492.875,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "base-help-step10",
+          "left": 74,
+          "right": 494,
+          "top": 423.1796875,
+          "bottom": 492.5703125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step7",
+          "left": 747,
+          "right": 1167,
+          "top": 423.3671875,
+          "bottom": 492.7578125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-step8",
+          "left": 747,
+          "right": 1167,
+          "top": 423.0625,
+          "bottom": 492.453125,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "left": 747,
+          "right": 1167,
+          "top": 423.2578125,
+          "bottom": 492.6484375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "left": 747,
+          "right": 1167,
+          "top": 401.453125,
+          "bottom": 514.234375,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "left": 747,
+          "right": 1167,
+          "top": 401.6484375,
+          "bottom": 514.4296875,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step7",
+          "left": 74,
+          "right": 494,
+          "top": 423.5234375,
+          "bottom": 492.9140625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-step8",
+          "left": 74,
+          "right": 494,
+          "top": 423.21875,
+          "bottom": 492.609375,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "left": 74,
+          "right": 494,
+          "top": 412.4140625,
+          "bottom": 503.5,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "left": 74,
+          "right": 494,
+          "top": 401.609375,
+          "bottom": 514.390625,
+          "width": 420,
+          "height": 112.78125,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 4,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "left": 74,
+          "right": 494,
+          "top": 390.8046875,
+          "bottom": 525.28125,
+          "width": 420,
+          "height": 134.4765625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 5,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "left": 74,
+          "right": 494,
+          "top": 423.5,
+          "bottom": 492.890625,
+          "width": 420,
+          "height": 69.390625,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 2,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "left": 74,
+          "right": 494,
+          "top": 412.6953125,
+          "bottom": 503.78125,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "left": 74,
+          "right": 494,
+          "top": 412.390625,
+          "bottom": 503.4765625,
+          "width": 420,
+          "height": 91.0859375,
+          "clientWidth": 418,
+          "scrollWidth": 418,
+          "lineCount": 3,
+          "textFits": true,
+          "clippedBy": []
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "DOM layout, clipping and pointer hit tests only; painted appearance remains user-owned.",
+    "No physical touch or native clipboard checks.",
+    "These are responsive functional checks, not new performance measurements."
+  ],
+  "completedAt": "2026-12-15T18:17:31.267672+03:00",
+  "reviewedOn": "2026-12-15",
+  "summary": {
+    "viewports": 6,
+    "passedChecks": 379,
+    "helpMeasurements": 90,
+    "sourceChangesRequired": false
+  }
+}

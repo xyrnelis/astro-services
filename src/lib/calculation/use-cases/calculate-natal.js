@@ -5,7 +5,6 @@ import { resolveBirthInstant, resolveCosmogramInstant } from '../astronomy/time.
 import { resolveChartOptions } from '../domain/chart-options.js';
 import { findBoundaryMemberships } from '../domain/find-boundary-memberships.js';
 import { findReceptionLists } from '../domain/find-receptions.js';
-import { calculateCombined } from '../domain/calculate-combined.js';
 import { calculatePersonalityCore } from '../domain/calculate-personality-core.js';
 
 /**
@@ -52,7 +51,6 @@ export async function calculateNatal(request, ephemeris) {
   }, ephemeris);
   const memberships = findBoundaryMemberships(chart.positions, chart.cusps);
   const { receptions, boundaryReceptions } = findReceptionLists(chart.positions, memberships);
-  const result = calculateCombined(chart.positions, chart.cusps, memberships, receptions, boundaryReceptions);
   const core = calculatePersonalityCore({ ...chart, houseSystem: options.houseSystem }, {
     memberships, receptions, boundaryReceptions,
   });
@@ -78,7 +76,6 @@ export async function calculateNatal(request, ephemeris) {
       pairs: receptions,
       memberships,
       boundaryReceptions,
-      result,
     },
   };
 }

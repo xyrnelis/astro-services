@@ -4,6 +4,8 @@
 **Created**: 2026-11-03
 **Status**: Implemented and verified by focused domain and UI tests, full test suite, and production build (2026-11-04).
 
+Feature-09 migration note: [current channel settings and rules](09-channel-settings.md) supersede the runtime/UI contracts below. [Plan 11 Stage 5](../plans/11-channel-calculation-implementation.md#stage-5-delivery) retires channel variant maps and legacy calculator exports; the [selected-result contract](../models/CHANNEL-SELECTED-RESULT.md) owns current scores. Earlier delivery and baseline rules remain historical reference.
+
 ## Purpose and references
 
 Add reception-specific channel scores for independently exchanged detected pairs, preserving the natal eight-step calculation. This part owns the feature's BR, FR, UC, and core acceptance scenarios; detailed UC-01 acceptance fixtures continue in parts 2 and 3.

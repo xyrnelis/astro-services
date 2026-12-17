@@ -1,0 +1,1765 @@
+{
+  "date": "2026-12-16",
+  "status": "failed",
+  "browser": "Chrome/159.0.8154.59",
+  "method": "headed Chrome DevTools Protocol: mobile viewport, native touch emulation and trusted Input.dispatchTouchEvent taps",
+  "fixture": "dense-boundaries",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "passed": false,
+      "checks": [
+        {
+          "name": "Touch emulation is active with a coarse pointer and no hover",
+          "passed": true,
+          "maxTouchPoints": 1,
+          "coarse": true,
+          "hoverNone": true,
+          "width": 390,
+          "height": 844
+        },
+        {
+          "name": "A touch tap opens settings",
+          "passed": true
+        },
+        {
+          "name": "Every help opens on the first tap and closes on the second tap",
+          "passed": false,
+          "controls": 15,
+          "failed": [
+            "base-help-step9",
+            "base-help-step10",
+            "boundary-help-step7",
+            "boundary-help-step8",
+            "boundary-help-sameHouseChannel",
+            "boundary-help-sameSignChannel",
+            "boundary-help-sameSignConjunctions",
+            "reception-help-step7",
+            "reception-help-step8",
+            "reception-help-sameHouseChannel",
+            "reception-help-sameSignChannel",
+            "reception-help-sameSignConjunctions",
+            "reception-help-boundaryPairs",
+            "reception-help-postSignBoundaries",
+            "reception-help-postHouseBoundaries"
+          ]
+        },
+        {
+          "name": "Disabled-setting help remains available to touch",
+          "passed": false,
+          "disabledHelpCount": 6
+        },
+        {
+          "name": "Touch input uses trusted browser pointer events",
+          "passed": true
+        },
+        {
+          "name": "Help taps do not change checkbox values, saved profile or selected-result identity",
+          "passed": true
+        },
+        {
+          "name": "An outside touch dismisses help",
+          "passed": true
+        },
+        {
+          "name": "Tapping another help switches to exactly that help",
+          "passed": false,
+          "visible": []
+        },
+        {
+          "name": "Touch can open help after disabling its entire group",
+          "passed": false
+        },
+        {
+          "name": "Touch Close discards the draft and restores focus",
+          "passed": true
+        },
+        {
+          "name": "A touch draft edit remains unapplied",
+          "passed": true
+        },
+        {
+          "name": "Touch Reset is draft-only and preserves the current result",
+          "passed": true
+        },
+        {
+          "name": "Unchanged touch Save closes and returns focus without replacing the result",
+          "passed": true
+        },
+        {
+          "name": "Touch selection opens the channel detail",
+          "passed": true
+        },
+        {
+          "name": "Changed touch Save publishes channel results and preserves Core, response, selection and focus",
+          "passed": true
+        },
+        {
+          "name": "Touch reset/save restores school settings",
+          "passed": true
+        }
+      ],
+      "helpResults": [
+        {
+          "id": "base-help-step9",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            }
+          ]
+        },
+        {
+          "id": "base-help-step10",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-step7",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-step8",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-step7",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": true,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-step8",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "passed": false,
+      "checks": [
+        {
+          "name": "Touch emulation is active with a coarse pointer and no hover",
+          "passed": true,
+          "maxTouchPoints": 1,
+          "coarse": true,
+          "hoverNone": true,
+          "width": 768,
+          "height": 1024
+        },
+        {
+          "name": "A touch tap opens settings",
+          "passed": true
+        },
+        {
+          "name": "Every help opens on the first tap and closes on the second tap",
+          "passed": false,
+          "controls": 15,
+          "failed": [
+            "base-help-step9",
+            "base-help-step10",
+            "boundary-help-step7",
+            "boundary-help-step8",
+            "boundary-help-sameHouseChannel",
+            "boundary-help-sameSignChannel",
+            "boundary-help-sameSignConjunctions",
+            "reception-help-step7",
+            "reception-help-step8",
+            "reception-help-sameHouseChannel",
+            "reception-help-sameSignChannel",
+            "reception-help-sameSignConjunctions",
+            "reception-help-boundaryPairs",
+            "reception-help-postSignBoundaries",
+            "reception-help-postHouseBoundaries"
+          ]
+        },
+        {
+          "name": "Disabled-setting help remains available to touch",
+          "passed": false,
+          "disabledHelpCount": 6
+        },
+        {
+          "name": "Touch input uses trusted browser pointer events",
+          "passed": true
+        },
+        {
+          "name": "Help taps do not change checkbox values, saved profile or selected-result identity",
+          "passed": true
+        },
+        {
+          "name": "An outside touch dismisses help",
+          "passed": true
+        },
+        {
+          "name": "Tapping another help switches to exactly that help",
+          "passed": false,
+          "visible": []
+        },
+        {
+          "name": "Touch can open help after disabling its entire group",
+          "passed": false
+        },
+        {
+          "name": "Touch Close discards the draft and restores focus",
+          "passed": true
+        },
+        {
+          "name": "A touch draft edit remains unapplied",
+          "passed": true
+        },
+        {
+          "name": "Touch Reset is draft-only and preserves the current result",
+          "passed": true
+        },
+        {
+          "name": "Unchanged touch Save closes and returns focus without replacing the result",
+          "passed": true
+        },
+        {
+          "name": "Touch selection opens the channel detail",
+          "passed": true
+        },
+        {
+          "name": "Changed touch Save publishes channel results and preserves Core, response, selection and focus",
+          "passed": true
+        },
+        {
+          "name": "Touch reset/save restores school settings",
+          "passed": true
+        }
+      ],
+      "helpResults": [
+        {
+          "id": "base-help-step9",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": true,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step9"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step9"
+            }
+          ]
+        },
+        {
+          "id": "base-help-step10",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "base-help-step10"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "base-help-step10"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-step7",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step7"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step7"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-step8",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-step8"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-step8"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-sameHouseChannel",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameHouseChannel"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-sameSignChannel",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignChannel"
+            }
+          ]
+        },
+        {
+          "id": "boundary-help-sameSignConjunctions",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "boundary-help-sameSignConjunctions"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-step7",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step7"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step7"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-step8",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-step8"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-step8"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-sameHouseChannel",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameHouseChannel"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-sameSignChannel",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignChannel"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-sameSignConjunctions",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-sameSignConjunctions"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-boundaryPairs",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-boundaryPairs"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-postSignBoundaries",
+          "associatedInputDisabled": true,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postSignBoundaries"
+            }
+          ]
+        },
+        {
+          "id": "reception-help-postHouseBoundaries",
+          "associatedInputDisabled": false,
+          "opensOnFirstTap": false,
+          "closesOnSecondTap": false,
+          "trustedTouch": true,
+          "firstTapEvents": [
+            {
+              "type": "pointerenter",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "pointerdown",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "pointerup",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "mousedown",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "focusin",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "mouseup",
+              "pointerType": null,
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            },
+            {
+              "type": "click",
+              "pointerType": "touch",
+              "trusted": true,
+              "control": "reception-help-postHouseBoundaries"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Browser-emulated touch on a Mac; not physical phone/tablet evidence.",
+    "Actual mobile virtual keyboards, OS gestures and painted appearance are not verified.",
+    "Escape is used only to reset test state between touch scenarios; it does not qualify as successful touch dismissal."
+  ],
+  "completedAt": "2026-12-16T15:29:14.674762+03:00",
+  "reviewedOn": "2026-12-16",
+  "summary": {
+    "viewports": [
+      390,
+      768
+    ],
+    "passedCheckGroups": 24,
+    "failedCheckGroups": 8,
+    "firstTapFailures": 30,
+    "settingsActionsPassed": true,
+    "sourceChanged": false
+  },
+  "findings": [
+    {
+      "id": "touch-help-first-tap",
+      "severity": "medium",
+      "acceptance": "FR-07 and TC-L04 help tap toggling",
+      "expected": "First tap opens help, second tap closes it, and tapping another help opens that help.",
+      "observed": "All 15 help controls failed first-tap opening at both viewport sizes; switching help and disabled-setting help also failed.",
+      "cause": "OptionGroup clears pointerFocus on window pointerup. Native touch then emits compatibility mousedown/focusin before click: focus opens the popover and the click immediately closes it.",
+      "source": "src/lib/components/OptionGroup.svelte",
+      "scope": "Help event routing; touch settings editing, Save/cancel/reset, chart detail and state-preservation check groups passed."
+    }
+  ]
+}

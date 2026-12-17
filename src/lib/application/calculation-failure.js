@@ -47,6 +47,18 @@ export function handleCalculationFailure(error, session, diagnostics = consoleDi
     return { kind: 'field', ...fieldFailures[code] };
   }
 
+  return handleTerminalCalculationFailure(error, session, diagnostics);
+}
+
+/**
+ * Shared terminal reporting, including scoring errors after natal calculation.
+ * @param {unknown} error
+ * @param {{fail: (message: string) => void}} session
+ * @param {{recordFailure: (diagnostic: object) => void}} [diagnostics]
+ * @returns {{kind: 'terminal', message: string}}
+ */
+export function handleTerminalCalculationFailure(error, session, diagnostics = consoleDiagnostics) {
+  const code = typeof error === 'object' && error !== null && 'code' in error ? error.code : undefined;
   session.fail(terminalMessage);
   diagnostics.recordFailure({
     code: typeof code === 'string' ? code : null,

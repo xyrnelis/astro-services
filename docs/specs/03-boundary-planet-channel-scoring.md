@@ -4,6 +4,8 @@
 **Created**: 2026-11-04
 **Status**: Draft; calculation decisions confirmed through 2026-11-05, with remaining implementation-specific clarifications
 
+Feature-09 migration note: [current channel settings and rules](09-channel-settings.md) supersede the runtime/UI contracts below. [Plan 11 Stage 5](../plans/11-channel-calculation-implementation.md#stage-5-delivery) retires channel variant maps and legacy calculator exports; the [selected-result contract](../models/CHANNEL-SELECTED-RESULT.md) owns current scores. Earlier delivery and baseline rules remain historical reference.
+
 ## Purpose and references
 
 Extend channel scoring with optional additional sign/house memberships for planets near boundaries, with a separately configurable interaction with receptions. Preserve original natal positions and approved baseline/reception semantics when the new scoring option is off. Exact house-cusp assignment is a prerequisite correction.
